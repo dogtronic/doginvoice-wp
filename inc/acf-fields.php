@@ -30,12 +30,120 @@ add_action( 'acf/init', 'doginvoice_acf_notfound_fields' );
 add_action( 'acf/init', 'doginvoice_acf_text_page_fields' );
 add_action( 'acf/init', 'doginvoice_acf_contact_page_fields' );
 add_action( 'acf/init', 'doginvoice_acf_changelog_entry_fields' );
+// Po zebraniu sekcji strony głównej (funkcje wyżej) składa je w jedną grupę.
+add_action( 'acf/init', 'doginvoice_acf_front_page_group', 20 );
+
+/**
+ * Sekcje strony głównej w kolejności, w jakiej widać je na stronie:
+ * klucz grupy sekcji => nazwa zakładki w edycji strony głównej.
+ *
+ * Zmiana kolejności sekcji w front-page.php wymaga zmiany kolejności tutaj.
+ *
+ * @return array<string, string>
+ */
+function doginvoice_acf_front_tabs() {
+	return array(
+		'group_doginvoice_hero'         => '1. Góra strony (hero)',
+		'group_doginvoice_trust'        => '2. Loga banków',
+		'group_doginvoice_offer'        => '3. Co oferujemy',
+		'group_doginvoice_features'     => '4. Wszystkie funkcje',
+		'group_doginvoice_payments'     => '5. Płatności',
+		'group_doginvoice_why_us'       => '6. Dlaczego Doginvoice?',
+		'group_doginvoice_pricing'      => '7. Cennik',
+		'group_doginvoice_integrations' => '8. Integracje',
+		'group_doginvoice_testimonials' => '9. Opinie',
+		'group_doginvoice_faq'          => '10. FAQ',
+		'group_doginvoice_blog'         => '11. Blog',
+	);
+}
+
+/**
+ * Zapamiętuje pola jednej sekcji strony głównej zamiast rejestrować dla niej
+ * osobną ramkę. Wywołana bez argumentu zwraca zebrane sekcje.
+ *
+ * @param array|null $group Definicja grupy pól sekcji.
+ * @return array[] Zebrane sekcje: klucz grupy => definicja.
+ */
+function doginvoice_acf_front_section( $group = null ) {
+	static $sections = array();
+
+	if ( is_array( $group ) ) {
+		$sections[ $group['key'] ] = $group;
+	}
+
+	return $sections;
+}
+
+/**
+ * Jedna ramka „Strona główna” w edycji strony głównej: każda sekcja to
+ * zakładka po lewej, w kolejności ze strony. Wcześniej każda sekcja miała
+ * własną ramkę, a ich kolejność zależała od ustawień ekranu użytkownika.
+ *
+ * Klucze i nazwy pól się nie zmieniają, więc zapisane treści zostają.
+ * Dawne zakładki wewnątrz sekcji („Nagłówek sekcji”, „Plany”…) są teraz
+ * śródtytułami (styl: doginvoice_acf_front_admin_css()).
+ */
+function doginvoice_acf_front_page_group() {
+	$sections = doginvoice_acf_front_section();
+	$fields   = array();
+
+	foreach ( doginvoice_acf_front_tabs() as $group_key => $tab_label ) {
+		if ( empty( $sections[ $group_key ] ) ) {
+			continue;
+		}
+
+		$slug     = str_replace( 'group_doginvoice_', '', $group_key );
+		$fields[] = array(
+			'key'       => 'field_doginvoice_front_tab_' . $slug,
+			'label'     => $tab_label,
+			'type'      => 'tab',
+			'placement' => 'left',
+		);
+
+		foreach ( $sections[ $group_key ]['fields'] as $field ) {
+			// Dawna zakładka wewnątrz sekcji staje się zwykłym śródtytułem:
+			// zakładki ACF nie mogą być zagnieżdżone.
+			if ( 'tab' === ( $field['type'] ?? '' ) ) {
+				$field = array(
+					'key'     => $field['key'],
+					'label'   => $field['label'],
+					'type'    => 'message',
+					'message' => '',
+					'wrapper' => array( 'class' => 'doginvoice-acf-subheading' ),
+				);
+			}
+			$fields[] = $field;
+		}
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'         => 'group_doginvoice_front_page',
+			'title'       => 'Strona główna: treść sekcji (w kolejności ze strony)',
+			'fields'      => $fields,
+			'location'    => array(
+				array(
+					array(
+						'param'    => 'page_type',
+						'operator' => '==',
+						'value'    => 'front_page',
+					),
+				),
+			),
+			'menu_order'  => 0,
+			'position'    => 'acf_after_title',
+			'style'       => 'default',
+			'active'      => true,
+			'description' => 'Wszystkie sekcje strony głównej (front-page.php) w jednej ramce.',
+		)
+	);
+}
 
 /**
  * Hero section fields (front-page.php, <section class="hero">).
  */
 function doginvoice_acf_hero_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'      => 'group_doginvoice_hero',
 			'title'    => 'Front Page — Hero',
@@ -53,7 +161,7 @@ function doginvoice_acf_hero_fields() {
 					'label'         => 'Podtytuł',
 					'name'          => 'hero_subtitle',
 					'type'          => 'textarea',
-					'instructions'  => 'Dozwolone proste tagi HTML: <strong>, <br />. Reszta zostanie oczyszczona przy wyświetlaniu.',
+					'instructions'  => 'Dozwolone proste tagi HTML: &lt;strong&gt;, &lt;br /&gt;. Reszta zostanie oczyszczona przy wyświetlaniu.',
 					'default_value' => '<strong>DogInvoice</strong> pobiera faktury z KSeF, maila i zdjęć, sam je czyta i kategoryzuje.<br />Ty masz koszty, płatności i bilans w jednym widoku.',
 					'rows'          => 4,
 					'new_lines'     => '',
@@ -208,10 +316,10 @@ function doginvoice_acf_hero_fields() {
  * Trust bar / client logos fields (front-page.php, <section class="trust">).
  */
 function doginvoice_acf_trust_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_trust',
-			'title'       => 'Front Page — Pasek zaufania (logo klientów)',
+			'title'       => 'Front Page — Loga banków',
 			'fields'      => array(
 				array(
 					'key'           => 'field_doginvoice_trust_heading',
@@ -221,26 +329,19 @@ function doginvoice_acf_trust_fields() {
 					'instructions'  => 'Opcjonalne. Zostaw puste, by nie pokazywać nagłówka.',
 					'default_value' => 'Integracja z bankami',
 				),
+				// Galeria zamiast listy wierszy: miniatury w siatce, kolejność
+				// zmienia się przeciąganiem. Starsze logotypy (pole „trust_logos”)
+				// przenosi doginvoice_trust_migrate_gallery().
 				array(
-					'key'          => 'field_doginvoice_trust_logos',
-					'label'        => 'Logotypy klientów',
-					'name'         => 'trust_logos',
-					'type'         => 'repeater',
-					'instructions' => 'Logotypy przewijane w pasku zaufania pod sekcją hero. Skrypt sam dokleja kopie, jeśli logotypów jest za mało, by wypełnić szerokość ekranu — możesz dodać tylko tyle, ile faktycznie masz.',
-					'layout'       => 'table',
-					'button_label' => 'Dodaj logo',
-					'min'          => 1,
-					'sub_fields'   => array(
-						array(
-							'key'           => 'field_doginvoice_trust_logo',
-							'label'         => 'Logo',
-							'name'          => 'logo',
-							'type'          => 'image',
-							'return_format' => 'array',
-							'preview_size'  => 'thumbnail',
-							'required'      => 1,
-						),
-					),
+					'key'           => 'field_doginvoice_trust_gallery',
+					'label'         => 'Logotypy banków',
+					'name'          => 'trust_gallery',
+					'type'          => 'gallery',
+					'instructions'  => 'Logotypy przewijane w pasku pod górą strony. Przeciągnij miniaturę, żeby zmienić kolejność. Skrypt sam dokleja kopie, jeśli logotypów jest za mało, by wypełnić szerokość ekranu.',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+					'insert'        => 'append',
+					'library'       => 'all',
 				),
 			),
 			'location'    => array(
@@ -265,7 +366,7 @@ function doginvoice_acf_trust_fields() {
  * Offer grid fields (front-page.php, <section class="offer">).
  */
 function doginvoice_acf_offer_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_offer',
 			'title'       => 'Front Page — Oferta (grid)',
@@ -391,7 +492,7 @@ function doginvoice_acf_offer_fields() {
  * Features carousel fields (front-page.php, <section class="features">).
  */
 function doginvoice_acf_features_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_features',
 			'title'       => 'Front Page — Wszystkie funkcje',
@@ -477,7 +578,7 @@ function doginvoice_acf_features_fields() {
  * Payments section fields (front-page.php, <section class="payments">).
  */
 function doginvoice_acf_payments_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_payments',
 			'title'       => 'Front Page — Płatności',
@@ -597,7 +698,7 @@ function doginvoice_acf_payments_fields() {
  * uploads are enabled in inc/template-functions.php).
  */
 function doginvoice_acf_why_us_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_why_us',
 			'title'       => 'Front Page — Dlaczego DogInvoice?',
@@ -658,7 +759,7 @@ function doginvoice_acf_why_us_fields() {
 							'label'        => 'Opis',
 							'name'         => 'description',
 							'type'         => 'textarea',
-							'instructions' => 'Można używać linków, np. <a href="...">tekst</a>, oraz <strong>, <br />. Reszta zostanie oczyszczona przy wyświetlaniu.',
+							'instructions' => 'Można używać linków, np. &lt;a href="..."&gt;tekst&lt;/a&gt;, oraz &lt;strong&gt;, &lt;br /&gt;. Reszta zostanie oczyszczona przy wyświetlaniu.',
 							'rows'         => 3,
 							'new_lines'    => '',
 							'required'     => 1,
@@ -692,7 +793,7 @@ function doginvoice_acf_why_us_fields() {
  * rendered plan cards' DOM/data attributes at runtime.
  */
 function doginvoice_acf_pricing_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_pricing',
 			'title'       => 'Front Page — Cennik',
@@ -858,7 +959,7 @@ function doginvoice_acf_pricing_fields() {
  * design chrome, not content, so they stay hardcoded in the template.
  */
 function doginvoice_acf_integrations_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_integrations',
 			'title'       => 'Front Page — Integracje',
@@ -939,7 +1040,7 @@ function doginvoice_acf_integrations_fields() {
  * through the 4 CSS variants in the template — neither needs its own field.
  */
 function doginvoice_acf_testimonials_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_testimonials',
 			'title'       => 'Front Page — Opinie',
@@ -1040,7 +1141,7 @@ function doginvoice_acf_testimonials_fields() {
  * "ID" field an editor could mistype or duplicate.
  */
 function doginvoice_acf_faq_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_faq',
 			'title'       => 'Front Page — FAQ',
@@ -1170,7 +1271,7 @@ function doginvoice_acf_notfound_fields() {
 					'label'         => 'Podtytuł',
 					'name'          => 'notfound_subtitle',
 					'type'          => 'textarea',
-					'instructions'  => 'Dozwolone proste tagi HTML: <strong>, <br />.',
+					'instructions'  => 'Dozwolone proste tagi HTML: &lt;strong&gt;, &lt;br /&gt;.',
 					'default_value' => 'Link, którego szukasz, jest nieaktualny albo został przeniesiony. Wróć na stronę główną i kontynuuj z <strong>DogInvoice</strong>.',
 					'rows'          => 3,
 					'required'      => 1,
@@ -1203,7 +1304,7 @@ function doginvoice_acf_notfound_fields() {
  * Selected posts on the front page (template-parts/front-page/blog.php).
  */
 function doginvoice_acf_blog_fields() {
-	acf_add_local_field_group(
+	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_blog',
 			'title'       => 'Front Page — Blog',
@@ -1376,7 +1477,7 @@ function doginvoice_acf_text_page_fields() {
 					'label'        => 'Lead (wstęp pod tytułem)',
 					'name'         => 'page_lead',
 					'type'         => 'textarea',
-					'instructions' => 'Opcjonalne. Dozwolone proste tagi HTML: <strong>, <br />, <a>. Zostaw puste, by nie pokazywać leadu.',
+					'instructions' => 'Opcjonalne. Dozwolone proste tagi HTML: &lt;strong&gt;, &lt;br /&gt;, &lt;a&gt;. Zostaw puste, by nie pokazywać leadu.',
 					'rows'         => 4,
 				),
 			),
@@ -1559,3 +1660,79 @@ function doginvoice_acf_changelog_entry_fields() {
 		)
 	);
 }
+
+/**
+ * Wygląd śródtytułów wewnątrz zakładek strony głównej w panelu.
+ */
+function doginvoice_acf_front_admin_css() {
+	echo '<style>
+		.acf-field.doginvoice-acf-subheading { background: #f0f0f1; border-top: 1px solid #c3c4c7; padding-top: 10px; padding-bottom: 10px; }
+		.acf-field.doginvoice-acf-subheading > .acf-label { margin: 0; }
+		.acf-field.doginvoice-acf-subheading > .acf-label label { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+		.acf-field.doginvoice-acf-subheading > .acf-input { display: none; }
+	</style>';
+}
+add_action( 'acf/input/admin_head', 'doginvoice_acf_front_admin_css' );
+
+/**
+ * Logotypy banków na stronie głównej (galeria „trust_gallery”). Dopóki
+ * galeria jest pusta, zwraca logotypy ze starej listy wierszy „trust_logos”,
+ * żeby pasek nie zniknął przed przeniesieniem danych.
+ *
+ * @return array[] Obrazki w formacie tablicy ACF.
+ */
+function doginvoice_trust_logos() {
+	$gallery = array_filter( (array) get_field( 'trust_gallery' ) );
+
+	if ( $gallery ) {
+		return array_values( $gallery );
+	}
+
+	$post_id = get_the_ID();
+	$logos   = array();
+	$count   = (int) get_post_meta( $post_id, 'trust_logos', true );
+
+	for ( $i = 0; $i < $count; $i++ ) {
+		$image_id = (int) get_post_meta( $post_id, 'trust_logos_' . $i . '_logo', true );
+		$image    = $image_id ? acf_get_attachment( $image_id ) : null;
+		if ( $image ) {
+			$logos[] = $image;
+		}
+	}
+
+	return $logos;
+}
+
+/**
+ * Jednorazowo przenosi logotypy banków ze starej listy wierszy do galerii.
+ * Stare dane zostają w bazie nietknięte.
+ */
+function doginvoice_trust_migrate_gallery() {
+	if ( get_option( 'doginvoice_trust_gallery_migrated' ) ) {
+		return;
+	}
+
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( ! $front_id ) {
+		return;
+	}
+
+	if ( ! get_post_meta( $front_id, 'trust_gallery', true ) ) {
+		$ids   = array();
+		$count = (int) get_post_meta( $front_id, 'trust_logos', true );
+
+		for ( $i = 0; $i < $count; $i++ ) {
+			$image_id = (int) get_post_meta( $front_id, 'trust_logos_' . $i . '_logo', true );
+			if ( $image_id ) {
+				$ids[] = $image_id;
+			}
+		}
+
+		if ( $ids ) {
+			update_field( 'field_doginvoice_trust_gallery', $ids, $front_id );
+		}
+	}
+
+	update_option( 'doginvoice_trust_gallery_migrated', 1 );
+}
+add_action( 'acf/init', 'doginvoice_trust_migrate_gallery', 30 );
