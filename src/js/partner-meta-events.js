@@ -1,15 +1,20 @@
 function initPartnerMetaEvents() {
   if (initPartnerMetaEvents.inited) return;
-  if (typeof fbq !== "function") return;
   initPartnerMetaEvents.inited = true;
 
+  // Zdarzenia idą przez dataLayer do GTM (docs/MARKETING_TRACKING.md).
+  function pushEvent(event, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: event, custom_data: params || {} });
+  }
+
   document.addEventListener("wpcf7mailsent", () => {
-    fbq("track", "Lead");
+    pushEvent("Lead");
   });
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href*="calendar.app.google"]');
-    if (link) fbq("track", "Schedule");
+    if (link) pushEvent("Schedule");
   });
 }
 

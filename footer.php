@@ -31,7 +31,7 @@ if (is_front_page()) {
     // Adres sklepu ustawia page-doginvoice-box.php; bez niego przewijamy do sekcji #kup.
     'url'         => get_query_var('box_buy_url', '#kup'),
     'new_tab'     => false,
-    'track'       => 'stopka', // Meta Pixel: src/js/box.js
+    'track'       => 'stopka', // Box_Order_Click: src/js/box.js
   );
 } elseif (is_singular('landing')) {
   // Landing kampanii: treść z zakładki „Zakończenie”, przycisk wspólny dla całej strony.

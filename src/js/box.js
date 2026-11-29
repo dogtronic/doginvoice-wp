@@ -306,15 +306,16 @@ function initBoxSticky() {
   targets.forEach((target) => observer.observe(target));
 }
 
-// Meta Pixel (fbq ładuje header.php). Zdarzenia własne strony Box:
+// Zdarzenia idą przez dataLayer do GTM (docs/MARKETING_TRACKING.md).
+// Zdarzenia własne strony Box:
 //   Box_Order_Click { placement }  klik „Zamów”: hero | kup | pasek | stopka
 //   Box_Demo_Click                 pierwsze kliknięcie demo wpłaty
 //   Box_Film_Sound_On              włączenie dźwięku filmu w hero
 // Gdy „Zamów” prowadzi do sklepu (a nie do kotwicy #kup), idzie też
 // standardowe InitiateCheckout.
-function boxTrack(event, params, standard) {
-  if (typeof fbq !== "function") return;
-  fbq(standard ? "track" : "trackCustom", event, params || {});
+function boxTrack(event, params) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: event, custom_data: params || {} });
 }
 
 function initBoxMetaEvents() {
@@ -327,7 +328,7 @@ function initBoxMetaEvents() {
     if (!link) return;
     boxTrack("Box_Order_Click", { placement: link.dataset.boxOrder });
     if (!(link.getAttribute("href") || "").startsWith("#")) {
-      boxTrack("InitiateCheckout", { content_name: "Doginvoice Box" }, true);
+      boxTrack("InitiateCheckout", { content_name: "Doginvoice Box" });
     }
   });
 }

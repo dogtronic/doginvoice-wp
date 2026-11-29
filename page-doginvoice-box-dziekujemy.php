@@ -95,7 +95,7 @@ get_header();
 </main>
 
 <script>
-  // Meta Pixel: Purchase po powrocie ze Stripe (fbq ładuje header.php).
+  // Purchase po powrocie ze Stripe: przez dataLayer do GTM (docs/MARKETING_TRACKING.md).
   (function() {
     var purchase = <?php echo wp_json_encode($box_purchase); ?>;
     var params = new URLSearchParams(window.location.search);
@@ -110,18 +110,21 @@ get_header();
       seen = localStorage.getItem(key) === '1';
     } catch (e) {}
 
-    if (!seen && typeof fbq === 'function') {
-      // eventID = sesja Stripe: po dodaniu Conversions API (webhook Stripe)
-      // Meta połączy oba zgłoszenia w jeden zakup.
-      fbq('track', 'Purchase', {
-        value: purchase.value,
-        currency: purchase.currency,
-        content_name: 'Doginvoice Box',
-        content_type: 'product',
-        content_ids: ['doginvoice-box'],
-        num_items: 1
-      }, {
-        eventID: session
+    if (!seen) {
+      // event_id = sesja Stripe: gdy webhook Stripe też zgłosi zakup,
+      // Meta połączy oba zgłoszenia w jeden.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'Purchase',
+        event_id: session,
+        custom_data: {
+          value: purchase.value,
+          currency: purchase.currency,
+          content_name: 'Doginvoice Box',
+          content_type: 'product',
+          content_ids: ['doginvoice-box'],
+          num_items: 1
+        }
       });
       try {
         localStorage.setItem(key, '1');

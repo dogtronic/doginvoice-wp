@@ -38,12 +38,9 @@ function promoStorageSet(key, value) {
 }
 
 function promoTrack(event, variant) {
-  if (typeof fbq === "function") {
-    fbq("trackCustom", event, { variant });
-  }
-  if (typeof gtag === "function") {
-    gtag("event", event, { variant });
-  }
+  // Przez dataLayer do GTM (docs/MARKETING_TRACKING.md).
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: event, custom_data: { variant } });
 }
 
 function promoModalAllowed() {

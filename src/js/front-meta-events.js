@@ -1,11 +1,15 @@
 function initFrontMetaEvents() {
+  // Zdarzenia idą przez dataLayer do GTM (docs/MARKETING_TRACKING.md).
+  // Nowe zdarzenie wymaga wiersza w zmiennej GTM „LT - Website Events”.
+  function pushEvent(event, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: event, custom_data: params || {} });
+  }
   function fbTrack(event, params) {
-    if (typeof fbq !== "function") return;
-    params ? fbq("track", event, params) : fbq("track", event);
+    pushEvent(event, params);
   }
   function fbCustom(event, params) {
-    if (typeof fbq !== "function") return;
-    fbq("trackCustom", event, params || {});
+    pushEvent(event, params);
   }
 
   // Hero CTA (primary) -> Hero_CTA_Click + Lead
