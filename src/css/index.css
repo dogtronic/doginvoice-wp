@@ -5986,7 +5986,7 @@ html.is-promo-modal-open body {
   object-fit: cover;
 }
 .testimonials-proof-text {
-  max-width: 30em;
+  max-width: 40em;
   margin: 0;
   color: rgba(78, 86, 78, 0.85);
 }
@@ -6014,7 +6014,7 @@ html.is-promo-modal-open body {
   padding-left: 10px;
 }
 .testimonials-proof--hero .testimonials-proof-text {
-  max-width: 28em;
+  max-width: 40em;
 }
 
 .faq {

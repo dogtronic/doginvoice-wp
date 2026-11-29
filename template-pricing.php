@@ -2,9 +2,10 @@
 /**
  * Template Name: Cennik
  *
- * Osobna strona z cennikiem. Plany i odpowiedzi FAQ pochodzą z pól strony
+ * Osobna strona z cennikiem. Plany, opinie i odpowiedzi FAQ pochodzą z pól strony
  * głównej (te same pliki co w front-page.php), a nagłówek z pól ACF
  * „Nagłówek strony” tej strony. Style nagłówka w src/scss/_subpage.scss.
+ * Sekcję „W 60 sekund…” nad stopką dodaje footer.php.
  *
  * @package doginvoice
  */
@@ -23,10 +24,11 @@ while ( have_posts() ) :
 			array(
 				'hide_header' => true,
 				'labelledby'  => 'subpage-title',
-				'reviews'     => false,
 			)
 		);
 		doginvoice_landing_front_part( 'pricing-modal' );
+		// Opinie klientów z paskiem „Ponad 400 przedsiębiorców…”, jak na stronie głównej.
+		doginvoice_landing_front_part( 'testimonials' );
 		doginvoice_landing_front_part( 'faq', array( 'categories' => array( 'Cennik i płatności' ) ) );
 		?>
 	</main>

@@ -6,7 +6,7 @@
  * nagłówek z H1 i przekazuje w $args:
  *   hide_header (bool)   bez plakietki, tytułu i opisu sekcji,
  *   labelledby  (string) id nagłówka, który wtedy opisuje sekcję,
- *   reviews     (bool)   false = dane strukturalne bez opinii (nie ma ich na tej stronie).
+ *   reviews     (bool)   false = dane strukturalne bez opinii (gdy strona ich nie pokazuje).
  *
  * @package doginvoice
  */
