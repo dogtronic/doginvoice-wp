@@ -12,7 +12,9 @@ function initFeaturesLottie() {
   const animations = [];
   const observers = [];
 
-  containers.forEach((container) => {
+  // Animacja (plik JSON i jej SVG) ładuje się dopiero, gdy ilustracja zbliża
+  // się do ekranu, żeby nie obciążać startu strony.
+  const start = (container) => {
     const path = container.dataset.lottie;
     if (!path) return;
 
@@ -45,7 +47,21 @@ function initFeaturesLottie() {
 
     observer.observe(container);
     observers.push(observer);
-  });
+  };
+
+  const loader = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        loader.unobserve(entry.target);
+        start(entry.target);
+      });
+    },
+    { rootMargin: "600px 0px" },
+  );
+  observers.push(loader);
+
+  containers.forEach((container) => loader.observe(container));
 
   initFeaturesLottie.cleanup = () => {
     observers.forEach((observer) => observer.disconnect());

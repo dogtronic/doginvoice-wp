@@ -436,7 +436,7 @@ if (is_front_page()) {
     <div class="footer-panel-main">
       <div class="footer-content">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="footer-content-logo no-hover-effect">
-          <img src="<?php echo get_template_directory_uri(); ?>/src/assets/images/logo.svg" alt="DogInvoice" />
+          <img src="<?php echo get_template_directory_uri(); ?>/src/assets/images/logo.svg" alt="Doginvoice" width="186" height="31" loading="lazy" />
         </a>
         <p
           class="footer-content-description typography--body-md"
@@ -488,7 +488,7 @@ if (is_front_page()) {
 
       <nav class="footer-nav" aria-label="Stopka">
         <div class="footer-nav-col">
-          <h4 class="footer-nav-col-title">Produkt</h4>
+          <h2 class="footer-nav-col-title">Produkt</h2>
           <?php
           wp_nav_menu(
             array(
@@ -504,7 +504,7 @@ if (is_front_page()) {
           ?>
         </div>
         <div class="footer-nav-col">
-          <h4 class="footer-nav-col-title">Narzędzia</h4>
+          <h2 class="footer-nav-col-title">Narzędzia</h2>
           <?php
           wp_nav_menu(
             array(
@@ -520,7 +520,7 @@ if (is_front_page()) {
           ?>
         </div>
         <div class="footer-nav-col">
-          <h4 class="footer-nav-col-title">Wsparcie</h4>
+          <h2 class="footer-nav-col-title">Wsparcie</h2>
           <?php
           wp_nav_menu(
             array(

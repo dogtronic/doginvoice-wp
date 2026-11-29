@@ -132,3 +132,27 @@ function doginvoice_asset_url( $path ) {
 
 	return file_exists( $file ) ? add_query_arg( 'ver', (string) filemtime( $file ), $url ) : $url;
 }
+
+/**
+ * Atrybuty width i height dla obrazka z pola ACF (tablica), żeby przeglądarka
+ * zarezerwowała miejsce przed pobraniem pliku. Pusty tekst, gdy WordPress nie
+ * zna wymiarów (np. część plików SVG).
+ *
+ * @param array|mixed $image Obrazek z ACF (format „tablica”).
+ * @param string      $size  Rozmiar WordPressa, którego wymiary podać (domyślnie oryginał).
+ * @return string Atrybuty ze spacją na początku albo pusty tekst.
+ */
+function doginvoice_image_dimensions( $image, $size = '' ) {
+	if ( ! is_array( $image ) ) {
+		return '';
+	}
+
+	$width  = (int) ( $size ? ( $image['sizes'][ $size . '-width' ] ?? 0 ) : ( $image['width'] ?? 0 ) );
+	$height = (int) ( $size ? ( $image['sizes'][ $size . '-height' ] ?? 0 ) : ( $image['height'] ?? 0 ) );
+
+	if ( $width < 2 || $height < 2 ) {
+		return '';
+	}
+
+	return sprintf( ' width="%d" height="%d"', $width, $height );
+}

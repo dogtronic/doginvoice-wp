@@ -159,7 +159,8 @@
                 <span class="integrations-swiper-item-icon">
                   <img
                     src="<?php echo esc_url( $integration_logo['url'] ); ?>"
-                    alt="<?php echo esc_attr( get_sub_field( 'name' ) ); ?>" />
+                    alt="<?php echo esc_attr( get_sub_field( 'name' ) ); ?>"<?php echo doginvoice_image_dimensions( $integration_logo ); // phpcs:ignore WordPress.Security.EscapeOutput -- same liczby. ?>
+                    loading="lazy" />
                 </span>
                 <span class="integrations-swiper-item-title typography--body-sm"><?php echo esc_html( get_sub_field( 'name' ) ); ?></span>
               </div>

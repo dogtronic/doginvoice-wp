@@ -307,7 +307,8 @@
     }
 
     &-credit-link-wrap {
-      color: $color-green;
+      // Ciemniejsza zieleń: jasna zieleń marki ma na białym tle kontrast poniżej 2:1.
+      color: #238636;
       font-weight: $fw-semibold;
     }
   }

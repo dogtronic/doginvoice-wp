@@ -75,7 +75,7 @@
                   <p><?php echo esc_html( $paragraph ); ?></p>
                 <?php endforeach; ?>
               </div>
-              <div class="testimonials-card-stars" aria-label="Ocena: <?php echo esc_attr( $testimonial_rating ); ?> na 5">
+              <div class="testimonials-card-stars" role="img" aria-label="Ocena: <?php echo esc_attr( $testimonial_rating ); ?> na 5">
                 <?php for ( $star = 0; $star < $testimonial_rating; $star++ ) : ?>
                   <span aria-hidden="true">★</span>
                 <?php endfor; ?>

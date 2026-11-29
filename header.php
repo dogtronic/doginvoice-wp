@@ -18,6 +18,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/src/assets/images/favicon.svg" />
+  <?php // Dwa kroje używane w nagłówku i pierwszym ekranie; adres bez ?ver, taki sam jak w src/scss/_fonts.scss. ?>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo esc_url( get_template_directory_uri() . '/src/assets/fonts/Inter_28pt-Regular.woff2' ); ?>" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo esc_url( get_template_directory_uri() . '/src/assets/fonts/Inter_28pt-Medium.woff2' ); ?>" />
   <?php if ( ! is_page_template( 'page-doginvoice-box.php' ) ) : // Box ich nie używa (por. footer.php) ?>
   <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.css' ) ); ?>" />
   <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/tippy.css' ) ); ?>" />
@@ -96,8 +99,9 @@
 
   <header class="site-header">
     <nav class="site-header-nav" aria-label="Główna nawigacja">
-      <a href="<?php echo esc_url(home_url('/')); ?>" class="site-header-nav-logo no-hover-effect">
+      <a href="<?php echo esc_url(home_url('/')); ?>" class="site-header-nav-logo no-hover-effect" aria-label="Doginvoice – strona główna">
         <svg
+          aria-hidden="true"
           width="186"
           height="31"
           viewBox="0 0 186 31"

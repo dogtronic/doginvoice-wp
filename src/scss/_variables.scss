@@ -2,7 +2,8 @@
 
 // Colors
 $color-dark: rgba(23, 23, 23, 1);
-$color-grey: rgba(78, 86, 78, 0.8);
+// 0.85 zamiast 0.8: kontrast tekstu na beżowym tle powyżej 4,5:1 (WCAG AA).
+$color-grey: rgba(78, 86, 78, 0.85);
 $color-white: rgba(255, 255, 255, 1);
 $color-beige-light: rgba(248, 247, 241, 1);
 

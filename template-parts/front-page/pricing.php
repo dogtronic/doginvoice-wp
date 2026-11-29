@@ -41,6 +41,9 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
           <?php echo esc_html( $pricing_description ); ?>
         </p>
       </header>
+      <?php else : ?>
+      <?php // Niewidoczny nagłówek, żeby tytuły planów (H3) nie następowały od razu po H1 podstrony. ?>
+      <h2 class="visually-hidden">Plany i ceny</h2>
       <?php endif; ?>
 
       <?php // Domyślnie wybrane rozliczenie roczne; przełączanie obsługuje src/js/pricing.js. ?>

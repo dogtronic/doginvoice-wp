@@ -16,12 +16,16 @@ $trust_heading = get_field( 'trust_heading' );
       <div class="trust-logos swiper">
         <div class="swiper-wrapper">
           <?php while ( have_rows( 'trust_logos' ) ) : the_row(); ?>
-            <?php $trust_logo = get_sub_field( 'logo' ); ?>
+            <?php
+            $trust_logo = get_sub_field( 'logo' );
+            // Logo ma 48 px wysokości: wystarcza rozmiar „medium” (dla SVG i małych plików to oryginał).
+            $trust_logo_src = $trust_logo['sizes']['medium'] ?? $trust_logo['url'];
+            ?>
             <div class="trust-logos-item swiper-slide">
               <img
                 class="trust-logos-item-image"
-                src="<?php echo esc_url( $trust_logo['url'] ); ?>"
-                alt="<?php echo esc_attr( $trust_logo['alt'] ); ?>" />
+                src="<?php echo esc_url( $trust_logo_src ); ?>"
+                alt="<?php echo esc_attr( $trust_logo['alt'] ); ?>"<?php echo doginvoice_image_dimensions( $trust_logo, 'medium' ); // phpcs:ignore WordPress.Security.EscapeOutput -- same liczby. ?> />
             </div>
           <?php endwhile; ?>
         </div>
