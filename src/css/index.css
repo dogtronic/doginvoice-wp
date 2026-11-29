@@ -5992,6 +5992,28 @@ html.is-promo-modal-open body {
   font-weight: 600;
 }
 
+.testimonials-proof--hero {
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .testimonials-proof--hero {
+    gap: 16px;
+    margin-top: 32px;
+  }
+}
+.testimonials-proof--hero .testimonials-proof-avatar {
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+}
+.testimonials-proof--hero .testimonials-proof-avatars {
+  padding-left: 10px;
+}
+.testimonials-proof--hero .testimonials-proof-text {
+  max-width: 28em;
+}
+
 .faq {
   position: relative;
   z-index: 1;

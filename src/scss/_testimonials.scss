@@ -242,3 +242,28 @@
     }
   }
 }
+
+// Ten sam pasek w górnej sekcji strony głównej, pod przyciskami.
+.testimonials-proof--hero {
+  gap: 12px;
+  margin-top: $spacing-sm;
+
+  @media #{$min-md} {
+    gap: $spacing-xs;
+    margin-top: $spacing-md;
+  }
+
+  .testimonials-proof-avatar {
+    width: 36px;
+    height: 36px;
+    margin-left: -10px;
+  }
+
+  .testimonials-proof-avatars {
+    padding-left: 10px;
+  }
+
+  .testimonials-proof-text {
+    max-width: 28em;
+  }
+}

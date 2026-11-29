@@ -70,6 +70,7 @@ $hero_box_img       = get_template_directory_uri() . '/src/assets/images/box';
         </span>
       </a>
     </div>
+    <?php doginvoice_social_proof( 'hero' ); ?>
   </div>
   <div class="hero-middle" data-aos="fade-zoom-in" data-aos-delay="400">
     <p class="hero-middle-text typography--h3 ff-special"><?php echo esc_html($hero_badge_time); ?></p>

@@ -1073,6 +1073,51 @@ function doginvoice_testimonials_proof_avatars() {
 }
 
 /**
+ * Pasek „Zaufało nam…”: kółka ze zdjęciami i tekst. Pod opiniami
+ * i w górnej sekcji strony głównej; treść z zakładki „9. Opinie”.
+ *
+ * @param string $variant Pusty tekst (pod opiniami) albo 'hero'.
+ */
+function doginvoice_social_proof( $variant = '' ) {
+	$front_id = (int) get_option( 'page_on_front' );
+	$text     = $front_id && function_exists( 'get_field' ) ? get_field( 'testimonials_proof_text', $front_id ) : null;
+
+	if ( null === $text || false === $text ) {
+		$text = doginvoice_testimonials_proof_default();
+	}
+
+	if ( '' === trim( (string) $text ) ) {
+		return;
+	}
+
+	$avatars = doginvoice_testimonials_proof_avatars();
+	$is_hero = 'hero' === $variant;
+	?>
+	<div
+		class="testimonials-proof<?php echo $is_hero ? ' testimonials-proof--hero' : ''; ?>"
+		data-aos="fade-up"
+		<?php echo $is_hero ? 'data-aos-delay="100" data-aos-anchor=".hero"' : ''; ?>>
+		<?php if ( $avatars ) : ?>
+			<div class="testimonials-proof-avatars" aria-hidden="true">
+				<?php foreach ( $avatars as $avatar ) : ?>
+					<img
+						class="testimonials-proof-avatar"
+						src="<?php echo esc_url( $avatar['url'] ); ?>"
+						alt=""
+						width="44"
+						height="44"
+						<?php echo $is_hero ? '' : 'loading="lazy"'; ?> />
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+		<p class="testimonials-proof-text typography--body-<?php echo $is_hero ? 'sm' : 'md'; ?>" data-remove-orphans>
+			<?php echo wp_kses( $text, array( 'strong' => array(), 'b' => array(), 'br' => array() ) ); ?>
+		</p>
+	</div>
+	<?php
+}
+
+/**
  * Testimonials section fields (front-page.php, <section class="testimonials">).
  *
  * Avatar initials are derived from the name and the avatar color cycles
@@ -1155,7 +1200,7 @@ function doginvoice_acf_testimonials_fields() {
 				),
 				array(
 					'key'   => 'field_doginvoice_testimonials_proof_tab',
-					'label' => 'Pasek pod opiniami',
+					'label' => 'Pasek „Zaufało nam”',
 					'type'  => 'tab',
 				),
 				array(
@@ -1166,7 +1211,7 @@ function doginvoice_acf_testimonials_fields() {
 					'rows'          => 2,
 					'new_lines'     => '',
 					'default_value' => doginvoice_testimonials_proof_default(),
-					'instructions'  => 'Liczby można pogrubić znacznikiem &lt;strong&gt;. Puste pole ukrywa cały pasek.',
+					'instructions'  => 'Liczby można pogrubić znacznikiem &lt;strong&gt;. Pasek jest pod opiniami i w górnej sekcji strony (pod przyciskami). Puste pole ukrywa go w obu miejscach.',
 				),
 				array(
 					'key'           => 'field_doginvoice_testimonials_proof_avatars',
