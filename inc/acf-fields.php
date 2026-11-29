@@ -1039,7 +1039,7 @@ function doginvoice_acf_integrations_fields() {
  * @return string
  */
 function doginvoice_testimonials_proof_default() {
-	return 'Zaufało nam ponad <strong>400 przedsiębiorców</strong>. Przetwarzamy dla nich już ponad <strong>50&nbsp;000 faktur</strong> miesięcznie.';
+	return 'Ponad <strong>400 przedsiębiorców</strong> przetwarza u nas <strong>50&nbsp;000 faktur</strong> miesięcznie.';
 }
 
 /**
