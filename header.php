@@ -4,7 +4,7 @@
  * The header for this theme
  *
  * Contains the opening <html>/<head>, third-party CSS/JS from the
- * front-page design, and the site header/nav (desktop + mobile).
+ * front-page design (served from src/vendor/, see src/vendor/README.md), and the site header/nav (desktop + mobile).
  * Shared by every template via get_header().
  *
  * @package doginvoice
@@ -19,13 +19,11 @@
 
   <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/src/assets/images/favicon.svg" />
   <?php if ( ! is_page_template( 'page-doginvoice-box.php' ) ) : // Box ich nie używa (por. footer.php) ?>
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css" />
+  <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.css' ) ); ?>" />
+  <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/tippy.css' ) ); ?>" />
   <?php endif; ?>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/aos.css' ) ); ?>" />
+  <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/aos.js' ) ); ?>" defer></script>
   <?php wp_head(); ?>
   <?php if ( ! is_page_template( 'page-doginvoice-box.php' ) && ! doginvoice_landing_setting( 'lp_hide_chat', false ) ) : // bez czatu: Box i landingi z wyłączonym czatem ?>
   <!-- Smartsupp Live Chat script -->

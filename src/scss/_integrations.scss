@@ -235,3 +235,23 @@
     }
   }
 }
+
+// Link do podstrony Integracje pod grafiką z logotypami.
+.integrations-more {
+  position: relative;
+  z-index: 2;
+  margin-top: $spacing-md;
+  text-align: center;
+}
+
+// Podwójny selektor, żeby wygrać z ogólnym stylem linków w _base.scss.
+.integrations-more a.integrations-more-link {
+  color: $color-white;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: $color-green;
+  }
+}

@@ -5,8 +5,15 @@
  * Minimalistyczna tabela porównawcza. Na mobile wiersze składają się w bloki,
  * a nazwy kolumn pochodzą z atrybutów data-label (src/scss/_accountant.scss).
  *
+ * Z $args['embedded'] to blok wewnątrz sekcji „Dlaczego Doginvoice?”
+ * (nagłówek H3, bez własnych odstępów sekcji), a nie osobna sekcja.
+ *
  * @package doginvoice
  */
+
+$accountant_embedded = ! empty( $args['embedded'] );
+$accountant_tag      = $accountant_embedded ? 'div' : 'section';
+$accountant_heading  = $accountant_embedded ? 'h3' : 'h2';
 
 $accountant_columns = array( 'Księgowa', 'DogInvoice' );
 $accountant_rows    = array(
@@ -34,17 +41,18 @@ $accountant_rows    = array(
 );
 ?>
     <!-- ===== KSIĘGOWA A DOGINVOICE ===== -->
-    <section
+    <<?php echo $accountant_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- stała nazwa znacznika. ?>
       id="accountant"
-      class="accountant max-width"
+      class="accountant<?php echo $accountant_embedded ? ' accountant--embedded' : ' max-width'; ?>"
+      <?php echo $accountant_embedded ? 'role="group"' : ''; ?>
       aria-labelledby="accountant-title">
-      <h2
+      <<?php echo $accountant_heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>
         id="accountant-title"
         class="accountant-title typography--h3"
         data-remove-orphans
         data-aos="fade-up">
         Co robi księgowa, a co pokazuje DogInvoice
-      </h2>
+      </<?php echo $accountant_heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 
       <table class="accountant-table" data-aos="fade-up">
         <thead>
@@ -76,4 +84,4 @@ $accountant_rows    = array(
           <?php endforeach; ?>
         </tbody>
       </table>
-    </section>
+    </<?php echo $accountant_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>

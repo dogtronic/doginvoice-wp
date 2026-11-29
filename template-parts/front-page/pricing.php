@@ -2,8 +2,18 @@
 /**
  * Front page section: Cennik
  *
+ * Używana też na podstronie Cennik (template-pricing.php), która ma własny
+ * nagłówek z H1 i przekazuje w $args:
+ *   hide_header (bool)   bez plakietki, tytułu i opisu sekcji,
+ *   labelledby  (string) id nagłówka, który wtedy opisuje sekcję,
+ *   reviews     (bool)   false = dane strukturalne bez opinii (nie ma ich na tej stronie).
+ *
  * @package doginvoice
  */
+
+$pricing_hide_header = ! empty( $args['hide_header'] );
+$pricing_labelledby  = $pricing_hide_header && ! empty( $args['labelledby'] ) ? $args['labelledby'] : 'pricing-title';
+$pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
 ?>
     <?php
     $pricing_badge       = get_field( 'pricing_badge' );
@@ -11,7 +21,8 @@
     $pricing_description = get_field( 'pricing_description' );
     ?>
     <!-- ===== CENNIK ===== -->
-    <section id="price" class="pricing" aria-labelledby="pricing-title">
+    <section id="price" class="pricing" aria-labelledby="<?php echo esc_attr( $pricing_labelledby ); ?>">
+      <?php if ( ! $pricing_hide_header ) : ?>
       <header class="pricing-header">
         <div
           class="pricing-header-badge badge badge--white"
@@ -30,6 +41,7 @@
           <?php echo esc_html( $pricing_description ); ?>
         </p>
       </header>
+      <?php endif; ?>
 
       <?php // Domyślnie wybrane rozliczenie roczne; przełączanie obsługuje src/js/pricing.js. ?>
       <div class="pricing-switcher" data-aos="fade-up">
@@ -182,7 +194,10 @@
     </section>
 
     <?php
-    $schema_offers = array();
+    // Oferty wskazują podstronę Cennik, a gdy jej nie ma, sekcję na stronie głównej.
+    $schema_offer_url = doginvoice_subpage_url( 'template-pricing.php' );
+    $schema_offer_url = $schema_offer_url ? $schema_offer_url : home_url( '/#price' );
+    $schema_offers    = array();
     while ( have_rows( 'pricing_plans' ) ) : the_row();
       $schema_price_monthly = get_sub_field( 'price_monthly' );
       if ( '' === $schema_price_monthly || null === $schema_price_monthly ) {
@@ -193,7 +208,7 @@
         'name'          => get_sub_field( 'title' ),
         'price'         => (string) $schema_price_monthly,
         'priceCurrency' => 'PLN',
-        'url'           => home_url( '/#price' ),
+        'url'           => $schema_offer_url,
       );
     endwhile;
 
@@ -211,7 +226,7 @@
       // Opinie z sekcji „Opinie” na tej samej stronie (testimonials.php).
       // Tylko wpisy z oceną 1–5 i treścią, tak jak są widoczne na stronie.
       $schema_reviews = array();
-      foreach ( (array) get_field( 'testimonials_items' ) as $schema_item ) {
+      foreach ( $pricing_reviews ? (array) get_field( 'testimonials_items' ) : array() as $schema_item ) {
         $schema_rating = isset( $schema_item['rating'] ) ? (int) $schema_item['rating'] : 0;
         $schema_body   = isset( $schema_item['body'] ) ? trim( preg_replace( '/\s+/', ' ', (string) $schema_item['body'] ) ) : '';
         $schema_name   = isset( $schema_item['name'] ) ? trim( (string) $schema_item['name'] ) : '';

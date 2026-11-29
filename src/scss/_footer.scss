@@ -202,6 +202,19 @@
       color: $color-grey;
     }
 
+    // Wiersz „Obserwuj nas” z ikonami profili.
+    &-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+
+      &-label {
+        margin-right: 4px;
+        color: $color-dark;
+      }
+    }
+
     &-social {
       display: inline-flex;
       align-items: center;

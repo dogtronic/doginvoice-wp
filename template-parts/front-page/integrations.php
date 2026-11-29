@@ -8,6 +8,8 @@
     <?php
     $integrations_badge = get_field( 'integrations_badge' );
     $integrations_title = get_field( 'integrations_title' );
+    // Link do podstrony Integracje, wszędzie poza nią samą.
+    $integrations_more = is_page_template( 'template-integrations.php' ) ? '' : doginvoice_subpage_url( 'template-integrations.php' );
     ?>
     <!-- ===== INTEGRACJE ===== -->
     <section
@@ -497,4 +499,10 @@
           </svg>
         </div>
       </div>
+
+      <?php if ( $integrations_more ) : ?>
+        <p class="integrations-more" data-aos="fade-up">
+          <a class="integrations-more-link typography--body-md" href="<?php echo esc_url( $integrations_more ); ?>">Zobacz wszystkie integracje</a>
+        </p>
+      <?php endif; ?>
     </section>

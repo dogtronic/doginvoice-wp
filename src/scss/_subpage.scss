@@ -1,0 +1,95 @@
+@use "variables" as *;
+
+// Podstrony Cennik i Integracje (template-pricing.php,
+// template-integrations.php). Nagłówek z H1 jak na stronie kontaktowej,
+// pod nim sekcje ze strony głównej i kafelki .why-us-grid.
+
+.subpage {
+  animation: fadeIn 0.5s 0.3s ease-out forwards;
+  opacity: 0;
+  width: 100%;
+  margin-top: 150px;
+
+  @media #{$min-lg} {
+    margin-top: 170px;
+  }
+
+  @media #{$min-xl} {
+    margin-top: 230px;
+  }
+
+  // Pasek z logotypami banków tuż pod kafelkami „Bank i płatności”.
+  .lp-section:has(+ .trust) {
+    padding-bottom: $spacing-md;
+  }
+
+  .trust {
+    padding-top: 0;
+  }
+
+  // Sekcja cennika bez własnego nagłówka: odstęp daje już nagłówek strony.
+  .pricing {
+    padding-top: 0;
+    background-color: transparent;
+  }
+}
+
+.subpage-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+  padding: 0 $spacing-sm $spacing-lg;
+  text-align: center;
+
+  @media #{$min-lg} {
+    padding: 0 $spacing-lg $spacing-lg;
+  }
+
+  &-title {
+    max-width: 14em;
+    text-wrap: balance;
+  }
+
+  &-lead {
+    max-width: 40em;
+    color: $color-grey;
+    line-height: 1.6;
+  }
+}
+
+// Logotypy integracji albo ikona na górze kafelka. Logotypy nie są
+// powiększane ponad rozmiar pliku (KSeF to niski napis).
+.subpage-card-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs;
+  min-height: 40px;
+  margin-bottom: 4px;
+}
+
+.subpage-card-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 36px;
+
+  &--icon {
+    width: 40px;
+    height: 40px;
+    max-height: none;
+    object-fit: contain;
+    margin-left: -4px;
+  }
+}
+
+// Podwójny selektor, żeby wygrać z ogólnym stylem linków w _base.scss.
+.subpage a.subpage-card-link {
+  margin-top: auto;
+  color: $color-dark;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

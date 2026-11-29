@@ -267,7 +267,7 @@ function doginvoice_landing_lines( $text ) {
  *
  * @param string $slug Nazwa pliku w template-parts/front-page/.
  */
-function doginvoice_landing_front_part( $slug ) {
+function doginvoice_landing_front_part( $slug, $args = array() ) {
 	$front_id = (int) get_option( 'page_on_front' );
 	if ( ! $front_id ) {
 		return;
@@ -278,7 +278,7 @@ function doginvoice_landing_front_part( $slug ) {
 	};
 
 	add_filter( 'acf/pre_load_post_id', $use_front_page, 20, 2 );
-	get_template_part( 'template-parts/front-page/' . $slug );
+	get_template_part( 'template-parts/front-page/' . $slug, null, $args );
 	remove_filter( 'acf/pre_load_post_id', $use_front_page, 20 );
 }
 

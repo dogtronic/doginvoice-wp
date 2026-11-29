@@ -3,3 +3,5 @@ node_modules/
 package-lock.json
 vendor/
 *.log
+# Biblioteki JS/CSS serwowane lokalnie (GSAP, Swiper itd.), nie Composer.
+!src/vendor/

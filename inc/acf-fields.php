@@ -1402,9 +1402,23 @@ function doginvoice_acf_text_page_fields() {
 						'value'    => 'template-changelog.php',
 					),
 				),
+				array(
+					array(
+						'param'    => 'page_template',
+						'operator' => '==',
+						'value'    => 'template-pricing.php',
+					),
+				),
+				array(
+					array(
+						'param'    => 'page_template',
+						'operator' => '==',
+						'value'    => 'template-integrations.php',
+					),
+				),
 			),
 			'active'      => true,
-			'description' => 'Odznaka, tytuł wyświetlany i lead nad treścią (template-text.php, template-contact.php, template-changelog.php).',
+			'description' => 'Odznaka, tytuł wyświetlany i lead nad treścią (template-text.php, template-contact.php, template-changelog.php, template-pricing.php, template-integrations.php).',
 		)
 	);
 }

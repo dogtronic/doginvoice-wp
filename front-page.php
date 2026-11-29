@@ -23,10 +23,10 @@ get_header();
     <?php get_template_part( 'template-parts/front-page/offer' ); ?>
     <?php get_template_part( 'template-parts/front-page/features' ); ?>
     <?php get_template_part( 'template-parts/front-page/payments' ); ?>
-    <?php get_template_part( 'template-parts/front-page/why-us' ); ?>
-    <?php get_template_part( 'template-parts/front-page/accountant' ); ?>
-    <?php // Sekcja Doginvoice Box ukryta na czas kampanii zapowiadającej; odkomentuj, żeby wróciła. ?>
-    <?php get_template_part( 'template-parts/front-page/box' ); ?>
+    <?php // Tabela „księgowa a Doginvoice” jest częścią sekcji „Dlaczego Doginvoice?”. ?>
+    <?php get_template_part( 'template-parts/front-page/why-us', null, array( 'accountant' => true ) ); ?>
+    <?php // Sekcja Doginvoice Box zdjęta ze strony głównej: Box ma pasek nad nagłówkiem, pozycję w menu i własną stronę. Odkomentuj, żeby wróciła. ?>
+    <?php // get_template_part( 'template-parts/front-page/box' ); ?>
     <?php get_template_part( 'template-parts/front-page/pricing' ); ?>
     <?php get_template_part( 'template-parts/front-page/pricing-modal' ); ?>
     <?php get_template_part( 'template-parts/front-page/demo-modal' ); ?>
@@ -34,7 +34,24 @@ get_header();
     <?php get_template_part( 'template-parts/front-page/integrations' ); ?>
     <?php get_template_part( 'template-parts/front-page/testimonials' ); ?>
     <?php get_template_part( 'template-parts/front-page/founder' ); ?>
-    <?php get_template_part( 'template-parts/front-page/faq' ); ?>
+    <?php
+    // Pytania o cennik i integracje są na podstronach; tutaj zostają linki.
+    // Kategoria znika ze strony głównej tylko wtedy, gdy jej podstrona istnieje.
+    $front_faq_moved = array_filter(
+      array(
+        'Cennik i płatności' => doginvoice_subpage_url( 'template-pricing.php' ),
+        'Integracje'         => doginvoice_subpage_url( 'template-integrations.php' ),
+      )
+    );
+    get_template_part(
+      'template-parts/front-page/faq',
+      null,
+      array(
+        'exclude'    => array_keys( $front_faq_moved ),
+        'more_links' => $front_faq_moved,
+      )
+    );
+    ?>
     <?php get_template_part( 'template-parts/front-page/blog' ); ?>
   </main>
 

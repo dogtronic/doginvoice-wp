@@ -297,3 +297,26 @@
     }
   }
 }
+
+// Linki do pytań przeniesionych na podstrony (Cennik, Integracje).
+.faq-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px $spacing-sm;
+  width: 100%;
+  margin-top: $spacing-md;
+  color: $color-grey;
+
+  @media #{$min-lg} {
+    margin-top: $spacing-lg;
+  }
+}
+
+// Podwójny selektor, żeby wygrać z ogólnym stylem linków w _base.scss.
+.faq-more a.faq-more-link {
+  color: $color-dark;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

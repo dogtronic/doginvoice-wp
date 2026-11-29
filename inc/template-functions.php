@@ -30,6 +30,10 @@ function doginvoice_body_classes( $classes ) {
 		$classes[] = 'page-404';
 	} elseif ( is_page_template( 'page-doginvoice-box.php' ) ) {
 		$classes[] = 'page-box';
+	} elseif ( is_page_template( array( 'template-pricing.php', 'template-integrations.php' ) ) ) {
+		// Podstrony Cennik i Integracje kończą się sekcją FAQ jak strona główna,
+		// więc mają jej ciemną stopkę.
+		$classes[] = 'page-subpage';
 	} elseif ( ( is_page() && ! is_front_page() ) || is_singular( 'post' ) ) {
 		$classes[] = 'page-text';
 	}

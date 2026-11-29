@@ -444,19 +444,46 @@ if (is_front_page()) {
           Automatyzacja faktur z AI i pełna integracja z KSeF. Oszczędzaj
           czas, eliminuj błędy i miej kontrolę nad finansami.
         </p>
-        <a
-          class="footer-content-social no-hover-effect"
-          href="https://www.instagram.com/doginvoice/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Obserwuj nas na Instagramie">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" />
-          </svg>
-          <span>Obserwuj nas</span>
-        </a>
+        <?php // Profile Doginvoice: te same adresy co w „sameAs” danych strukturalnych (inc/subpages.php). ?>
+        <div class="footer-content-socials">
+          <span class="footer-content-socials-label typography--body-md">Obserwuj nas</span>
+          <a
+            class="footer-content-social no-hover-effect"
+            href="https://www.instagram.com/doginvoice/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Doginvoice na Instagramie">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.25" cy="6.75" r="0.6" fill="currentColor" />
+            </svg>
+          </a>
+          <a
+            class="footer-content-social no-hover-effect"
+            href="https://www.linkedin.com/company/145365201/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Doginvoice na LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M8 11v5.5" />
+              <circle cx="8" cy="7.75" r="0.6" fill="currentColor" />
+              <path d="M12 16.5V11" />
+              <path d="M12 13.25a2.25 2.25 0 0 1 4.5 0v3.25" />
+            </svg>
+          </a>
+          <a
+            class="footer-content-social no-hover-effect"
+            href="https://www.facebook.com/profile.php?id=61594852624894"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Doginvoice na Facebooku">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       <nav class="footer-nav" aria-label="Stopka">
@@ -534,6 +561,7 @@ $organization_schema = array(
   'name'     => get_bloginfo('name'),
   'url'      => home_url('/'),
   'logo'     => get_template_directory_uri() . '/src/assets/images/logo.svg',
+  'sameAs'   => doginvoice_social_profiles(),
 );
 ?>
 <script type="application/ld+json">
@@ -556,19 +584,19 @@ if ( $light_scripts ) :
       // przejściu na inną stronę nagłówek zostałby bez menu. Stąd zwykłe przeładowanie. ?>
 <script>window.__noPageTransitions = true;</script>
 <?php endif; ?>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/gsap.min.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/barba.umd.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/page-transitions.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/index.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/header.js' ) ); ?>" defer></script>
 <?php if ( ! $light_scripts ) : ?>
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/popper.min.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/tippy.umd.min.js' ) ); ?>" defer></script>
 <?php endif; ?>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/ScrollTrigger.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/gsap-animations.js' ) ); ?>" defer></script>
 <?php if ( ! $light_scripts ) : ?>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/pricing.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/demo-modal.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/promo-modal.js' ) ); ?>" defer></script>
@@ -577,7 +605,7 @@ if ( $light_scripts ) :
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/integrations-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/testimonials-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/faq.js' ) ); ?>" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/lottie.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/features-lottie.js' ) ); ?>" defer></script>
 <?php endif; ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/front-meta-events.js' ) ); ?>" defer></script>

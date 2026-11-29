@@ -154,3 +154,13 @@ $accountant-line: rgba(23, 23, 23, 0.1);
     color: $color-dark-green;
   }
 }
+
+// Tabela jako część sekcji „Dlaczego Doginvoice?” na stronie głównej:
+// odstępy boczne daje sekcja, zostaje tylko odstęp od kafelków.
+.accountant--embedded {
+  padding: $spacing-lg 0 0;
+
+  @media #{$min-lg} {
+    padding-top: $spacing-xl;
+  }
+}
