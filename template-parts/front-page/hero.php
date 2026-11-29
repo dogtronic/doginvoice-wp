@@ -5,6 +5,11 @@
  *
  * @package doginvoice
  */
+
+// Przezroczysty obrazek 1×1: na telefonie zastępuje zrzuty z wersji desktopowej,
+// a na desktopie obrazek mobilny, żeby przeglądarka nie pobierała plików, których
+// nie pokazuje (próg 768 px jak $min-md w src/scss/_variables.scss).
+$hero_blank_image = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 ?>
 <!-- ===== HERO ===== -->
 <?php
@@ -71,66 +76,87 @@ $hero_box_img       = get_template_directory_uri() . '/src/assets/images/box';
     <span class="hero-middle-caption typography--body-md"><?php echo esc_html($hero_badge_caption); ?></span>
   </div>
   <div class="hero-media">
-    <img
-      class="hero-media-mobile"
-      src="<?php echo esc_url($hero_media['mobile']['url']); ?>"
-      alt="<?php echo esc_attr($hero_media['mobile']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['mobile'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> />
+    <picture>
+      <source media="(min-width: 768px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+      <img
+        class="hero-media-mobile"
+        src="<?php echo esc_url($hero_media['mobile']['url']); ?>"
+        alt="<?php echo esc_attr($hero_media['mobile']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['mobile'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> />
+    </picture>
 
     <div class="hero-media-desktop">
       <div class="hero-media-main">
-        <img
-          src="<?php echo esc_url($hero_media['main']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['main']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['main'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['main']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['main']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['main'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?> />
+        </picture>
       </div>
 
       <div class="hero-media-screen hero-media-screen--1">
-        <img
-          src="<?php echo esc_url($hero_media['screen_1']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['screen_1']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_1'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          aria-hidden="true"
-          data-aos="fade-zoom-in"
-          data-aos-delay="400"
-          data-aos-anchor=".hero" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['screen_1']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['screen_1']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_1'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            aria-hidden="true"
+            data-aos="fade-zoom-in"
+            data-aos-delay="400"
+            data-aos-anchor=".hero" />
+        </picture>
       </div>
 
       <div class="hero-media-screen hero-media-screen--2">
-        <img
-          src="<?php echo esc_url($hero_media['screen_2']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['screen_2']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_2'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          aria-hidden="true"
-          data-aos="fade-zoom-in"
-          data-aos-delay="400"
-          data-aos-anchor=".hero" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['screen_2']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['screen_2']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_2'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            aria-hidden="true"
+            data-aos="fade-zoom-in"
+            data-aos-delay="400"
+            data-aos-anchor=".hero" />
+        </picture>
       </div>
 
       <div class="hero-media-screen hero-media-screen--3">
-        <img
-          src="<?php echo esc_url($hero_media['screen_3']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['screen_3']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_3'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          aria-hidden="true"
-          data-aos="fade-zoom-in"
-          data-aos-delay="400"
-          data-aos-anchor=".hero" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['screen_3']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['screen_3']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_3'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            aria-hidden="true"
+            data-aos="fade-zoom-in"
+            data-aos-delay="400"
+            data-aos-anchor=".hero" />
+        </picture>
       </div>
 
       <div class="hero-media-screen hero-media-screen--4">
-        <img
-          src="<?php echo esc_url($hero_media['screen_4']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['screen_4']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_4'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          aria-hidden="true"
-          data-aos="fade-zoom-in"
-          data-aos-delay="400"
-          data-aos-anchor=".hero" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['screen_4']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['screen_4']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_4'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            aria-hidden="true"
+            data-aos="fade-zoom-in"
+            data-aos-delay="400"
+            data-aos-anchor=".hero" />
+        </picture>
       </div>
 
       <div class="hero-media-screen hero-media-screen--5">
-        <img
-          src="<?php echo esc_url($hero_media['screen_5']['url']); ?>"
-          alt="<?php echo esc_attr($hero_media['screen_5']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_5'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-          aria-hidden="true"
-          data-aos="fade-zoom-in"
-          data-aos-delay="400"
-          data-aos-anchor=".hero" />
+        <picture>
+          <source media="(max-width: 767px)" srcset="<?php echo esc_attr( $hero_blank_image ); ?>" />
+          <img
+            src="<?php echo esc_url($hero_media['screen_5']['url']); ?>"
+            alt="<?php echo esc_attr($hero_media['screen_5']['alt']); ?>"<?php echo doginvoice_image_dimensions( $hero_media['screen_5'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+            aria-hidden="true"
+            data-aos="fade-zoom-in"
+            data-aos-delay="400"
+            data-aos-anchor=".hero" />
+        </picture>
       </div>
 
       <?php // Doginvoice Box: wycięte zdjęcie produktu, linkuje do strony Boxa. ?>

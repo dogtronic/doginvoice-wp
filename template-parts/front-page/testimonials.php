@@ -49,7 +49,8 @@
             $avatar_color = $testimonial_avatar_colors[ $testimonial_index % count( $testimonial_avatar_colors ) ];
             $testimonial_index++;
             ?>
-            <article class="testimonials-card swiper-slide">
+            <?php // div, nie article: Swiper nadaje slajdom role="group", niedozwoloną na article. ?>
+        <div class="testimonials-card swiper-slide">
               <img
                 class="testimonials-card-quote"
                 src="<?php echo get_template_directory_uri(); ?>/src/assets/images/quote.svg"
@@ -80,7 +81,7 @@
                   <span aria-hidden="true">★</span>
                 <?php endfor; ?>
               </div>
-            </article>
+            </div>
           <?php endwhile; ?>
         </div>
       </div>
