@@ -85,4 +85,33 @@
           <?php endwhile; ?>
         </div>
       </div>
+
+      <?php
+      $front_id   = (int) get_option( 'page_on_front' );
+      $proof_text = get_field( 'testimonials_proof_text', $front_id );
+      if ( null === $proof_text || false === $proof_text ) {
+        $proof_text = doginvoice_testimonials_proof_default();
+      }
+      $proof_avatars = '' !== trim( (string) $proof_text ) ? doginvoice_testimonials_proof_avatars() : array();
+      ?>
+      <?php if ( '' !== trim( (string) $proof_text ) ) : ?>
+        <div class="testimonials-proof" data-aos="fade-up">
+          <?php if ( $proof_avatars ) : ?>
+            <div class="testimonials-proof-avatars" aria-hidden="true">
+              <?php foreach ( $proof_avatars as $proof_avatar ) : ?>
+                <img
+                  class="testimonials-proof-avatar"
+                  src="<?php echo esc_url( $proof_avatar['url'] ); ?>"
+                  alt=""
+                  width="44"
+                  height="44"
+                  loading="lazy" />
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <p class="testimonials-proof-text typography--body-md" data-remove-orphans>
+            <?php echo wp_kses( $proof_text, array( 'strong' => array(), 'b' => array(), 'br' => array() ) ); ?>
+          </p>
+        </div>
+      <?php endif; ?>
     </section>

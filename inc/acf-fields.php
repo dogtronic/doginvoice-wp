@@ -1034,6 +1034,45 @@ function doginvoice_acf_integrations_fields() {
 }
 
 /**
+ * Domyślny tekst paska pod opiniami.
+ *
+ * @return string
+ */
+function doginvoice_testimonials_proof_default() {
+	return 'Zaufało nam ponad <strong>400 przedsiębiorców</strong>. Przetwarzamy dla nich już ponad <strong>50&nbsp;000 faktur</strong> miesięcznie.';
+}
+
+/**
+ * Zdjęcia do paska pod opiniami: galeria ze strony głównej albo pliki
+ * z src/assets/images/avatars.
+ *
+ * @return array[] Wiersze z kluczem „url”.
+ */
+function doginvoice_testimonials_proof_avatars() {
+	$front_id = (int) get_option( 'page_on_front' );
+	$gallery  = $front_id && function_exists( 'get_field' ) ? (array) get_field( 'testimonials_proof_avatars', $front_id ) : array();
+	$avatars  = array();
+
+	foreach ( $gallery as $image ) {
+		$url = $image['sizes']['thumbnail'] ?? ( $image['url'] ?? '' );
+		if ( $url ) {
+			$avatars[] = array( 'url' => $url );
+		}
+	}
+
+	if ( $avatars ) {
+		return $avatars;
+	}
+
+	$files = glob( get_template_directory() . '/src/assets/images/avatars/*.{jpg,jpeg,png,webp}', GLOB_BRACE );
+	foreach ( (array) $files as $file ) {
+		$avatars[] = array( 'url' => doginvoice_asset_url( '/src/assets/images/avatars/' . basename( $file ) ) );
+	}
+
+	return $avatars;
+}
+
+/**
  * Testimonials section fields (front-page.php, <section class="testimonials">).
  *
  * Avatar initials are derived from the name and the avatar color cycles
@@ -1113,6 +1152,33 @@ function doginvoice_acf_testimonials_fields() {
 							'required'     => 1,
 						),
 					),
+				),
+				array(
+					'key'   => 'field_doginvoice_testimonials_proof_tab',
+					'label' => 'Pasek pod opiniami',
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'field_doginvoice_testimonials_proof_text',
+					'label'         => 'Tekst obok zdjęć',
+					'name'          => 'testimonials_proof_text',
+					'type'          => 'textarea',
+					'rows'          => 2,
+					'new_lines'     => '',
+					'default_value' => doginvoice_testimonials_proof_default(),
+					'instructions'  => 'Liczby można pogrubić znacznikiem &lt;strong&gt;. Puste pole ukrywa cały pasek.',
+				),
+				array(
+					'key'           => 'field_doginvoice_testimonials_proof_avatars',
+					'label'         => 'Zdjęcia (kółka z twarzami)',
+					'name'          => 'testimonials_proof_avatars',
+					'type'          => 'gallery',
+					'return_format' => 'array',
+					'preview_size'  => 'thumbnail',
+					'library'       => 'all',
+					'max'           => 8,
+					'mime_types'    => 'jpg, jpeg, png, webp',
+					'instructions'  => 'Kwadratowe zdjęcia twarzy, najlepiej 4–6. Gdy pole jest puste, pasek pokazuje zdjęcia z motywu (src/assets/images/avatars).',
 				),
 			),
 			'location'    => array(

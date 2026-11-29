@@ -5950,6 +5950,48 @@ html.is-promo-modal-open body {
   letter-spacing: 1px;
 }
 
+.testimonials-proof {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 64px;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .testimonials-proof {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+    text-align: left;
+  }
+}
+.testimonials-proof-avatars {
+  display: flex;
+  flex-shrink: 0;
+  padding-left: 12px;
+}
+.testimonials-proof-avatar {
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  border: 2px solid rgb(248, 247, 241);
+  border-radius: 50%;
+  background: rgb(255, 255, 255);
+  object-fit: cover;
+}
+.testimonials-proof-text {
+  max-width: 30em;
+  margin: 0;
+  color: rgba(78, 86, 78, 0.85);
+}
+.testimonials-proof-text strong {
+  color: rgb(23, 23, 23);
+  font-weight: 600;
+}
+
 .faq {
   position: relative;
   z-index: 1;
