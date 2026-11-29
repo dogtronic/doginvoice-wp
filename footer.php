@@ -611,6 +611,7 @@ if ( $light_scripts ) :
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/front-meta-events.js' ) ); ?>" defer></script>
 <?php if ( ! $light_scripts ) : ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/post-toc.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/glossary.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/partner-calculator.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/partner-meta-events.js' ) ); ?>" defer></script>
 <?php endif; ?>

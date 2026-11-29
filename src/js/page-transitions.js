@@ -112,6 +112,7 @@ barba.hooks.after(function ({ current, next }) {
     "initFeaturesLottie",
     "initFrontMetaEvents",
     "initPostToc",
+    "initGlossary",
     "initPartnerCalculator",
     "initPartnerMetaEvents",
     "initBox",

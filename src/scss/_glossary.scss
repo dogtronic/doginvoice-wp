@@ -1,0 +1,372 @@
+@use "variables" as *;
+
+// Słowniczek KSeF: lista haseł (archive-ksef_term.php) i strona hasła
+// (single-ksef_term.php). Strona hasła korzysta z układu wpisu bloga
+// (.blog-post w _blog.scss); tutaj są tylko elementy własne słowniczka.
+
+$glossary-line: rgba(23, 23, 23, 0.12);
+
+.glossary {
+  width: 100%;
+  max-width: calc($max-width - $spacing-lg * 2);
+  margin: 0 auto;
+  padding: 170px $spacing-xs 0;
+
+  @media #{$min-md} {
+    padding-right: $spacing-md;
+    padding-left: $spacing-md;
+  }
+
+  @media #{$min-lg} {
+    padding: 200px $spacing-lg 0;
+  }
+
+  @media #{$min-xl} {
+    padding-top: 230px;
+  }
+}
+
+.glossary-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.glossary-lead {
+  max-width: 42em;
+  color: $color-grey;
+  line-height: 1.6;
+}
+
+// ===== Wyszukiwarka, kategorie, litery =====
+.glossary-tools {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.glossary-search {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.glossary-search-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid $glossary-line;
+  background: $color-white;
+  color: $color-dark;
+  font: inherit;
+  font-size: var(--fs-body-md);
+
+  &::placeholder {
+    color: $color-grey;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-green;
+    outline-offset: 2px;
+  }
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glossary-filter {
+  padding: 8px 14px;
+  border: 1px solid $glossary-line;
+  background: transparent;
+  color: $color-dark;
+  font: inherit;
+  font-size: var(--fs-body-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: $color-white;
+  }
+
+  &.is-active {
+    border-color: $color-dark;
+    background: $color-dark;
+    color: $color-white;
+  }
+}
+
+.glossary-letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.glossary a.glossary-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: $color-dark;
+  font-weight: $fw-medium;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-white;
+  }
+
+  &.is-disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+}
+
+// ===== Lista haseł =====
+.glossary-group {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-md 0;
+  border-top: 1px solid $glossary-line;
+  scroll-margin-top: 120px;
+
+  @media #{$min-md} {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  @media #{$min-xl} {
+    scroll-margin-top: 170px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.glossary-group-letter {
+  color: $color-dark;
+}
+
+.glossary-items,
+.glossary-related-list {
+  display: grid;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media #{$min-md} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-sm;
+  }
+}
+
+.glossary-item[hidden] {
+  display: none;
+}
+
+// Podwójny selektor, żeby wygrać z ogólnym stylem linków w _base.scss.
+.glossary a.glossary-item-link,
+.glossary-term a.glossary-item-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: $spacing-sm;
+  background: $color-white;
+  color: $color-dark;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 1px $color-dark;
+  }
+}
+
+.glossary-item-title {
+  color: $color-dark;
+}
+
+.glossary-item-text {
+  color: $color-grey;
+  line-height: 1.55;
+}
+
+.glossary-item-category {
+  margin-top: auto;
+  padding-top: 4px;
+  color: $color-grey;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.glossary-empty {
+  padding: $spacing-lg 0;
+  color: $color-grey;
+  text-align: center;
+}
+
+// ===== Strona hasła =====
+.glossary-term-definition {
+  max-width: 44em;
+  color: $color-dark;
+}
+
+.glossary-term-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px $spacing-md;
+  margin: 0;
+  color: $color-grey;
+}
+
+.glossary-term-meta-row {
+  display: flex;
+  gap: 6px;
+
+  dt {
+    font-weight: $fw-medium;
+    color: $color-dark;
+
+    &::after {
+      content: ":";
+    }
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.glossary-term-body {
+  min-width: 0;
+}
+
+.glossary-term-note {
+  margin-top: $spacing-md;
+  padding: $spacing-sm;
+  border-left: 3px solid $color-green;
+  background: $color-white;
+
+  // Nagłówek w ramce nie potrzebuje górnego odstępu sekcji.
+  h2 {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.glossary-term-faq {
+  border-top: 1px solid $glossary-line;
+}
+
+.glossary-term-faq-item {
+  border-bottom: 1px solid $glossary-line;
+}
+
+.glossary-term-faq-question {
+  padding: 16px 32px 16px 0;
+  position: relative;
+  color: $color-dark;
+  font-weight: $fw-medium;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  [open] > &::after {
+    content: "–";
+  }
+}
+
+.glossary-term-faq-answer {
+  margin: 0;
+  padding: 0 32px 16px 0;
+}
+
+.glossary-related {
+  margin-top: $spacing-lg;
+}
+
+.glossary-related-title {
+  margin-bottom: $spacing-sm;
+  color: $color-dark;
+}
+
+.glossary-related-all {
+  margin-top: $spacing-sm;
+}
+
+.glossary-term a.glossary-related-all-link {
+  color: $color-dark;
+  font-weight: $fw-medium;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+// ===== Zachęta do Doginvoice =====
+.glossary-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  margin: $spacing-xl 0 0;
+  padding: $spacing-lg $spacing-sm;
+  background: $color-dark;
+  color: $color-white;
+  text-align: center;
+
+  @media #{$min-md} {
+    padding: $spacing-xl $spacing-lg;
+  }
+}
+
+.glossary-cta-title {
+  max-width: 20em;
+  color: $color-white;
+}
+
+.glossary-cta-text {
+  max-width: 40em;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+}
+
+.glossary-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}

@@ -198,6 +198,7 @@ require get_template_directory() . '/inc/subpages.php';
  * Plik llms.txt dla czatów AI.
  */
 require get_template_directory() . '/inc/llms.php';
+require get_template_directory() . '/inc/glossary.php';
 
 /**
  * Implement the Custom Header feature.
@@ -517,7 +518,9 @@ function doginvoice_page_heading( $post_id = null ) {
  * Breadcrumb trail for posts and pages.
  */
 function doginvoice_breadcrumbs() {
-	if ( ! is_singular( array( 'post', 'page' ) ) ) {
+	$glossary_archive = is_post_type_archive( 'ksef_term' );
+
+	if ( ! $glossary_archive && ! is_singular( array( 'post', 'page', 'ksef_term' ) ) ) {
 		return;
 	}
 
@@ -528,13 +531,18 @@ function doginvoice_breadcrumbs() {
 		),
 	);
 
-	if ( is_singular( 'post' ) ) {
+	if ( is_singular( 'ksef_term' ) ) {
+		$crumbs[] = array(
+			'label' => 'Słowniczek KSeF',
+			'url'   => doginvoice_glossary_url(),
+		);
+	} elseif ( is_singular( 'post' ) ) {
 		$blog_id  = doginvoice_blog_page_id();
 		$crumbs[] = array(
 			'label' => $blog_id ? get_the_title( $blog_id ) : 'Blog',
 			'url'   => doginvoice_blog_url(),
 		);
-	} else {
+	} elseif ( ! $glossary_archive ) {
 		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $ancestor_id ) {
 			$crumbs[] = array(
 				'label' => get_the_title( $ancestor_id ),
@@ -544,7 +552,7 @@ function doginvoice_breadcrumbs() {
 	}
 
 	$crumbs[] = array(
-		'label' => get_the_title(),
+		'label' => $glossary_archive ? 'Słowniczek KSeF' : get_the_title(),
 	);
 
 	echo '<nav class="breadcrumbs" aria-label="Okruszki"><ol>';

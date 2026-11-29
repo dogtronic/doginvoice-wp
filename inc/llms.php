@@ -139,6 +139,7 @@ function doginvoice_llms_txt() {
 		$lines,
 		array(
 			'- [Blog](' . doginvoice_blog_url() . '): poradniki o KSeF, fakturach i płatnościach',
+			'- [Słowniczek KSeF](' . doginvoice_glossary_url() . '): definicje pojęć: numer KSeF, token, UPO, FA(3), tryb offline24 i inne',
 			'- [Doginvoice Box](' . home_url( '/box/' ) . '): mały ekran na biurko pokazujący finanse firmy na żywo',
 			'- [Program partnerski](' . home_url( '/zostan-partnerem/' ) . '): prowizja za polecenie Doginvoice',
 			'- [Ostatnie zmiany](' . home_url( '/changelog/' ) . '): nowe funkcje w aplikacji',

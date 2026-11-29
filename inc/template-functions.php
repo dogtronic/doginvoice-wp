@@ -34,7 +34,7 @@ function doginvoice_body_classes( $classes ) {
 		// Podstrony Cennik i Integracje kończą się sekcją FAQ jak strona główna,
 		// więc mają jej ciemną stopkę.
 		$classes[] = 'page-subpage';
-	} elseif ( ( is_page() && ! is_front_page() ) || is_singular( 'post' ) ) {
+	} elseif ( ( is_page() && ! is_front_page() ) || is_singular( array( 'post', 'ksef_term' ) ) || is_post_type_archive( 'ksef_term' ) ) {
 		$classes[] = 'page-text';
 	}
 
