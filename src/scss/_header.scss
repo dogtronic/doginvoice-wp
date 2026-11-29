@@ -121,7 +121,8 @@
       margin-left: auto;
       margin-right: 16px;
 
-      &-login {
+      &-login,
+      &-register {
         display: none;
       }
     }
@@ -339,8 +340,12 @@
         justify-content: center;
         gap: 10px;
         margin: 0;
-        &-login {
+        &-login,
+        &-register {
           display: block;
+        }
+        &-login-mobile {
+          display: none;
         }
       }
 

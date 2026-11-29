@@ -680,7 +680,7 @@ a:not(.btn, .no-hover-effect):hover {
   margin-left: auto;
   margin-right: 16px;
 }
-.site-header-nav-actions-login {
+.site-header-nav-actions-login, .site-header-nav-actions-register {
   display: none;
 }
 .site-header-nav-hamburger {
@@ -877,8 +877,11 @@ a:not(.btn, .no-hover-effect):hover {
     gap: 10px;
     margin: 0;
   }
-  .site-header-nav-actions-login {
+  .site-header-nav-actions-login, .site-header-nav-actions-register {
     display: block;
+  }
+  .site-header-nav-actions-login-mobile {
+    display: none;
   }
   .site-header-nav-hamburger {
     display: none;
