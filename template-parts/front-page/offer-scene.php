@@ -59,10 +59,10 @@ $offer_scene_logo = '<img class="os-logo" src="' . esc_url( doginvoice_asset_url
         <?php
         // Krok pojawienia się wiersza (0 = jest od początku), szerokość kreski, kwota.
         $offer_scene_rows = array(
+          array( 0, 38, '984,00 zł' ),
           array( 2, 62, '7 025,88 zł' ),
           array( 4, 44, '1 230,00 zł' ),
           array( 6, 54, '306,27 zł' ),
-          array( 0, 38, '984,00 zł' ),
         );
         foreach ( $offer_scene_rows as $offer_scene_row ) :
           ?>
