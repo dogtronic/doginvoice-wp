@@ -109,7 +109,7 @@ barba.hooks.after(function ({ current, next }) {
     "initIntegrationsSwiper",
     "initTestimonialsSwiper",
     "initFaq",
-    "initFeaturesLottie",
+    "initOfferScenes",
     "initFrontMetaEvents",
     "initPostToc",
     "initGlossary",

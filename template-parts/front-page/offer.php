@@ -2,6 +2,9 @@
 /**
  * Front page section: Oferta (grid)
  *
+ * Ilustracje kafelków to animowane fragmenty interfejsu z offer-scene.php
+ * (wcześniej animacje Lottie z src/assets/images/grid/*.json).
+ *
  * @package doginvoice
  */
 ?>
@@ -33,9 +36,7 @@
 
       <ul class="offer-grid">
         <li class="offer-grid-item" data-aos="fade-up" data-aos-delay="100">
-          <div
-            class="offer-grid-item-lottie"
-            data-lottie="<?php echo get_template_directory_uri(); ?>/src/assets/images/grid/illustration.json"></div>
+          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'ksef' ) ); ?>
           <h3 class="offer-grid-item-title typography--h4">
             <?php echo esc_html( $offer_items['item_1_title'] ); ?>
           </h3>
@@ -45,9 +46,7 @@
         </li>
 
         <li class="offer-grid-item" data-aos="fade-up" data-aos-delay="100">
-          <div
-            class="offer-grid-item-lottie"
-            data-lottie="<?php echo get_template_directory_uri(); ?>/src/assets/images/grid/illustration-1.json"></div>
+          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'ocr' ) ); ?>
           <h3 class="offer-grid-item-title typography--h4">
             <?php echo esc_html( $offer_items['item_2_title'] ); ?>
           </h3>
@@ -57,9 +56,7 @@
         </li>
 
         <li class="offer-grid-item" data-aos="fade-up" data-aos-delay="100">
-          <div
-            class="offer-grid-item-lottie"
-            data-lottie="<?php echo get_template_directory_uri(); ?>/src/assets/images/grid/illustration-2.json"></div>
+          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'payments' ) ); ?>
           <h3 class="offer-grid-item-title typography--h4">
             <?php echo esc_html( $offer_items['item_3_title'] ); ?>
           </h3>
@@ -69,9 +66,7 @@
         </li>
 
         <li class="offer-grid-item" data-aos="fade-up" data-aos-delay="100">
-          <div
-            class="offer-grid-item-lottie"
-            data-lottie="<?php echo get_template_directory_uri(); ?>/src/assets/images/grid/illustration-3.json"></div>
+          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'analytics' ) ); ?>
           <h3 class="offer-grid-item-title typography--h4">
             <?php echo esc_html( $offer_items['item_4_title'] ); ?>
           </h3>
