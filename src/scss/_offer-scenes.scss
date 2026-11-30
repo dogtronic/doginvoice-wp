@@ -95,6 +95,16 @@ $os-violet: #8a6cf0;
   }
 }
 
+.offer-scene--issue {
+  .os-blob--a {
+    background: #7fe3a0;
+  }
+
+  .os-blob--b {
+    background: #b6a2ff;
+  }
+}
+
 .offer-scene--payments {
   .os-blob--a {
     background: #8db6ff;
@@ -388,7 +398,51 @@ $os-violet: #8a6cf0;
   }
 }
 
-// ----- 2. OCR i AI -----
+// ----- 2. Wystawianie faktur do KSeF -----
+// Pola formularza (.os-field) i kartka (.os-doc) są wspólne ze sceną OCR niżej.
+
+.os-ghost--sheet {
+  top: 4.4em;
+  right: 3.4em;
+  width: 19em;
+  height: 25em;
+  border-radius: 0.8em;
+  transform: rotate(-5deg);
+}
+
+.os-issue {
+  top: 4.6em;
+  left: 3em;
+  width: 29em;
+
+  .os-swap {
+    margin-left: auto;
+  }
+}
+
+// Kartka gotowej faktury. Obrót trzyma opakowanie, bo animacja wejścia
+// nadpisuje transform samej kartki.
+.os-sheet {
+  position: absolute;
+  top: 3.2em;
+  right: 5em;
+  transform: rotate(4deg);
+
+  .os-doc {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+}
+
+// Potwierdzenie z KSeF w prawym dolnym rogu, na kartce.
+.os-mail--issue {
+  top: auto;
+  bottom: 2em;
+}
+
+// ----- Scena OCR i AI (obecnie poza stroną główną) -----
 
 .os-ghost--doc {
   top: 4.4em;

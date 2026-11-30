@@ -3505,6 +3505,13 @@ body.page-box #smartsupp-widget-container {
   background: #7fe3a0;
 }
 
+.offer-scene--issue .os-blob--a {
+  background: #7fe3a0;
+}
+.offer-scene--issue .os-blob--b {
+  background: #b6a2ff;
+}
+
 .offer-scene--payments .os-blob--a {
   background: #8db6ff;
 }
@@ -3753,6 +3760,42 @@ body.page-box #smartsupp-widget-container {
 .os-mail-meta {
   color: rgba(78, 86, 78, 0.8);
   font-size: 1.15em;
+}
+
+.os-ghost--sheet {
+  top: 4.4em;
+  right: 3.4em;
+  width: 19em;
+  height: 25em;
+  border-radius: 0.8em;
+  transform: rotate(-5deg);
+}
+
+.os-issue {
+  top: 4.6em;
+  left: 3em;
+  width: 29em;
+}
+.os-issue .os-swap {
+  margin-left: auto;
+}
+
+.os-sheet {
+  position: absolute;
+  top: 3.2em;
+  right: 5em;
+  transform: rotate(4deg);
+}
+.os-sheet .os-doc {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+
+.os-mail--issue {
+  top: auto;
+  bottom: 2em;
 }
 
 .os-ghost--doc {
@@ -7141,6 +7184,7 @@ html.is-promo-modal-open body {
 }
 
 .testimonials-proof--hero {
+  max-width: 500px;
   gap: 12px;
   margin-top: 24px;
 }

@@ -245,6 +245,7 @@
 
 // Ten sam pasek w górnej sekcji strony głównej, pod przyciskami.
 .testimonials-proof--hero {
+  max-width: 500px;
   gap: 12px;
   margin-top: $spacing-sm;
 

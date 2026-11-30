@@ -14,7 +14,8 @@
  *   data-out="n"  element znika w kroku n,
  *   data-grow="n" słupek wykresu rośnie w kroku n.
  *
- * $args['scene']: ksef | ocr | payments | analytics.
+ * $args['scene']: ksef | issue | payments | analytics. Scena „ocr” nie jest
+ * teraz używana na stronie głównej (zastąpiła ją „issue”), ale zostaje w kodzie.
  *
  * @package doginvoice
  */
@@ -80,6 +81,59 @@ $offer_scene_logo = '<img class="os-logo" src="' . esc_url( doginvoice_asset_url
         <span class="os-mail-body">
           <span class="os-mail-subject">3 nowe faktury z KSeF</span>
           <span class="os-mail-meta">Doginvoice · teraz</span>
+        </span>
+      </div>
+
+    <?php elseif ( 'issue' === $offer_scene ) : ?>
+
+      <i class="os-ghost os-ghost--sheet"></i>
+
+      <div class="os-card os-issue">
+        <div class="os-card-head">
+          <span class="os-card-title">Nowa faktura</span>
+          <?php // Status wysyłki: „Wysyłanie” pojawia się w kroku 5 i w kroku 7 ustępuje „Wysłana”. ?>
+          <span class="os-swap">
+            <span data-in="5"><span class="os-pill os-pill--sync" data-out="7"><i class="os-spinner"></i>Wysyłanie</span></span>
+            <span class="os-pill os-pill--done" data-in="7"><?php echo $offer_scene_icon( 'check' ); ?>Wysłana</span>
+          </span>
+        </div>
+        <?php
+        $offer_scene_fields = array(
+          array( 1, 'Nabywca', 'Studio Maro' ),
+          array( 2, 'Kwota', '4 920,00 zł' ),
+          array( 3, 'Termin', '14.12.2026' ),
+        );
+        foreach ( $offer_scene_fields as $offer_scene_field ) :
+          ?>
+          <div class="os-field">
+            <span class="os-field-label"><?php echo esc_html( $offer_scene_field[1] ); ?></span>
+            <span class="os-field-value">
+              <i class="os-line" data-out="<?php echo esc_attr( $offer_scene_field[0] ); ?>"></i>
+              <b data-in="<?php echo esc_attr( $offer_scene_field[0] ); ?>"><?php echo esc_html( $offer_scene_field[2] ); ?></b>
+            </span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+      <?php // Gotowa faktura: kartka pojawia się, gdy pola są wypełnione. ?>
+      <div class="os-sheet">
+        <div class="os-doc" data-in="4">
+          <i class="os-line os-line--dark" style="width: 46%"></i>
+          <i class="os-line" style="width: 70%"></i>
+          <i class="os-line" style="width: 52%"></i>
+          <span class="os-doc-gap"></span>
+          <i class="os-line" style="width: 100%"></i>
+          <i class="os-line" style="width: 100%"></i>
+          <i class="os-line" style="width: 78%"></i>
+        </div>
+      </div>
+
+      <?php // Potwierdzenie z KSeF, na wierzchu kartki. ?>
+      <div class="os-mail os-mail--issue" data-in="8">
+        <?php echo $offer_scene_sign; ?>
+        <span class="os-mail-body">
+          <span class="os-mail-subject">Przyjęta w KSeF</span>
+          <span class="os-mail-meta">Numer KSeF nadany</span>
         </span>
       </div>
 

@@ -46,7 +46,7 @@
         </li>
 
         <li class="offer-grid-item" data-aos="fade-up" data-aos-delay="100">
-          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'ocr' ) ); ?>
+          <?php get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => 'issue' ) ); ?>
           <h3 class="offer-grid-item-title typography--h4">
             <?php echo esc_html( $offer_items['item_2_title'] ); ?>
           </h3>
