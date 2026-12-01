@@ -32,7 +32,8 @@
 }
 
 .blog-post {
-  padding-top: 170px;
+  // Miejsce na okruszki, których tytuł łamie się na telefonie do dwóch wierszy.
+  padding-top: 180px;
 
   @media #{$min-lg} {
     padding-top: 200px;

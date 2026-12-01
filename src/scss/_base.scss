@@ -312,15 +312,13 @@ a:not(.btn, .no-hover-effect) {
   opacity: 0;
   animation: fadeIn 0.4s 0.3s ease-out forwards;
   text-align: center;
-
-  @media #{$max-xs} {
-    width: 100%;
-    padding: 0 $spacing-xs;
-  }
+  // Pełna szerokość na każdym ekranie: bez niej element pozycjonowany od
+  // left: 50% dostaje najwyżej połowę szerokości strony.
+  width: 100%;
+  padding: 0 $spacing-xs;
 
   @media #{$min-xl} {
     top: calc(#{$header-height} + var(--box-bar-h, 0px));
-    width: 100%;
   }
 
   ol {
@@ -328,7 +326,7 @@ a:not(.btn, .no-hover-effect) {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 2px 8px;
     list-style: none;
     color: $color-grey;
     font-size: var(--fs-body-sm);
@@ -339,6 +337,13 @@ a:not(.btn, .no-hover-effect) {
     align-items: center;
     gap: 8px;
     white-space: nowrap;
+
+    // Tytuł bieżącej strony może się łamać, ale najwyżej do dwóch wierszy:
+    // okruszki są pozycjonowane absolutnie i dłuższe weszłyby na treść pod nimi.
+    &:last-child {
+      min-width: 0;
+      white-space: normal;
+    }
   }
 
   a {
@@ -351,7 +356,12 @@ a:not(.btn, .no-hover-effect) {
   }
 
   [aria-current="page"] {
+    display: -webkit-box;
+    overflow: hidden;
     color: $color-dark;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   &-sep {
