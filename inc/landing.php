@@ -999,6 +999,23 @@ function doginvoice_landing_layouts() {
 	return $acf_layouts;
 }
 
+// Adres przycisku: pełny adres http(s) albo kotwica (#zapis).
+add_filter(
+	'acf/validate_value/key=field_dilp_cta_url',
+	function ( $valid, $value ) {
+		if ( true !== $valid || '' === trim( (string) $value ) ) {
+			return $valid;
+		}
+		$value = trim( (string) $value );
+		if ( preg_match( '/^#[A-Za-z][\w-]*$/', $value ) || ( filter_var( $value, FILTER_VALIDATE_URL ) && in_array( wp_parse_url( $value, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) ) ) {
+			return true;
+		}
+		return 'Wpisz pełny adres (https://…) albo kotwicę sekcji, np. #zapis.';
+	},
+	10,
+	2
+);
+
 add_action( 'acf/init', 'doginvoice_landing_acf_fields' );
 
 function doginvoice_landing_acf_fields() {
@@ -1176,8 +1193,10 @@ function doginvoice_landing_acf_fields() {
 					'key'           => 'field_dilp_cta_url',
 					'label'         => 'Adres przycisku',
 					'name'          => 'lp_cta_url',
-					'type'          => 'url',
-					'instructions'  => 'Domyślnie rejestracja w aplikacji.',
+					// Tekst, nie „url”: pole przyjmuje też kotwicę na stronie (#zapis),
+					// sprawdza to filtr acf/validate_value niżej.
+					'type'          => 'text',
+					'instructions'  => 'Domyślnie rejestracja w aplikacji. Pełny adres (https://…) albo kotwica sekcji na tej stronie, np. #zapis dla formularza zapisu.',
 					'default_value' => 'https://app.doginvoice.com/register',
 					'required'      => 1,
 					'wrapper'       => array( 'width' => '60' ),
