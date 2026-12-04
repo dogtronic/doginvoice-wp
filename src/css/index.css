@@ -6443,6 +6443,61 @@ body.page-landing--no-chat #smartsupp-widget-container {
   color: rgb(23, 23, 23);
   font-weight: 500;
 }
+.lp-signup-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 20px 16px 12px;
+  border-top: 3px solid rgb(79, 209, 95);
+  background: rgb(248, 247, 241);
+  color: rgb(23, 23, 23);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.lp-signup-box:hover {
+  background: rgba(79, 209, 95, 0.12);
+}
+.lp-signup-box img {
+  flex-shrink: 0;
+  width: 120px;
+  height: auto;
+}
+.lp-signup-box-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lp-signup-box-label {
+  color: rgb(47, 174, 99);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lp-signup-box-title {
+  font-size: var(--fs-body-md);
+  font-weight: 600;
+}
+.lp-signup-box-text {
+  color: rgba(78, 86, 78, 0.85);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lp-signup-box-text b {
+  color: rgb(23, 23, 23);
+}
+.lp-signup-box-link {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 479px) {
+  .lp-signup-box img {
+    width: 84px;
+  }
+}
 
 .pricing {
   position: relative;

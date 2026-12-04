@@ -23,6 +23,8 @@ $lp_success_text  = trim( (string) ( $lp_section['success_text'] ?? '' ) );
 $lp_badge         = trim( (string) ( $lp_section['badge'] ?? '' ) );
 $lp_title         = trim( (string) ( $lp_section['title'] ?? '' ) );
 $lp_description   = trim( (string) ( $lp_section['description'] ?? '' ) );
+// Box w podziękowaniu: tylko w przedsprzedaży (inc/landing-signup.php).
+$lp_box = doginvoice_signup_box_promo( get_the_ID(), 'web', 'podziekowanie' );
 
 $lp_icon = static function ( $path ) {
 	return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $path . '</svg>';
@@ -88,6 +90,22 @@ $lp_icon = static function ( $path ) {
                   <a class="lp-signup-success-link" href="<?php echo esc_url( $lp_event['join_url'] ); ?>" target="_blank" rel="noopener">Otwórz pokój webinaru</a>
                 <?php endif; ?>
               </div>
+            <?php endif; ?>
+
+            <?php if ( $lp_box ) : ?>
+              <a class="lp-signup-box no-hover-effect" href="<?php echo esc_url( $lp_box['url'] ); ?>">
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/src/assets/images/box/box-wyciety-360.webp' ); ?>" alt="" width="360" height="264" loading="lazy" />
+                <span class="lp-signup-box-body">
+                  <span class="lp-signup-box-label">Czekając na webinar</span>
+                  <strong class="lp-signup-box-title">Doginvoice Box: Twoje finanse na biurku</strong>
+                  <span class="lp-signup-box-text">
+                    Wpłaty, faktury z KSeF i terminy na żywo. W przedsprzedaży
+                    <b><?php echo esc_html( $lp_box['price'] ); ?> zł</b> <s><?php echo esc_html( $lp_box['price_normal'] ); ?> zł</s>
+                    do <?php echo esc_html( $lp_box['until'] ); ?>
+                  </span>
+                  <span class="lp-signup-box-link">Zobacz Box →</span>
+                </span>
+              </a>
             <?php endif; ?>
           </div>
         </div>
