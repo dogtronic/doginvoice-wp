@@ -8,7 +8,10 @@ function initPartnerMetaEvents() {
     window.dataLayer.push({ event: event, custom_data: params || {} });
   }
 
-  document.addEventListener("wpcf7mailsent", () => {
+  // Zapisy na webinar z landingów mają własne zdarzenie
+  // (Webinar_Registration, src/js/landing-signup.js).
+  document.addEventListener("wpcf7mailsent", (event) => {
+    if (event.target.closest?.("[data-lp-signup]")) return;
     pushEvent("Lead");
   });
 

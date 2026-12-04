@@ -12,9 +12,10 @@ $lp_hero_points    = array_slice( doginvoice_landing_lines( get_field( 'lp_hero_
 $lp_hero_secondary = get_field( 'lp_hero_secondary' );
 $lp_hero_image     = get_field( 'lp_hero_image' );
 $lp_hero_cta       = doginvoice_landing_cta();
+$lp_hero_event     = doginvoice_landing_event();
 ?>
     <!-- ===== LANDING: HERO ===== -->
-    <section class="lp-hero max-width" aria-labelledby="lp-hero-title">
+    <section class="lp-hero max-width<?php echo $lp_hero_event ? ' lp-hero--event' : ''; ?>" aria-labelledby="lp-hero-title">
       <div class="lp-hero-content">
         <?php if ( $lp_hero_badge ) : ?>
           <div class="badge badge--light" data-aos="fade-up">
@@ -54,7 +55,9 @@ $lp_hero_cta       = doginvoice_landing_cta();
         <?php endif; ?>
       </div>
 
-      <?php if ( $lp_hero_image ) : ?>
+      <?php if ( $lp_hero_event ) : ?>
+        <?php get_template_part( 'template-parts/landing/event-card', null, array( 'event' => $lp_hero_event ) ); ?>
+      <?php elseif ( $lp_hero_image ) : ?>
         <?php // Zielona poświata za obrazem, taka jak w hero strony głównej (.hero-middle). ?>
         <div class="lp-hero-glow" aria-hidden="true"></div>
         <div class="lp-hero-media" data-aos="fade-up">

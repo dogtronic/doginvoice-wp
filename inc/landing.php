@@ -260,6 +260,74 @@ function doginvoice_landing_lines( $text ) {
 }
 
 /**
+ * Dane webinaru z zakładki „Góra strony” (karta w hero, formularz zapisu,
+ * maile do uczestników). Null, gdy karta jest wyłączona albo nie ma daty.
+ *
+ * @param int|null $post_id Id landingu; domyślnie bieżąca strona.
+ * @return array|null
+ */
+function doginvoice_landing_event( $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+
+	if ( ! function_exists( 'get_field' ) || ! $post_id || ! get_field( 'lp_event', $post_id ) ) {
+		return null;
+	}
+
+	$start = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', (string) get_field( 'lp_event_start', $post_id ), wp_timezone() );
+	if ( ! $start ) {
+		return null;
+	}
+
+	$duration = max( 5, (int) get_field( 'lp_event_duration', $post_id ) ?: 30 );
+	$end      = $start->modify( "+{$duration} minutes" );
+
+	// Nazwy po polsku niezależnie od języka kokpitu (miesiąc w dopełniaczu: „16 grudnia”).
+	$months   = array( 1 => 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia' );
+	$weekdays = array( 'niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota' );
+
+	$title = trim( (string) get_field( 'lp_hero_title', $post_id ) );
+	$title = $title ? $title : get_the_title( $post_id );
+	// Twarde spacje (np. z „sierot”) psują temat maila i kalendarz.
+	$title = trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', wp_strip_all_tags( $title ) ) );
+
+	// Link do pokoju: osobne pole, a dla starszych landingów adres przycisku,
+	// o ile nie prowadzi do kotwicy na stronie (np. #zapis).
+	$join_url = trim( (string) get_field( 'lp_event_url', $post_id ) );
+	if ( ! $join_url ) {
+		$cta_url  = trim( (string) get_field( 'lp_cta_url', $post_id ) );
+		$join_url = $cta_url && 0 !== strpos( $cta_url, '#' ) ? $cta_url : '';
+	}
+
+	$utc = new DateTimeZone( 'UTC' );
+
+	return array(
+		'id'         => $post_id,
+		'title'      => $title,
+		'start'      => $start,
+		'end'        => $end,
+		'day'        => $start->format( 'j' ),
+		'month'      => $months[ (int) $start->format( 'n' ) ],
+		'weekday'    => $weekdays[ (int) $start->format( 'w' ) ],
+		'time'       => $start->format( 'H:i' ),
+		'duration'   => $duration,
+		'format'     => trim( (string) get_field( 'lp_event_format', $post_id ) ),
+		'join_url'   => $join_url,
+		'host_photo' => get_field( 'lp_event_host_photo', $post_id ),
+		'host_name'  => trim( (string) get_field( 'lp_event_host_name', $post_id ) ),
+		'host_role'  => trim( (string) get_field( 'lp_event_host_role', $post_id ) ),
+		'calendar'   => add_query_arg(
+			array(
+				'action'  => 'TEMPLATE',
+				'text'    => rawurlencode( $title ),
+				'dates'   => $start->setTimezone( $utc )->format( 'Ymd\THis\Z' ) . '/' . $end->setTimezone( $utc )->format( 'Ymd\THis\Z' ),
+				'details' => rawurlencode( $join_url ? 'Link do webinaru: ' . $join_url : '' ),
+			),
+			'https://calendar.google.com/calendar/render'
+		),
+	);
+}
+
+/**
  * Wyświetla sekcję strony głównej (opinie, cennik, logotypy…) z jej własną
  * treścią: na czas renderowania pola ACF bez podanego id czytane są
  * ze strony głównej, więc zmiana np. opinii na stronie głównej od razu
@@ -414,15 +482,40 @@ function doginvoice_landing_layouts() {
 			'label'  => 'Obraz + tekst',
 			'fields' => array(
 				array(
-					'key'           => 'field_dilp_media_text_image',
-					'label'         => 'Obraz',
-					'name'          => 'image',
-					'type'          => 'image',
-					'instructions'  => 'Zdjęcie lub zrzut ekranu, min. 1200 px szerokości.',
-					'required'      => 1,
-					'return_format' => 'array',
-					'preview_size'  => 'medium',
+					'key'           => 'field_dilp_media_text_scene',
+					'label'         => 'Grafika',
+					'name'          => 'scene',
+					'type'          => 'select',
+					'instructions'  => 'Obraz z biblioteki mediów albo animowana scenka z interfejsem Doginvoice (taka jak w sekcji „Oferta” na stronie głównej).',
+					'choices'       => array(
+						''          => 'Obraz z biblioteki mediów',
+						'transfer'  => 'Scenka: numer KSeF w tytule przelewu',
+						'ksef'      => 'Scenka: pobieranie faktur z KSeF',
+						'issue'     => 'Scenka: wystawianie faktury do KSeF',
+						'payments'  => 'Scenka: kontrola nad płatnościami',
+						'analytics' => 'Scenka: analityka finansowa',
+					),
+					'default_value' => '',
 					'wrapper'       => array( 'width' => '40' ),
+				),
+				array(
+					'key'               => 'field_dilp_media_text_image',
+					'label'             => 'Obraz',
+					'name'              => 'image',
+					'type'              => 'image',
+					'instructions'      => 'Zdjęcie lub zrzut ekranu, min. 1200 px szerokości.',
+					'required'          => 1,
+					'return_format'     => 'array',
+					'preview_size'      => 'medium',
+					'wrapper'           => array( 'width' => '60' ),
+					'conditional_logic' => array(
+						array(
+							array(
+								'field'    => 'field_dilp_media_text_scene',
+								'operator' => '==empty',
+							),
+						),
+					),
 				),
 				array(
 					'key'           => 'field_dilp_media_text_side',
@@ -497,6 +590,98 @@ function doginvoice_landing_layouts() {
 					'ui'            => 1,
 					'wrapper'       => array( 'width' => '30' ),
 				),
+			),
+		),
+		'signup'       => array(
+			'label'  => 'Formularz zapisu (webinar)',
+			'max'    => 1,
+			'fields' => array_merge(
+				doginvoice_landing_head_fields( 'signup' ),
+				array(
+					array(
+						'key'     => 'field_dilp_signup_info',
+						'label'   => '',
+						'type'    => 'message',
+						'message' => 'Sekcja ma kotwicę #zapis: ustaw ją jako adres głównego przycisku (zakładka „Przycisk”), żeby każdy przycisk na stronie prowadził do formularza. Zapisy znajdziesz w Landingi > Zapisy. Uczestnik dostaje mail z linkiem do pokoju, a godzinę przed startem przypomnienie (dane z karty webinaru w zakładce „Góra strony”).',
+					),
+					array(
+						'key'          => 'field_dilp_signup_form',
+						'label'        => 'Formularz Contact Form 7',
+						'name'         => 'form',
+						'type'         => 'text',
+						'instructions' => 'Skopiuj kod z Contact > Contact Forms, np. [contact-form-7 id="8823d9f" title="Webinar – zapisy"]. Formularz musi mieć pola imie, email i firma.',
+						'required'     => 1,
+					),
+					array(
+						'key'           => 'field_dilp_signup_success_title',
+						'label'         => 'Tytuł po zapisie',
+						'name'          => 'success_title',
+						'type'          => 'text',
+						'default_value' => 'Gotowe, do zobaczenia!',
+						'maxlength'     => 60,
+						'wrapper'       => array( 'width' => '40' ),
+					),
+					array(
+						'key'           => 'field_dilp_signup_success_text',
+						'label'         => 'Tekst po zapisie',
+						'name'          => 'success_text',
+						'type'          => 'textarea',
+						'default_value' => 'Link do webinaru wysłaliśmy na Twój e-mail. Godzinę przed startem przypomnimy Ci o nim.',
+						'rows'          => 2,
+						'new_lines'     => '',
+						'maxlength'     => 200,
+						'wrapper'       => array( 'width' => '60' ),
+					),
+				)
+			),
+		),
+		'agenda'       => array(
+			'label'  => 'Agenda (oś czasu, np. webinaru)',
+			'fields' => array_merge(
+				doginvoice_landing_head_fields( 'agenda' ),
+				array(
+					array(
+						'key'          => 'field_dilp_agenda_items',
+						'label'        => 'Punkty agendy',
+						'name'         => 'items',
+						'type'         => 'repeater',
+						'instructions' => 'Numery 01, 02, 03 dodają się same. Najlepiej 3 punkty, każdy z jednym krótkim zdaniem.',
+						'min'          => 2,
+						'max'          => 5,
+						'layout'       => 'table',
+						'button_label' => 'Dodaj punkt',
+						'sub_fields'   => array(
+							array(
+								'key'          => 'field_dilp_agenda_item_time',
+								'label'        => 'Czas',
+								'name'         => 'time',
+								'type'         => 'text',
+								'instructions' => 'Opcjonalnie, np. „0–10 min”.',
+								'maxlength'    => 20,
+								'wrapper'      => array( 'width' => '18' ),
+							),
+							array(
+								'key'       => 'field_dilp_agenda_item_title',
+								'label'     => 'Tytuł',
+								'name'      => 'title',
+								'type'      => 'text',
+								'required'  => 1,
+								'maxlength' => 60,
+								'wrapper'   => array( 'width' => '32' ),
+							),
+							array(
+								'key'       => 'field_dilp_agenda_item_description',
+								'label'     => 'Opis',
+								'name'      => 'description',
+								'type'      => 'textarea',
+								'rows'      => 2,
+								'new_lines' => '',
+								'maxlength' => 140,
+								'wrapper'   => array( 'width' => '50' ),
+							),
+						),
+					),
+				)
 			),
 		),
 		'steps'        => array(
@@ -879,9 +1064,90 @@ function doginvoice_landing_acf_fields() {
 					'label'         => 'Obraz',
 					'name'          => 'lp_hero_image',
 					'type'          => 'image',
-					'instructions'  => 'Zrzut ekranu aplikacji lub grafika kampanii. Poziomy, min. 1600 px szerokości. Bez obrazu hero będzie samym tekstem.',
+					'instructions'  => 'Zrzut ekranu aplikacji lub grafika kampanii. Poziomy, min. 1600 px szerokości. Bez obrazu hero będzie samym tekstem. Przy włączonej karcie webinaru obraz nie jest pokazywany.',
 					'return_format' => 'array',
 					'preview_size'  => 'medium',
+				),
+				array(
+					'key'          => 'field_dilp_event',
+					'label'        => 'Karta webinaru',
+					'name'         => 'lp_event',
+					'type'         => 'true_false',
+					'message'      => 'Pokaż obok nagłówka kartę z datą, odliczaniem i prowadzącym',
+					'instructions' => 'Dla landingów webinarów i wydarzeń. Nagłówek przesuwa się wtedy w lewo, a karta stoi po prawej.',
+					'ui'           => 1,
+				),
+				array(
+					'key'               => 'field_dilp_event_start',
+					'label'             => 'Początek',
+					'name'              => 'lp_event_start',
+					'type'              => 'date_time_picker',
+					'instructions'      => 'Czas polski. Do tej chwili odlicza licznik na karcie.',
+					'required'          => 1,
+					'display_format'    => 'd.m.Y H:i',
+					'return_format'     => 'Y-m-d H:i:s',
+					'first_day'         => 1,
+					'wrapper'           => array( 'width' => '30' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_duration',
+					'label'             => 'Czas trwania (min)',
+					'name'              => 'lp_event_duration',
+					'type'              => 'number',
+					'default_value'     => 30,
+					'min'               => 5,
+					'max'               => 480,
+					'wrapper'           => array( 'width' => '20' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_format',
+					'label'             => 'Forma',
+					'name'              => 'lp_event_format',
+					'type'              => 'text',
+					'default_value'     => 'Online · bezpłatnie',
+					'maxlength'         => 40,
+					'wrapper'           => array( 'width' => '50' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_url',
+					'label'             => 'Link do pokoju webinaru',
+					'name'              => 'lp_event_url',
+					'type'              => 'url',
+					'instructions'      => 'Np. https://app.livewebinar.com/123-456-789. Trafia do maila po zapisie, przypomnienia i podziękowania pod formularzem. Przy formularzu zapisu ustaw adres głównego przycisku na #zapis.',
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_host_photo',
+					'label'             => 'Zdjęcie prowadzącego',
+					'name'              => 'lp_event_host_photo',
+					'type'              => 'image',
+					'instructions'      => 'Kwadratowe, min. 200 px.',
+					'return_format'     => 'array',
+					'preview_size'      => 'thumbnail',
+					'wrapper'           => array( 'width' => '30' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_host_name',
+					'label'             => 'Prowadzący',
+					'name'              => 'lp_event_host_name',
+					'type'              => 'text',
+					'maxlength'         => 40,
+					'wrapper'           => array( 'width' => '30' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
+				),
+				array(
+					'key'               => 'field_dilp_event_host_role',
+					'label'             => 'Funkcja prowadzącego',
+					'name'              => 'lp_event_host_role',
+					'type'              => 'text',
+					'instructions'      => 'Np. „CEO Dogtronic”.',
+					'maxlength'         => 40,
+					'wrapper'           => array( 'width' => '40' ),
+					'conditional_logic' => array( array( array( 'field' => 'field_dilp_event', 'operator' => '==', 'value' => '1' ) ) ),
 				),
 
 				// ---- Przycisk ----

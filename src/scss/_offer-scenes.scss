@@ -115,6 +115,16 @@ $os-violet: #8a6cf0;
   }
 }
 
+.offer-scene--transfer {
+  .os-blob--a {
+    background: #6fe07f;
+  }
+
+  .os-blob--b {
+    background: #8db6ff;
+  }
+}
+
 .offer-scene--analytics {
   .os-blob--a {
     background: #d6f56a;
@@ -774,6 +784,101 @@ $os-violet: #8a6cf0;
   &--out {
     background: linear-gradient(to top, #2a57c8, #7cc4ff);
   }
+}
+
+// ----- 5. Numer KSeF w tytule przelewu (landingi) -----
+// Faktura z KSeF po lewej, formularz przelewu po prawej. Doginvoice
+// przepisuje odbiorcę, kwotę i numer KSeF do tytułu, na końcu sprawdza
+// rachunek na białej liście VAT.
+
+.os-ghost--transfer {
+  top: 1.2em;
+  right: 1.2em;
+  bottom: 5em;
+  left: 33em;
+}
+
+.os-kinvoice {
+  top: 3.4em;
+  left: 3em;
+  width: 22em;
+
+  .os-row-lines {
+    gap: 0.6em;
+  }
+}
+
+.os-xfer {
+  top: 2.4em;
+  right: 3em;
+  left: 29em;
+
+  .os-swap {
+    margin-left: auto;
+  }
+}
+
+// Numer KSeF: etykieta nad wartością, wartość pismem o stałej szerokości.
+.os-knum {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding-top: 1em;
+  border-top: 1px solid $os-border;
+
+  &-value {
+    display: block;
+    padding: 0.5em 0.75em;
+    border-radius: 0.6em;
+    background: rgba(47, 174, 99, 0.12);
+    color: #1c7a36;
+    font-family: $ff-special;
+    font-size: 1.2em;
+    font-weight: $fw-medium;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  // Puste pole i wpisany numer w tym samym miejscu.
+  &-slot {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  &-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9em;
+    padding: 0 0.9em;
+    border: 1px dashed rgba(23, 23, 23, 0.16);
+    border-radius: 0.7em;
+  }
+
+  // W przelewie numer jest wyraźniej wyróżniony: to najważniejsza zmiana.
+  &--title &-value {
+    background: linear-gradient(135deg, rgba(95, 220, 110, 0.28), rgba(47, 174, 99, 0.16));
+    box-shadow:
+      inset 0 0 0 1px rgba(47, 174, 99, 0.45),
+      0 0.6em 1.6em rgba(47, 174, 99, 0.25);
+  }
+}
+
+.os-link--transfer {
+  top: 9.6em;
+  left: 24.2em;
+}
+
+// Weryfikacja rachunku pod kartą faktury.
+.os-mail--transfer {
+  top: auto;
+  right: auto;
+  bottom: 1.4em;
+  left: 4.5em;
 }
 
 // ----- Animacje -----

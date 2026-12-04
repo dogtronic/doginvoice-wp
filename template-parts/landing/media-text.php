@@ -1,7 +1,8 @@
 <?php
 /**
  * Landing: obraz + tekst. Układ .box-split jest wspólny z zapowiedzią Boxa
- * na stronie głównej (src/scss/_box.scss).
+ * na stronie głównej (src/scss/_box.scss). Zamiast obrazu może być animowana
+ * scenka z sekcji „Oferta” (template-parts/front-page/offer-scene.php).
  *
  * @package doginvoice
  */
@@ -9,6 +10,7 @@
 $lp_section = $args['section'];
 $lp_id      = $args['id'];
 $lp_image   = $lp_section['image'] ?? null;
+$lp_scene   = (string) ( $lp_section['scene'] ?? '' );
 $lp_points  = doginvoice_landing_lines( $lp_section['points'] ?? '' );
 $lp_badge   = trim( (string) ( $lp_section['badge'] ?? '' ) );
 $lp_classes = 'box-split lp-split';
@@ -16,7 +18,9 @@ $lp_classes = 'box-split lp-split';
 if ( 'right' === ( $lp_section['side'] ?? 'left' ) ) {
 	$lp_classes .= ' lp-split--reverse';
 }
-if ( 'contain' === ( $lp_section['fit'] ?? 'cover' ) ) {
+if ( $lp_scene ) {
+	$lp_classes .= ' lp-split--scene';
+} elseif ( 'contain' === ( $lp_section['fit'] ?? 'cover' ) ) {
 	$lp_classes .= ' lp-split--contain';
 }
 ?>
@@ -25,7 +29,9 @@ if ( 'contain' === ( $lp_section['fit'] ?? 'cover' ) ) {
       <div class="<?php echo esc_attr( $lp_classes ); ?>" data-aos="fade-up">
         <div class="box-split-photo">
           <?php
-          if ( ! empty( $lp_image['ID'] ) ) {
+          if ( $lp_scene ) {
+            get_template_part( 'template-parts/front-page/offer-scene', null, array( 'scene' => $lp_scene ) );
+          } elseif ( ! empty( $lp_image['ID'] ) ) {
             echo wp_get_attachment_image(
               $lp_image['ID'],
               'large',

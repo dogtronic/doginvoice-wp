@@ -545,3 +545,668 @@ body.page-landing--no-chat #smartsupp-widget-container {
     }
   }
 }
+
+// ===== Hero webinaru: nagłówek po lewej, karta-bilet po prawej =====
+// (template-parts/landing/event-card.php, odliczanie: src/js/landing-countdown.js)
+.lp-hero--event {
+  // Zielona poświata za kartą.
+  background: radial-gradient(
+    ellipse 60% 34% at 50% 86%,
+    rgba(117, 223, 60, 0.3) 0,
+    rgba(248, 247, 241, 0) 70%
+  );
+
+  @media #{$min-lg} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 440px);
+    align-items: center;
+    gap: $spacing-lg;
+    background: radial-gradient(
+      ellipse 30% 50% at 82% 50%,
+      rgba(117, 223, 60, 0.32) 0,
+      rgba(248, 247, 241, 0) 70%
+    );
+  }
+
+  @media #{$min-xl} {
+    gap: $spacing-xl;
+  }
+
+  .lp-hero-content {
+    @media #{$min-lg} {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .lp-hero-title {
+    @media #{$min-lg} {
+      max-width: 13em;
+      font-size: clamp(46px, 4.4vw, 64px);
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .lp-hero-subtitle {
+    @media #{$min-lg} {
+      max-width: 30em;
+    }
+  }
+
+  .lp-hero-cta {
+    @media #{$min-lg} {
+      justify-content: flex-start;
+    }
+  }
+
+  ul.lp-hero-points {
+    @media #{$min-lg} {
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+  }
+}
+
+// Ticket: biała część z datą i ciemny odcinek z licznikiem, rozdzielone
+// perforacją (półkoliste wcięcia z maski + przerywana linia).
+$lp-ticket-notch: 12px;
+
+.lp-ticket {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  margin: 48px auto 0;
+  text-align: left;
+  // Cień liczony z kształtu dzieci (ścięte rogi i wcięcia).
+  filter: drop-shadow(0 24px 40px rgba(23, 23, 23, 0.14));
+
+  @media #{$min-lg} {
+    margin: 0;
+  }
+
+  &-main,
+  &-stub {
+    --lp-notch-y: 100%;
+    -webkit-mask:
+      radial-gradient(circle $lp-ticket-notch at 0 var(--lp-notch-y), transparent 98%, #000 100%) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle $lp-ticket-notch at 100% var(--lp-notch-y), transparent 98%, #000 100%) 100% 0 / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle $lp-ticket-notch at 0 var(--lp-notch-y), transparent 98%, #000 100%) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle $lp-ticket-notch at 100% var(--lp-notch-y), transparent 98%, #000 100%) 100% 0 / 51% 100% no-repeat;
+  }
+
+  &-main {
+    position: relative;
+    padding: 28px 28px 24px;
+    background: $color-white;
+    clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
+
+    @media #{$min-sm} {
+      padding: 32px 36px 28px;
+    }
+
+    // Perforacja między częściami.
+    &::after {
+      content: "";
+      position: absolute;
+      right: $lp-ticket-notch + 8px;
+      bottom: 0;
+      left: $lp-ticket-notch + 8px;
+      border-bottom: 2px dashed rgba(23, 23, 23, 0.12);
+    }
+  }
+
+  &-stub {
+    --lp-notch-y: 0;
+    padding: 24px 28px 28px;
+    background: $gradient-dark-top, $lp-dark;
+    color: $color-white;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+
+    @media #{$min-sm} {
+      padding: 28px 36px 32px;
+    }
+  }
+
+  &-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(79, 209, 95, 0.14);
+    color: #1c7a36;
+    font-family: $ff-special;
+    font-size: 12px;
+    font-weight: $fw-medium;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    i {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $color-dark-green;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: inherit;
+        animation: lp-ping 1.8s ease-out infinite;
+      }
+    }
+  }
+
+  &--live &-live {
+    background: rgba(229, 57, 53, 0.1);
+    color: #b3261e;
+
+    i {
+      background: #e53935;
+    }
+  }
+
+  &-when {
+    margin: 20px 0 0;
+
+    time {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 0 14px;
+    }
+  }
+
+  &-day {
+    color: $color-dark;
+    font-size: clamp(72px, 20vw, 92px);
+    font-weight: $fw-medium;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+  }
+
+  &-date {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 2px;
+  }
+
+  &-month {
+    color: $color-dark;
+    font-size: 22px;
+    font-weight: $fw-semibold;
+    line-height: 1.1;
+  }
+
+  &-weekday {
+    color: $color-grey;
+    font-size: 15px;
+  }
+
+  &-time {
+    padding-bottom: 2px;
+    color: $color-dark;
+    font-family: $ff-special;
+    font-size: 28px;
+    font-weight: $fw-medium;
+    line-height: 1;
+  }
+
+  &-meta {
+    margin: 16px 0 0;
+    color: $color-grey;
+    font-size: 15px;
+  }
+
+  &-host {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid $lp-line;
+
+    // .lp img ustawia height: auto, stąd wyższa specyficzność.
+    img#{&}-photo {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    &-label {
+      color: $color-grey;
+      font-family: $ff-special;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    &-name {
+      color: $color-dark;
+      font-size: 15px;
+      font-weight: $fw-semibold;
+    }
+
+    &-role {
+      color: $color-grey;
+      font-weight: $fw-regular;
+    }
+  }
+
+  &-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  &-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 4px 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    b {
+      color: $color-green;
+      font-family: $ff-special;
+      font-size: clamp(26px, 7vw, 32px);
+      font-weight: $fw-medium;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    small {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  &-calendar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color $btn-transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-green;
+    }
+
+    // _base.scss rozciąga każde svg na 100%.
+    svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &-countdown + &-calendar {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  &-ended {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  // Stan zmieniony przez skrypt, gdy strona była z cache.
+  &--live &-countdown,
+  &--ended &-countdown,
+  &--ended &-calendar {
+    display: none;
+  }
+
+  &--live &-calendar {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+@keyframes lp-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+// ===== Obraz + tekst ze scenką zamiast obrazu =====
+// Scenka wypełnia całą kolumnę (plamy w tle nie urywają się na krawędzi),
+// a jej „scena” 2:1 stoi pośrodku.
+.lp-split--scene .box-split-photo {
+  background: $color-beige-light;
+
+  .offer-scene {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  // .box-split-photo img rozciąga każdy obraz na całe pole; w scence są
+  // tylko małe znaki Doginvoice, które mają zostać na swoim miejscu.
+  .offer-scene img {
+    position: static;
+    object-fit: initial;
+  }
+
+  .offer-scene-stage {
+    top: 50%;
+    bottom: auto;
+    height: 50cqw;
+    transform: translateY(-50%);
+  }
+
+  @media #{$max-md} {
+    aspect-ratio: 2 / 1.15;
+  }
+}
+
+// ===== Agenda: oś czasu 01, 02, 03 =====
+.lp-agenda {
+  --lp-agenda-gap: #{$spacing-md};
+  --lp-agenda-marker: 56px;
+  position: relative;
+  display: grid;
+  gap: $spacing-sm;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  // Linia osi: pionowa na telefonie, pozioma od tabletu.
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--lp-agenda-marker) / 2);
+    bottom: calc(var(--lp-agenda-marker) / 2);
+    left: calc(var(--lp-agenda-marker) / 2 - 1px);
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, $color-green 0 6px, transparent 6px 12px);
+  }
+
+  @media #{$min-md} {
+    grid-template-columns: repeat(var(--lp-agenda-count, 3), minmax(0, 1fr));
+    gap: var(--lp-agenda-gap);
+
+    &::before {
+      // Od środka pierwszego do środka ostatniego numeru.
+      top: calc(var(--lp-agenda-marker) / 2 - 1px);
+      right: calc((100% - (var(--lp-agenda-count, 3) - 1) * var(--lp-agenda-gap)) / var(--lp-agenda-count, 3) / 2);
+      bottom: auto;
+      left: calc((100% - (var(--lp-agenda-count, 3) - 1) * var(--lp-agenda-gap)) / var(--lp-agenda-count, 3) / 2);
+      width: auto;
+      height: 2px;
+      background: repeating-linear-gradient(to right, $color-green 0 6px, transparent 6px 12px);
+    }
+  }
+
+  &-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--lp-agenda-marker) minmax(0, 1fr);
+    align-items: start;
+    gap: $spacing-xs;
+
+    @media #{$min-md} {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $spacing-sm;
+      text-align: center;
+    }
+  }
+
+  &-number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--lp-agenda-marker);
+    height: var(--lp-agenda-marker);
+    background: $color-green;
+    color: $color-white;
+    font-family: $ff-special;
+    font-size: 20px;
+    font-weight: $fw-medium;
+    line-height: 1;
+    @include lp-cut(12px);
+  }
+
+  &-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: $spacing-sm;
+    background: $color-white;
+    @include lp-cut(16px);
+
+    @media #{$min-md} {
+      align-items: center;
+      padding: $spacing-md $spacing-sm;
+    }
+  }
+
+  &-time {
+    padding: 4px 10px;
+    background: rgba(79, 209, 95, 0.14);
+    color: #1c7a36;
+    font-family: $ff-special;
+    font-size: 12px;
+    font-weight: $fw-medium;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &-title {
+    color: $color-dark;
+    text-wrap: balance;
+  }
+
+  &-description {
+    max-width: 24em;
+    color: $color-grey;
+    line-height: 1.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-ticket-live i::after {
+    animation: none;
+  }
+}
+
+// ===== Formularz zapisu na webinar (template-parts/landing/signup.php) =====
+// Pola, zgoda, honeypot i przycisk CF7 mają wygląd z _partner-form.scss.
+
+// Przyciski landingu prowadzą do #zapis: karta ma wylądować pod
+// przyklejonym nagłówkiem, a nie za nim.
+.lp-section--signup {
+  scroll-margin-top: 90px;
+}
+
+.lp-signup {
+  display: grid;
+  max-width: 1180px;
+  margin: 0 auto;
+  @include lp-cut;
+
+  @media #{$min-md} {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  &-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(28px, 5vw, 56px);
+    background: $gradient-dark-top, $lp-dark;
+    color: $color-white;
+  }
+
+  &-title {
+    margin-top: 20px;
+    color: $color-white;
+    text-wrap: balance;
+  }
+
+  &-info > &-title:first-child {
+    margin-top: 0;
+  }
+
+  &-description {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  // ul.standard-list i reset listy z _base.scss
+  ul#{&}-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    margin: $spacing-md 0 0;
+    padding: $spacing-sm 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: var(--fs-body-md);
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: $color-green;
+    }
+  }
+
+  &-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(28px, 5vw, 56px);
+    background: $color-white;
+  }
+
+  // CF7 zawija treść formularza w <p> i łamie linie <br>: tu układ robią
+  // klasy z treści formularza, więc dodatki CF7 są zbędne.
+  &-form .wpcf7 {
+    p {
+      margin: 0;
+    }
+
+    br {
+      display: none;
+    }
+  }
+
+  // Pola formularza (klasy w treści formularza CF7).
+  &-fields {
+    display: grid;
+    gap: 18px;
+  }
+
+  &-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: $color-dark;
+    font-size: var(--fs-body-md);
+    font-weight: $fw-medium;
+  }
+
+  &-hint {
+    color: $color-grey;
+    font-weight: $fw-regular;
+  }
+
+  // Podziękowanie po zapisie.
+  &-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    outline: none;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &-icon {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 4px;
+      border-radius: 50%;
+      background: rgba(79, 209, 95, 0.16);
+      color: $color-dark-green;
+
+      svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    &-title {
+      color: $color-dark;
+    }
+
+    &-text {
+      max-width: 30em;
+      color: $color-grey;
+      line-height: 1.55;
+    }
+
+    &-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      margin-top: 12px;
+    }
+
+    &-link {
+      color: $color-dark;
+      font-weight: $fw-medium;
+    }
+  }
+}

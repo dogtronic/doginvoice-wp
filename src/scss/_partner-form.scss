@@ -165,6 +165,11 @@
   font-weight: $fw-medium;
 }
 
+// CF7 6.1 dokłada ten sam komunikat z walidacji w przeglądarce i z serwera.
+.wpcf7-not-valid-tip + .wpcf7-not-valid-tip {
+  display: none;
+}
+
 .wpcf7-response-output {
   margin: $spacing-sm 0 0;
   padding: 16px 18px;
@@ -194,7 +199,9 @@
   color: #6b4e00;
 }
 
-.partner-form-card .wpcf7-submit {
+// Ten sam przycisk w formularzu zapisu na webinar (_landing.scss).
+.partner-form-card .wpcf7-submit,
+.lp-signup .wpcf7-submit {
   width: 100%;
   margin-top: $spacing-sm;
   padding: 15px 30px;

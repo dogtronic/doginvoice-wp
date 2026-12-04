@@ -14,8 +14,10 @@
  *   data-out="n"  element znika w kroku n,
  *   data-grow="n" słupek wykresu rośnie w kroku n.
  *
- * $args['scene']: ksef | issue | payments | analytics. Scena „ocr” nie jest
- * teraz używana na stronie głównej (zastąpiła ją „issue”), ale zostaje w kodzie.
+ * $args['scene']: ksef | issue | payments | analytics | transfer. Scena „ocr”
+ * nie jest teraz używana na stronie głównej (zastąpiła ją „issue”), ale zostaje
+ * w kodzie. Scena „transfer” (numer KSeF w tytule przelewu) jest dla landingów
+ * (sekcja „Obraz + tekst”, template-parts/landing/media-text.php).
  *
  * @package doginvoice
  */
@@ -30,6 +32,7 @@ $offer_scene_icons = array(
   'check'  => '<path d="m5 12.5 4.5 4.5L19 7.5" />',
   'up'     => '<path d="M5 17 11 11l3 3 5-6M14 8h5v5" />',
   'wallet' => '<rect x="3" y="6" width="18" height="13" rx="2" /><path d="M16 12.5h2M3 10h18" />',
+  'shield' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" /><path d="m8.8 12.2 2.3 2.3 4.2-4.6" />',
   'coin'   => '<circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v9M14.5 9.5h-3.7a1.6 1.6 0 0 0 0 3.2h2.4a1.6 1.6 0 0 1 0 3.2H9.3" />',
 );
 
@@ -175,6 +178,79 @@ $offer_scene_logo = '<img class="os-logo" src="' . esc_url( doginvoice_asset_url
             </span>
           </div>
         <?php endforeach; ?>
+      </div>
+
+    <?php elseif ( 'transfer' === $offer_scene ) : ?>
+
+      <?php
+      // Przykładowy numer KSeF w formacie NIP-RRRRMMDD-12 znaków-2 znaki kontrolne.
+      // Łamany na dwie linie, żeby zmieścił się w kartach.
+      $offer_scene_ksef = array( '5261040828-20270112-', '8A0D3F1B2C44-7E' );
+      ?>
+
+      <i class="os-ghost os-ghost--transfer"></i>
+
+      <?php // Faktura pobrana z KSeF: numer KSeF jest podświetlony od początku. ?>
+      <div class="os-card os-kinvoice">
+        <div class="os-card-head">
+          <span class="os-tile os-tile--green"><?php echo $offer_scene_icon( 'doc' ); ?></span>
+          <span class="os-row-lines"><i class="os-line os-line--dark" style="width: 78%"></i><i class="os-line" style="width: 52%"></i></span>
+          <b class="os-badge os-badge--ksef">KSeF</b>
+        </div>
+        <div class="os-field">
+          <span class="os-field-label">Kwota</span>
+          <span class="os-field-value"><b>4 920,00 zł</b></span>
+        </div>
+        <div class="os-knum">
+          <span class="os-field-label">Numer KSeF</span>
+          <span class="os-knum-value"><?php echo esc_html( $offer_scene_ksef[0] ); ?><br /><?php echo esc_html( $offer_scene_ksef[1] ); ?></span>
+        </div>
+      </div>
+
+      <?php // Sygnet między fakturą a przelewem: Doginvoice przepisuje dane. ?>
+      <span class="os-link os-link--transfer" data-in="1"><?php echo $offer_scene_sign; ?></span>
+
+      <div class="os-card os-xfer">
+        <div class="os-card-head">
+          <span class="os-tile os-tile--blue"><?php echo $offer_scene_icon( 'bank' ); ?></span>
+          <span class="os-card-title">Przelew</span>
+          <span class="os-swap">
+            <span data-in="2"><span class="os-pill os-pill--sync" data-out="7"><i class="os-spinner"></i>Uzupełnianie</span></span>
+            <span class="os-pill os-pill--done" data-in="7"><?php echo $offer_scene_icon( 'check' ); ?>Gotowy</span>
+          </span>
+        </div>
+        <?php
+        $offer_scene_fields = array(
+          array( 3, 'Odbiorca', 'Hurtownia Elektro' ),
+          array( 4, 'Kwota', '4 920,00 zł' ),
+        );
+        foreach ( $offer_scene_fields as $offer_scene_field ) :
+          ?>
+          <div class="os-field">
+            <span class="os-field-label"><?php echo esc_html( $offer_scene_field[1] ); ?></span>
+            <span class="os-field-value">
+              <i class="os-line" data-out="<?php echo esc_attr( $offer_scene_field[0] ); ?>"></i>
+              <b data-in="<?php echo esc_attr( $offer_scene_field[0] ); ?>"><?php echo esc_html( $offer_scene_field[2] ); ?></b>
+            </span>
+          </div>
+        <?php endforeach; ?>
+        <?php // Tytuł przelewu: najważniejszy moment sceny, numer KSeF wpada w krok 5. ?>
+        <div class="os-knum os-knum--title">
+          <span class="os-field-label">Tytuł przelewu</span>
+          <span class="os-knum-slot">
+            <span class="os-knum-empty" data-out="5"><i class="os-line" style="width: 100%"></i><i class="os-line" style="width: 46%"></i></span>
+            <span class="os-knum-value" data-in="5"><?php echo esc_html( $offer_scene_ksef[0] ); ?><br /><?php echo esc_html( $offer_scene_ksef[1] ); ?></span>
+          </span>
+        </div>
+      </div>
+
+      <?php // Weryfikacja rachunku odbiorcy, pod fakturą. ?>
+      <div class="os-mail os-mail--transfer" data-in="8">
+        <span class="os-tile os-tile--solid"><?php echo $offer_scene_icon( 'shield' ); ?></span>
+        <span class="os-mail-body">
+          <span class="os-mail-subject">Rachunek na białej liście</span>
+          <span class="os-mail-meta">Sprawdzone w wykazie VAT</span>
+        </span>
       </div>
 
     <?php elseif ( 'payments' === $offer_scene ) : ?>

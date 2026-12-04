@@ -606,6 +606,8 @@ if ( $light_scripts ) :
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/testimonials-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/faq.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/offer-scenes.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-countdown.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-signup.js' ) ); ?>" defer></script>
 <?php endif; ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/front-meta-events.js' ) ); ?>" defer></script>
 <?php if ( ! $light_scripts ) : ?>

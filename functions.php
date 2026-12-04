@@ -188,6 +188,7 @@ require get_template_directory() . '/inc/box.php';
  * Landingi kampanii reklamowych: typ treści „Landingi” i pola ACF.
  */
 require get_template_directory() . '/inc/landing.php';
+require get_template_directory() . '/inc/landing-signup.php';
 
 /**
  * Podstrony Cennik i Integracje, profile w danych strukturalnych.
