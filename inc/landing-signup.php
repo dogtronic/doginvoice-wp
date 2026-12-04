@@ -63,6 +63,7 @@ function doginvoice_signup_columns() {
 		'_lp_signup_name'         => 'Imię',
 		'_lp_signup_email'        => 'E-mail',
 		'_lp_signup_company'      => 'Firma',
+		'_lp_signup_marketing'    => 'Zgoda marketingowa',
 		'_lp_signup_utm_source'   => 'utm_source',
 		'_lp_signup_utm_medium'   => 'utm_medium',
 		'_lp_signup_utm_campaign' => 'utm_campaign',
@@ -78,6 +79,7 @@ add_filter(
 			'cb'                 => '<input type="checkbox" />',
 			'title'              => 'Zapis',
 			'_lp_signup_company' => 'Firma',
+			'_lp_signup_marketing' => 'Marketing',
 			'lp_signup_landing'  => 'Landing',
 			'lp_signup_source'   => 'Źródło',
 			'date'               => 'Data',
@@ -88,8 +90,8 @@ add_filter(
 add_action(
 	'manage_lp_signup_posts_custom_column',
 	function ( $column, $post_id ) {
-		if ( '_lp_signup_company' === $column ) {
-			echo esc_html( get_post_meta( $post_id, '_lp_signup_company', true ) );
+		if ( '_lp_signup_company' === $column || '_lp_signup_marketing' === $column ) {
+			echo esc_html( get_post_meta( $post_id, $column, true ) );
 		} elseif ( 'lp_signup_landing' === $column ) {
 			$landing_id = (int) get_post_meta( $post_id, '_lp_signup_landing', true );
 			echo $landing_id ? esc_html( get_the_title( $landing_id ) ) : '';
@@ -285,6 +287,8 @@ add_action(
 
 		$name    = sanitize_text_field( (string) ( $data['imie'] ?? '' ) );
 		$company = sanitize_text_field( (string) ( $data['firma'] ?? '' ) );
+		// Zgoda marketingowa jest osobnym, nieobowiązkowym polem formularza.
+		$marketing = empty( $data['zgoda-marketing'] ) ? 'nie' : 'tak';
 		$url     = esc_url_raw( (string) $submission->get_meta( 'url' ) );
 
 		// Ten sam e-mail na tym samym landingu: aktualizacja zamiast duplikatu.
@@ -316,7 +320,8 @@ add_action(
 			'_lp_signup_name'    => $name,
 			'_lp_signup_email'   => $email,
 			'_lp_signup_company' => $company,
-			'_lp_signup_consent' => current_time( 'mysql' ),
+			'_lp_signup_consent'   => current_time( 'mysql' ),
+			'_lp_signup_marketing' => $marketing,
 		);
 
 		// Adres strony i UTM-y (kampania Meta dokleja je do linku) z pierwszego
