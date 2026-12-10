@@ -4,7 +4,7 @@ function initOfferScenes() {
   initOfferScenes.cleanup?.();
   initOfferScenes.cleanup = null;
 
-  const scenes = document.querySelectorAll(".offer-scene");
+  const scenes = document.querySelectorAll(".offer-scene, .acc-month");
   if (!scenes.length || typeof IntersectionObserver === "undefined") return;
 
   const observer = new IntersectionObserver(

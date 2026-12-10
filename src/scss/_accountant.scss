@@ -164,3 +164,608 @@ $accountant-line: rgba(23, 23, 23, 0.1);
     padding-top: $spacing-xl;
   }
 }
+
+// ----- Tabela na stronie głównej: wyróżniona kolumna DogInvoice -----
+// Tylko w .accountant: landingi (template-parts/landing/comparison.php)
+// mają tę samą tabelę w prostszej wersji.
+
+.accountant-table-label-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  color: $color-dark-green;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.accountant-table-logo {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.accountant .accountant-table-col {
+  vertical-align: bottom;
+}
+
+// Mobile: tekst etykiet i kolumny „Księgowa” w jednej linii z tekstem w białym kafelku.
+.accountant .accountant-table-label,
+.accountant .accountant-table-cell {
+  @media #{$max-md} {
+    padding-right: $spacing-xs;
+    padding-left: $spacing-xs;
+  }
+}
+
+.accountant .accountant-table-col--brand {
+  padding: 20px $spacing-sm $spacing-xs;
+  background: $color-white;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
+}
+
+.accountant .accountant-table-cell--brand {
+  padding: $spacing-xs;
+  background: $color-white;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+
+  @media #{$min-md} {
+    padding: $spacing-sm;
+    clip-path: none;
+  }
+}
+
+.accountant .accountant-table tbody tr:last-child .accountant-table-cell--brand {
+  @media #{$min-md} {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+}
+
+// ----- Diagram „Twój miesiąc” -----
+//
+// Postęp animacji jest w dwóch liczbach na .acc-month:
+//   --acc-t     czas na osi miesiąca: 0 = początek, 1 = dzień 31, do 1.2 domyka się miesiąc,
+//   --acc-show  1 przez całą pętlę, 0 na jej końcu (czyści diagram).
+// Elementy liczą z nich swoją widoczność: --at to ich miejsce na osi (dzień / 31),
+// --pt dzień opłacenia faktury. Wartości bazowe to stan końcowy, więc bez
+// animacji (prefers-reduced-motion) widać pełny miesiąc.
+
+@property --acc-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.2;
+}
+
+@property --acc-show {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+$acc-loop: 12s;
+$acc-green: #2fae63;
+
+.acc-month {
+  --acc-t: 1.2;
+  --acc-show: 1;
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto 48px;
+  padding: $spacing-sm 20px;
+  overflow: hidden;
+  background: $color-white;
+  clip-path: polygon(16px 0%, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0% 16px);
+  animation: acc-month $acc-loop linear infinite;
+
+  @media #{$min-md} {
+    margin-bottom: $spacing-lg;
+    padding: $spacing-md 40px;
+  }
+
+  // Poza ekranem animacja stoi (klasę ustawia src/js/offer-scenes.js).
+  &.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+.acc-month-blob {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+
+  &--a {
+    top: -280px;
+    left: -180px;
+    background: #6fe07f;
+  }
+
+  &--b {
+    right: -180px;
+    bottom: -300px;
+    background: #d6f56a;
+  }
+}
+
+.acc-month-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "who-b"
+    "scale"
+    "track-b"
+    "handoff"
+    "who-a"
+    "track-a";
+  row-gap: 12px;
+
+  @media #{$min-md} {
+    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-areas:
+      "name scale"
+      "who-b track-b"
+      ". handoff"
+      "who-a track-a";
+    column-gap: $spacing-md;
+    row-gap: 8px;
+  }
+}
+
+.acc-month-name {
+  grid-area: name;
+  align-self: end;
+  font-family: $ff-funnel;
+  font-size: var(--fs-body-xs);
+  font-weight: $fw-light;
+  letter-spacing: 2.1px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: $color-dark-green;
+}
+
+// Oś dni.
+.acc-scale {
+  grid-area: scale;
+  position: relative;
+  height: 16px;
+  font-family: $ff-special;
+  font-size: 11px;
+  line-height: 16px;
+  color: $color-grey;
+}
+
+.acc-scale-tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 100%);
+  transform: translateX(-50%);
+}
+
+// Kto: DogInvoice albo księgowa.
+.acc-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &--brand {
+    grid-area: who-b;
+  }
+
+  &--accountant {
+    grid-area: who-a;
+  }
+}
+
+.acc-who-sign {
+  display: block;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 6px 10px rgba(47, 174, 99, 0.4));
+
+  @media #{$min-md} {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.acc-who-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.acc-who-name {
+  font-size: 15px;
+  font-weight: $fw-semibold;
+  line-height: 1.3;
+  color: $color-dark;
+
+  @media #{$min-md} {
+    font-size: 16px;
+  }
+}
+
+.acc-who-meta {
+  font-size: 13px;
+  line-height: 1.3;
+  color: $color-grey;
+}
+
+.acc-who--brand .acc-who-meta {
+  color: $color-dark-green;
+}
+
+.acc-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+
+  @media #{$min-md} {
+    width: 40px;
+    height: 40px;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &--solid {
+    background: linear-gradient(135deg, #5fdc6e, $acc-green);
+    box-shadow: 0 6px 14px rgba(47, 174, 99, 0.4);
+    color: $color-white;
+  }
+
+  &--grey {
+    background: rgba(23, 23, 23, 0.06);
+    color: $color-grey;
+  }
+}
+
+// Tory.
+.acc-track {
+  position: relative;
+  height: 40px;
+
+  @media #{$min-md} {
+    height: 56px;
+  }
+
+  &--brand {
+    grid-area: track-b;
+  }
+
+  &--accountant {
+    grid-area: track-a;
+  }
+}
+
+.acc-track-line {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: rgba(23, 23, 23, 0.1);
+}
+
+.acc-track--accountant .acc-track-line {
+  height: 0;
+  border-top: 2px dashed rgba(23, 23, 23, 0.16);
+  border-radius: 0;
+  background: none;
+}
+
+.acc-track-fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(min(var(--acc-t), 1) * 100%);
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(79, 209, 95, 0.15), $color-green);
+  opacity: var(--acc-show);
+}
+
+// „Dziś”: punkt na czele zielonej linii, znika na końcu miesiąca.
+.acc-cursor {
+  position: absolute;
+  top: 50%;
+  left: calc(min(var(--acc-t), 1) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: $color-green;
+  box-shadow:
+    0 0 0 4px rgba(79, 209, 95, 0.25),
+    0 0 16px rgba(79, 209, 95, 0.6);
+  opacity: calc(var(--acc-show) * clamp(0, (1.02 - var(--acc-t)) * 30, 1));
+}
+
+// Faktura z KSeF na osi i znaczek „opłacona”.
+.acc-event-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #e6f7ea;
+  box-shadow:
+    0 0 0 1px rgba(47, 174, 99, 0.18),
+    0 4px 10px rgba(23, 23, 23, 0.08);
+  color: $acc-green;
+
+  @media #{$min-md} {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+
+    @media #{$min-md} {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.acc-event-paid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5fdc6e, $acc-green);
+  box-shadow: 0 0 0 2px $color-white;
+  color: $color-white;
+
+  @media #{$min-md} {
+    width: 18px;
+    height: 18px;
+  }
+
+  svg {
+    width: 9px;
+    height: 9px;
+    stroke-width: 3;
+
+    @media #{$min-md} {
+      width: 11px;
+      height: 11px;
+    }
+  }
+}
+
+.acc-event {
+  --on: clamp(0, (var(--acc-t) - var(--at)) * 30, 1);
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  z-index: 1;
+  opacity: calc(var(--on) * var(--acc-show));
+  transform: translate(-50%, -50%) scale(calc(0.5 + 0.5 * var(--on)));
+
+  .acc-event-paid {
+    --paid: clamp(0, (var(--acc-t) - var(--pt)) * 30, 1);
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    opacity: var(--paid);
+    transform: scale(calc(0.4 + 0.6 * var(--paid)));
+  }
+}
+
+// Na koniec miesiąca link do folderu przechodzi z toru DogInvoice do księgowej.
+.acc-handoff {
+  --on: clamp(0, (var(--acc-t) - 1.04) * 30, 1);
+  grid-area: handoff;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px $spacing-sm 4px 0;
+  opacity: calc(var(--on) * var(--acc-show));
+}
+
+.acc-handoff-line {
+  position: absolute;
+  top: -32px;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed $color-green;
+  transform: scaleY(var(--on));
+  transform-origin: top;
+
+  @media #{$min-md} {
+    top: -36px;
+    bottom: -36px;
+  }
+}
+
+.acc-handoff-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(23, 23, 23, 0.05),
+    0 12px 28px rgba(23, 23, 23, 0.14);
+  transform: translateY(calc((1 - var(--on)) * 8px));
+}
+
+.acc-handoff-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  b {
+    font-size: 14px;
+    font-weight: $fw-semibold;
+    line-height: 1.3;
+    color: $color-dark;
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: $color-grey;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    color: $color-dark-green;
+  }
+}
+
+// Tor księgowej: przez miesiąc nic, na końcu wynik.
+.acc-track-note {
+  position: absolute;
+  bottom: calc(50% + 6px);
+  left: 0;
+  display: none;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.3;
+  color: $color-grey;
+
+  @media #{$min-sm} {
+    display: block;
+  }
+}
+
+.acc-milestone {
+  --on: clamp(0, (var(--acc-t) - 1.1) * 30, 1);
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: $color-dark;
+  color: $color-white;
+  font-size: 12px;
+  font-weight: $fw-medium;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: calc(var(--on) * var(--acc-show));
+  transform: translateY(-50%) scale(calc(0.9 + 0.1 * var(--on)));
+  transform-origin: right center;
+
+  @media #{$min-md} {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.acc-legend {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
+  margin-top: $spacing-xs;
+  padding-top: $spacing-xs;
+  border-top: 1px solid rgba(23, 23, 23, 0.08);
+  font-size: 12px;
+  line-height: 1.3;
+  color: $color-grey;
+
+  @media #{$min-md} {
+    margin-top: $spacing-sm;
+  }
+
+  .acc-event-tile {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  .acc-event-paid {
+    width: 16px;
+    height: 16px;
+
+    svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}
+
+.acc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes acc-month {
+  0% {
+    --acc-t: 0;
+    --acc-show: 1;
+  }
+  75% {
+    --acc-t: 1.2;
+  }
+  90% {
+    --acc-show: 1;
+  }
+  97%,
+  100% {
+    --acc-t: 1.2;
+    --acc-show: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-month {
+    animation: none;
+  }
+}
