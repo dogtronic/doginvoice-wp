@@ -1281,6 +1281,78 @@ body.page-box #smartsupp-widget-container {
   }
 }
 
+// ===== Kolory obudowy (template-parts/box/colors.php) =====
+.box-colors {
+  width: 100%;
+  padding: 0 $spacing-xs $spacing-xl;
+
+  @media #{$min-lg} {
+    padding: 0 $spacing-lg $spacing-xxl;
+  }
+}
+
+.box-colors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media #{$min-md} {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-sm;
+  }
+}
+
+.box-color {
+  padding: $spacing-xs;
+
+  @media #{$min-md} {
+    padding: $spacing-sm;
+  }
+}
+
+.box-color-pic {
+  aspect-ratio: 3 / 2;
+  margin-bottom: $spacing-xs;
+  // tło pod rysunkiem: kolor obudowy rozjaśniony bielą
+  background: color-mix(in srgb, var(--box-color) 14%, #{$color-white});
+}
+
+// Kontur Boxa w kolorze obudowy
+.box-color-drawing {
+  position: absolute;
+  inset: 14% 16%;
+  background: var(--box-color-line);
+  mask: url("../assets/images/box/05-przod-kontur-prosty.svg") center / contain
+    no-repeat;
+}
+
+// Nazwa koloru z próbką
+.box-color-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $color-dark;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(23, 23, 23, 0.18);
+    border-radius: 50%;
+    background: var(--box-color);
+  }
+}
+
+.box-colors-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: $spacing-md;
+}
+
 // ===== Kup =====
 .box-buy {
   width: 100%;

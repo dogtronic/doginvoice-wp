@@ -35,6 +35,10 @@ $img     = $args['assets'] . '/images/box';
           <dd>dotykowy 3,5″</dd>
         </div>
         <div class="box-buy-specs-row">
+          <dt>Kolory obudowy</dt>
+          <dd><a href="#kolory">6 do wyboru</a></dd>
+        </div>
+        <div class="box-buy-specs-row">
           <dt>Zasilanie</dt>
           <dd>USB-C</dd>
         </div>

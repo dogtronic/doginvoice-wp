@@ -38,6 +38,7 @@ get_header();
 
   <?php get_template_part('template-parts/box/duo', null, $box_args); ?>
   <?php get_template_part('template-parts/box/steps', null, $box_args); ?>
+  <?php get_template_part('template-parts/box/colors', null, $box_args); ?>
   <?php get_template_part('template-parts/box/buy', null, $box_args); ?>
   <?php get_template_part('template-parts/box/faq', null, $box_args); ?>
   <?php get_template_part('template-parts/box/sticky', null, $box_args); ?>

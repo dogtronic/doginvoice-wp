@@ -3137,6 +3137,75 @@ body.page-box #smartsupp-widget-container {
   gap: 14px;
 }
 
+.box-colors {
+  width: 100%;
+  padding: 0 16px 96px;
+}
+@media (min-width: 1024px) {
+  .box-colors {
+    padding: 0 64px 130px;
+  }
+}
+
+.box-colors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .box-colors-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.box-color {
+  padding: 16px;
+}
+@media (min-width: 768px) {
+  .box-color {
+    padding: 24px;
+  }
+}
+
+.box-color-pic {
+  aspect-ratio: 3/2;
+  margin-bottom: 16px;
+  background: color-mix(in srgb, var(--box-color) 14%, rgb(255, 255, 255));
+}
+
+.box-color-drawing {
+  position: absolute;
+  inset: 14% 16%;
+  background: var(--box-color-line);
+  mask: url("../assets/images/box/05-przod-kontur-prosty.svg") center/contain no-repeat;
+}
+
+.box-color-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(23, 23, 23);
+}
+.box-color-name::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  border-radius: 50%;
+  background: var(--box-color);
+}
+
+.box-colors-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .box-buy {
   width: 100%;
   background: rgb(255, 255, 255);
@@ -5977,7 +6046,6 @@ body.page-box #smartsupp-widget-container {
     animation: none;
   }
 }
-
 .lp img {
   display: block;
   max-width: 100%;
