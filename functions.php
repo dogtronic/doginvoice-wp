@@ -189,6 +189,7 @@ require get_template_directory() . '/inc/box.php';
  */
 require get_template_directory() . '/inc/landing.php';
 require get_template_directory() . '/inc/landing-signup.php';
+require get_template_directory() . '/inc/landing-followup.php';
 
 /**
  * Podstrony Cennik i Integracje, profile w danych strukturalnych.
