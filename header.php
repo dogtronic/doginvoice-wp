@@ -65,12 +65,18 @@
       const partner = partnerParam || getCookie('doginvoice-partner');
       if (!partner) return;
 
-      document.addEventListener('DOMContentLoaded', function() {
+      // Linki do rejestracji prowadzą na /promo/<kod>, żeby kod wpisał się sam.
+      // Logowanie i demo zostają bez zmian. page-transitions.js woła tę funkcję
+      // po każdym przejściu Barby, bo nowa treść ma znowu zwykłe linki.
+      window.initPartnerLinks = function() {
         document.querySelectorAll('a[href^="https://app.doginvoice.com"]').forEach(function(link) {
           if (link.href === 'https://app.doginvoice.com/demo') return;
+          if (link.href.indexOf('https://app.doginvoice.com/login') === 0) return;
           link.href = `https://app.doginvoice.com/promo/${encodeURIComponent(partner)}`;
         });
-      });
+      };
+
+      document.addEventListener('DOMContentLoaded', window.initPartnerLinks);
     })();
   </script>
 </head>

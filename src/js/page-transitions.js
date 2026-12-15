@@ -118,6 +118,7 @@ barba.hooks.after(function ({ current, next }) {
     "initPartnerCalculator",
     "initPartnerMetaEvents",
     "initBox",
+    "initPartnerLinks",
   ].forEach(function (name) {
     if (typeof window[name] === "function") window[name]();
   });
