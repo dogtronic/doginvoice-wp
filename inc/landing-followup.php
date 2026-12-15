@@ -54,6 +54,18 @@ function doginvoice_followup_subject( $html ) {
 }
 
 /**
+ * Czy szablon ma jeszcze niewypełniony znacznik, np. {{TODO_LINK_NAGRANIA}}.
+ * Taki szablon można wysłać tylko jako test.
+ *
+ * @param string $template Nazwa pliku szablonu.
+ * @return bool
+ */
+function doginvoice_followup_unfinished( $template ) {
+	$html = (string) file_get_contents( get_template_directory() . '/mailing/' . basename( $template ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	return false !== strpos( $html, '{{TODO' );
+}
+
+/**
  * Klucz meta, w którym zapis pamięta wysyłkę danego szablonu.
  *
  * @param string $template Nazwa pliku szablonu.
@@ -144,6 +156,8 @@ add_action(
 					(int) $sent,
 					$failed ? ' Nie udało się: <strong>' . (int) $failed . '</strong> (kliknij „Wyślij do wszystkich” jeszcze raz, żeby ponowić tylko te).' : ''
 				);
+			} elseif ( 'unfinished' === $result ) {
+				echo '<div class="notice notice-error is-dismissible"><p>Nie wysłano: szablon ma jeszcze niewypełniony znacznik {{TODO…}}, np. brak linku do nagrania. Uzupełnij plik w motywie i wdróż go.</p></div>';
 			} elseif ( 'busy' === $result ) {
 				echo '<div class="notice notice-warning is-dismissible"><p>Wysyłka dla tego landingu już trwa w innym oknie. Spróbuj za minutę.</p></div>';
 			}
@@ -174,8 +188,9 @@ add_action(
 		foreach ( $templates as $file => $subject ) {
 			$counts = doginvoice_followup_counts( $landing_id, $file );
 			printf(
-				'<option value="%s">%s (%s): wysłano %d z %d</option>',
+				'<option value="%s">%s%s (%s): wysłano %d z %d</option>',
 				esc_attr( $file ),
+				doginvoice_followup_unfinished( $file ) ? '[NIEGOTOWY, tylko test] ' : '',
 				esc_html( $subject ? $subject : '(brak <title>)' ),
 				esc_html( $file ),
 				(int) $counts['sent'],
@@ -187,6 +202,7 @@ add_action(
 		echo '<button type="submit" name="mode" value="test" class="button">Wyślij test do mnie (' . esc_html( wp_get_current_user()->user_email ) . ')</button> ';
 		echo '<button type="submit" name="mode" value="all" class="button button-primary" onclick="return window.confirm(\'Wysłać ten mail do wszystkich zapisanych na ten landing, którzy go jeszcze nie dostali?\')">Wyślij do wszystkich</button>';
 		echo '</p>';
+		echo '<p class="description">Szablon z niewypełnionym znacznikiem {{TODO…}} (np. bez linku do nagrania) można wysłać tylko jako test.</p>';
 		echo '<p class="description">Każdy zapis dostaje mail raz. Ponowne kliknięcie dośle tylko brakujące. Wysyłka idzie paczkami po ' . (int) DOGINVOICE_FOLLOWUP_BATCH . ', nie zamykaj karty do końca.</p>';
 		echo '</form></div>';
 	}
@@ -235,6 +251,11 @@ function doginvoice_followup_handle() {
 
 	if ( 'all' !== $mode ) {
 		wp_die( 'Nieznany tryb.' );
+	}
+
+	if ( doginvoice_followup_unfinished( $template ) ) {
+		wp_safe_redirect( add_query_arg( 'lp_followup', 'unfinished', $back ) );
+		exit;
 	}
 
 	// Blokada, żeby dwa okna nie wysyłały tego samego naraz.
