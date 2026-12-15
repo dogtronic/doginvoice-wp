@@ -10,8 +10,8 @@
  *    razem z UTM-ami z adresu strony. Ten sam e-mail na tym samym
  *    landingu nadpisuje wcześniejszy zapis zamiast tworzyć duplikat.
  * 2. Uczestnik dostaje mail z linkiem do pokoju i plikiem .ics.
- * 3. Godzinę przed startem WP-Cron wysyła przypomnienie wszystkim
- *    zapisanym (każdemu raz).
+ * 3. Przypomnienie przed startem wysyła się ręcznie z boxa nad listą
+ *    zapisów (inc/landing-followup.php), tak jak maile po webinarze.
  *
  * Dane wydarzenia (data, link do pokoju) są w zakładce „Góra strony”
  * landingu, funkcja doginvoice_landing_event() w inc/landing.php.
@@ -19,8 +19,6 @@
  *
  * @package doginvoice
  */
-
-const DOGINVOICE_SIGNUP_REMINDER_HOOK = 'doginvoice_landing_signup_reminder';
 
 /* -------------------------------------------------------------------------
  * 1. Lista zapisów w kokpicie
@@ -353,7 +351,6 @@ add_action(
 
 		$promo = 'tak' === $marketing ? doginvoice_signup_box_promo( $landing_id, 'email', 'potwierdzenie' ) : null;
 		doginvoice_signup_send_mail( $email, $name, $event, 'confirmation', $promo );
-		doginvoice_signup_schedule_reminder( $landing_id, $event );
 	},
 	10,
 	3
@@ -403,9 +400,10 @@ function doginvoice_signup_box_promo( $landing_id, $medium, $content ) {
  * @param array      $event Dane z doginvoice_landing_event().
  * @param string     $type  confirmation | reminder.
  * @param array|null $promo Dane z doginvoice_signup_box_promo().
+ * @param bool       $test  Mail testowy z kokpitu: [TEST] w temacie.
  * @return bool
  */
-function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = null ) {
+function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = null, $test = false ) {
 	$when     = $event['day'] . ' ' . $event['month'] . ' (' . $event['weekday'] . '), godz. ' . $event['time'];
 	$reminder = 'reminder' === $type;
 
@@ -413,6 +411,7 @@ function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = nul
 	$subject = $reminder
 		? 'Za godzinę zaczynamy webinar (godz. ' . $event['time'] . ')'
 		: 'Potwierdzenie zapisu na webinar: ' . $event['day'] . ' ' . $event['month'] . ', godz. ' . $event['time'];
+	$subject = ( $test ? '[TEST] ' : '' ) . $subject;
 
 	$lead = $reminder
 		? 'za godzinę, o ' . $event['time'] . ', zaczynamy webinar. Link do pokoju jest poniżej. Wystarczy przeglądarka, nie trzeba niczego instalować.'
@@ -527,63 +526,3 @@ function doginvoice_signup_ics( $event ) {
 
 	return implode( "\r\n", $folded ) . "\r\n";
 }
-
-/* -------------------------------------------------------------------------
- * 3. Przypomnienie godzinę przed startem
- * ---------------------------------------------------------------------- */
-
-/**
- * Planuje przypomnienie dla landingu (raz na landing i termin; zmiana
- * terminu w kokpicie planuje nowe, stare nic nie wyśle, bo sprawdza datę).
- *
- * @param int   $landing_id Id landingu.
- * @param array $event      Dane z doginvoice_landing_event().
- */
-function doginvoice_signup_schedule_reminder( $landing_id, $event ) {
-	$time = $event['start']->getTimestamp() - HOUR_IN_SECONDS;
-	$args = array( (int) $landing_id, $event['start']->getTimestamp() );
-
-	if ( $time > time() && ! wp_next_scheduled( DOGINVOICE_SIGNUP_REMINDER_HOOK, $args ) ) {
-		wp_schedule_single_event( $time, DOGINVOICE_SIGNUP_REMINDER_HOOK, $args );
-	}
-}
-
-add_action(
-	DOGINVOICE_SIGNUP_REMINDER_HOOK,
-	function ( $landing_id, $start ) {
-		$event = doginvoice_landing_event( $landing_id );
-
-		// Termin zmieniony albo karta webinaru wyłączona: to przypomnienie jest nieaktualne.
-		if ( ! $event || $event['start']->getTimestamp() !== (int) $start || time() > $event['end']->getTimestamp() ) {
-			return;
-		}
-
-		$signups = get_posts(
-			array(
-				'post_type'   => 'lp_signup',
-				'numberposts' => -1,
-				'meta_query'  => array(
-					array( 'key' => '_lp_signup_landing', 'value' => (int) $landing_id ),
-					array( 'key' => '_lp_signup_reminded', 'compare' => 'NOT EXISTS' ),
-				),
-			)
-		);
-
-		$promo = doginvoice_signup_box_promo( $landing_id, 'email', 'przypomnienie' );
-
-		foreach ( $signups as $signup ) {
-			$sent = doginvoice_signup_send_mail(
-				get_post_meta( $signup->ID, '_lp_signup_email', true ),
-				get_post_meta( $signup->ID, '_lp_signup_name', true ),
-				$event,
-				'reminder',
-				'tak' === get_post_meta( $signup->ID, '_lp_signup_marketing', true ) ? $promo : null
-			);
-			if ( $sent ) {
-				update_post_meta( $signup->ID, '_lp_signup_reminded', current_time( 'mysql' ) );
-			}
-		}
-	},
-	10,
-	2
-);

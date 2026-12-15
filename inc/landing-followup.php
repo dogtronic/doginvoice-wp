@@ -1,9 +1,10 @@
 <?php
 /**
- * Mail po webinarze: wysyłka gotowego szablonu HTML do wszystkich zapisanych.
+ * Ręczna wysyłka maili do zapisanych na webinar: przypomnienie przed
+ * startem i gotowe szablony HTML po webinarze.
  *
  * Na liście Landingi > Zapisy, po wybraniu jednego landingu w filtrze,
- * nad tabelą pojawia się box „Mail po webinarze” z dwoma przyciskami:
+ * nad tabelą pojawia się box „Maile do zapisanych” z dwoma przyciskami:
  *
  * - „Wyślij test do mnie”: mail na adres zalogowanego użytkownika
  *   (temat z dopiskiem [TEST]), nic nie oznacza jako wysłane.
@@ -11,6 +12,11 @@
  *   go jeszcze nie dostał. Wysyłka idzie paczkami po kilkadziesiąt adresów
  *   (strona sama przechodzi do kolejnej paczki). Każdy zapis dostaje meta
  *   z datą wysyłki, więc ponowne kliknięcie dośle tylko brakujące maile.
+ *
+ * Przypomnienie („przypomnienie” na liście) to mail z linkiem do pokoju
+ * z inc/landing-signup.php (doginvoice_signup_send_mail), z P.S. o Boxie
+ * tylko dla osób ze zgodą marketingową. Wysłane zapisuje się w meta
+ * _lp_signup_reminded (kolumna „Przypomnienie wysłane” w CSV).
  *
  * Szablony to pliki mailing/webinar-*.html z motywu:
  * - temat maila to zawartość <title>,
@@ -25,13 +31,16 @@
 
 const DOGINVOICE_FOLLOWUP_BATCH = 25;
 
+// Klucz przypomnienia na liście maili (szablony to nazwy plików .html).
+const DOGINVOICE_FOLLOWUP_REMINDER = 'przypomnienie';
+
 /**
- * Szablony maili po webinarze: nazwa pliku => temat.
+ * Maile do wyboru: przypomnienie i szablony, klucz => temat.
  *
  * @return array<string,string>
  */
 function doginvoice_followup_templates() {
-	$templates = array();
+	$templates = array( DOGINVOICE_FOLLOWUP_REMINDER => 'Przypomnienie przed webinarem (link do pokoju)' );
 	foreach ( glob( get_template_directory() . '/mailing/webinar-*.html' ) ?: array() as $path ) {
 		$file = basename( $path );
 		$html = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -54,13 +63,19 @@ function doginvoice_followup_subject( $html ) {
 }
 
 /**
- * Czy szablon ma jeszcze niewypełniony znacznik, np. {{TODO_LINK_NAGRANIA}}.
- * Taki szablon można wysłać tylko jako test.
+ * Czy mail nie jest gotowy do wysyłki: szablon ma niewypełniony znacznik,
+ * np. {{TODO_LINK_NAGRANIA}}, a przypomnienie nie ma danych wydarzenia
+ * albo linku do pokoju. Taki mail można wysłać tylko jako test.
  *
- * @param string $template Nazwa pliku szablonu.
+ * @param string $template   Klucz maila.
+ * @param int    $landing_id Id landingu.
  * @return bool
  */
-function doginvoice_followup_unfinished( $template ) {
+function doginvoice_followup_unfinished( $template, $landing_id = 0 ) {
+	if ( DOGINVOICE_FOLLOWUP_REMINDER === $template ) {
+		$event = doginvoice_landing_event( $landing_id );
+		return ! $event || ! $event['join_url'];
+	}
 	$html = (string) file_get_contents( get_template_directory() . '/mailing/' . basename( $template ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	return false !== strpos( $html, '{{TODO' );
 }
@@ -72,19 +87,33 @@ function doginvoice_followup_unfinished( $template ) {
  * @return string
  */
 function doginvoice_followup_meta_key( $template ) {
+	if ( DOGINVOICE_FOLLOWUP_REMINDER === $template ) {
+		return '_lp_signup_reminded';
+	}
 	return '_lp_signup_mail_' . sanitize_key( basename( $template, '.html' ) );
 }
 
 /**
- * Wysyła szablon na jeden adres.
+ * Wysyła mail na jeden adres.
  *
- * @param string $template Nazwa pliku szablonu (zweryfikowana).
- * @param string $email    Adres odbiorcy.
- * @param string $name     Imię z formularza (może być puste).
- * @param bool   $test     Mail testowy: [TEST] w temacie.
+ * @param string $template   Klucz maila (zweryfikowany).
+ * @param string $email      Adres odbiorcy.
+ * @param string $name       Imię z formularza (może być puste).
+ * @param bool   $test       Mail testowy: [TEST] w temacie.
+ * @param int    $landing_id Id landingu (dla przypomnienia).
+ * @param bool   $marketing  Zgoda marketingowa (P.S. o Boxie w przypomnieniu).
  * @return bool
  */
-function doginvoice_followup_send( $template, $email, $name, $test = false ) {
+function doginvoice_followup_send( $template, $email, $name, $test = false, $landing_id = 0, $marketing = false ) {
+	if ( DOGINVOICE_FOLLOWUP_REMINDER === $template ) {
+		$event = doginvoice_landing_event( $landing_id );
+		if ( ! $event ) {
+			return false;
+		}
+		$promo = $marketing ? doginvoice_signup_box_promo( $landing_id, 'email', 'przypomnienie' ) : null;
+		return doginvoice_signup_send_mail( $email, $name, $event, 'reminder', $promo, $test );
+	}
+
 	$html    = (string) file_get_contents( get_template_directory() . '/mailing/' . $template ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	$subject = doginvoice_followup_subject( $html );
 
@@ -157,7 +186,7 @@ add_action(
 					$failed ? ' Nie udało się: <strong>' . (int) $failed . '</strong> (kliknij „Wyślij do wszystkich” jeszcze raz, żeby ponowić tylko te).' : ''
 				);
 			} elseif ( 'unfinished' === $result ) {
-				echo '<div class="notice notice-error is-dismissible"><p>Nie wysłano: szablon ma jeszcze niewypełniony znacznik {{TODO…}}, np. brak linku do nagrania. Uzupełnij plik w motywie i wdróż go.</p></div>';
+				echo '<div class="notice notice-error is-dismissible"><p>Nie wysłano: mail nie jest gotowy. Szablon ma niewypełniony znacznik {{TODO…}} (np. brak linku do nagrania) albo landing nie ma linku do pokoju webinaru.</p></div>';
 			} elseif ( 'busy' === $result ) {
 				echo '<div class="notice notice-warning is-dismissible"><p>Wysyłka dla tego landingu już trwa w innym oknie. Spróbuj za minutę.</p></div>';
 			}
@@ -168,12 +197,8 @@ add_action(
 
 		$templates = doginvoice_followup_templates();
 
-		echo '<div class="notice notice-info" style="padding:12px 16px"><h3 style="margin:0 0 8px">Mail po webinarze</h3>';
+		echo '<div class="notice notice-info" style="padding:12px 16px"><h3 style="margin:0 0 8px">Maile do zapisanych</h3>';
 
-		if ( ! $templates ) {
-			echo '<p>Brak szablonów: dodaj plik <code>mailing/webinar-*.html</code> w motywie.</p></div>';
-			return;
-		}
 		if ( ! $landing_id ) {
 			echo '<p>Wybierz landing w filtrze nad listą i kliknij „Przefiltruj”, żeby wysłać mail do osób zapisanych na ten webinar.</p></div>';
 			return;
@@ -190,9 +215,9 @@ add_action(
 			printf(
 				'<option value="%s">%s%s (%s): wysłano %d z %d</option>',
 				esc_attr( $file ),
-				doginvoice_followup_unfinished( $file ) ? '[NIEGOTOWY, tylko test] ' : '',
+				doginvoice_followup_unfinished( $file, $landing_id ) ? '[NIEGOTOWY, tylko test] ' : '',
 				esc_html( $subject ? $subject : '(brak <title>)' ),
-				esc_html( $file ),
+				esc_html( DOGINVOICE_FOLLOWUP_REMINDER === $file ? 'z kokpitu landingu' : $file ),
 				(int) $counts['sent'],
 				(int) $counts['all']
 			);
@@ -202,7 +227,7 @@ add_action(
 		echo '<button type="submit" name="mode" value="test" class="button">Wyślij test do mnie (' . esc_html( wp_get_current_user()->user_email ) . ')</button> ';
 		echo '<button type="submit" name="mode" value="all" class="button button-primary" onclick="return window.confirm(\'Wysłać ten mail do wszystkich zapisanych na ten landing, którzy go jeszcze nie dostali?\')">Wyślij do wszystkich</button>';
 		echo '</p>';
-		echo '<p class="description">Szablon z niewypełnionym znacznikiem {{TODO…}} (np. bez linku do nagrania) można wysłać tylko jako test.</p>';
+		echo '<p class="description">Mail oznaczony [NIEGOTOWY] można wysłać tylko jako test: szablon ma niewypełniony znacznik {{TODO…}} (np. brak linku do nagrania) albo landing nie ma linku do pokoju.</p>';
 		echo '<p class="description">Każdy zapis dostaje mail raz. Ponowne kliknięcie dośle tylko brakujące. Wysyłka idzie paczkami po ' . (int) DOGINVOICE_FOLLOWUP_BATCH . ', nie zamykaj karty do końca.</p>';
 		echo '</form></div>';
 	}
@@ -244,7 +269,7 @@ function doginvoice_followup_handle() {
 
 	if ( 'test' === $mode ) {
 		$user = wp_get_current_user();
-		$ok   = doginvoice_followup_send( $template, $user->user_email, $user->first_name, true );
+		$ok   = doginvoice_followup_send( $template, $user->user_email, $user->first_name, true, $landing_id, true );
 		wp_safe_redirect( add_query_arg( 'lp_followup', $ok ? 'test' : 'test_failed', $back ) );
 		exit;
 	}
@@ -253,7 +278,7 @@ function doginvoice_followup_handle() {
 		wp_die( 'Nieznany tryb.' );
 	}
 
-	if ( doginvoice_followup_unfinished( $template ) ) {
+	if ( doginvoice_followup_unfinished( $template, $landing_id ) ) {
 		wp_safe_redirect( add_query_arg( 'lp_followup', 'unfinished', $back ) );
 		exit;
 	}
@@ -298,7 +323,14 @@ function doginvoice_followup_handle() {
 
 	foreach ( $signups as $signup ) {
 		$email = (string) get_post_meta( $signup->ID, '_lp_signup_email', true );
-		$ok    = is_email( $email ) && doginvoice_followup_send( $template, $email, (string) get_post_meta( $signup->ID, '_lp_signup_name', true ) );
+		$ok    = is_email( $email ) && doginvoice_followup_send(
+			$template,
+			$email,
+			(string) get_post_meta( $signup->ID, '_lp_signup_name', true ),
+			false,
+			$landing_id,
+			'tak' === get_post_meta( $signup->ID, '_lp_signup_marketing', true )
+		);
 		if ( $ok ) {
 			update_post_meta( $signup->ID, $meta_key, current_time( 'mysql' ) );
 			++$state['sent'];
@@ -341,7 +373,7 @@ function doginvoice_followup_handle() {
 	nocache_headers();
 	echo '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="1;url=' . esc_url( $next ) . '"><title>Wysyłka…</title></head>';
 	echo '<body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:40px">';
-	printf( '<h2>Wysyłam mail po webinarze…</h2><p>Wysłano %d z %d. Nie zamykaj tej karty.</p>', (int) $counts['sent'], (int) $counts['all'] );
+	printf( '<h2>Wysyłam maile…</h2><p>Wysłano %d z %d. Nie zamykaj tej karty.</p>', (int) $counts['sent'], (int) $counts['all'] );
 	echo '<p><a href="' . esc_url( $next ) . '">Dalej, jeśli strona się nie przeładuje</a></p></body></html>';
 	exit;
 }
