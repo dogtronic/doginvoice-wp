@@ -390,7 +390,8 @@ function doginvoice_signup_box_promo( $landing_id, $medium, $content ) {
 }
 
 /**
- * Wysyła mail z potwierdzeniem zapisu albo przypomnieniem.
+ * Wysyła mail z potwierdzeniem zapisu (przypomnienie przed startem jest
+ * szablonem mailing/przypomnienie-webinar.html, inc/landing-followup.php).
  *
  * P.S. o Boxie to informacja handlowa, więc trafia tylko do osób
  * z zaznaczoną zgodą marketingową (wywołujący podaje $promo albo null).
@@ -398,31 +399,24 @@ function doginvoice_signup_box_promo( $landing_id, $medium, $content ) {
  * @param string     $email Adres uczestnika.
  * @param string     $name  Imię uczestnika.
  * @param array      $event Dane z doginvoice_landing_event().
- * @param string     $type  confirmation | reminder.
+ * @param string     $type  confirmation (inne typy nie są już obsługiwane).
  * @param array|null $promo Dane z doginvoice_signup_box_promo().
- * @param bool       $test  Mail testowy z kokpitu: [TEST] w temacie.
  * @return bool
  */
-function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = null, $test = false ) {
+function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = null ) {
 	$when     = $event['day'] . ' ' . $event['month'] . ' (' . $event['weekday'] . '), godz. ' . $event['time'];
-	$reminder = 'reminder' === $type;
 
 	// Krótki temat: pełny tytuł webinaru jest w treści.
-	$subject = $reminder
-		? 'Za godzinę zaczynamy webinar (godz. ' . $event['time'] . ')'
-		: 'Potwierdzenie zapisu na webinar: ' . $event['day'] . ' ' . $event['month'] . ', godz. ' . $event['time'];
-	$subject = ( $test ? '[TEST] ' : '' ) . $subject;
+	$subject = 'Potwierdzenie zapisu na webinar: ' . $event['day'] . ' ' . $event['month'] . ', godz. ' . $event['time'];
 
-	$lead = $reminder
-		? 'za godzinę, o ' . $event['time'] . ', zaczynamy webinar. Link do pokoju jest poniżej. Wystarczy przeglądarka, nie trzeba niczego instalować.'
-		: 'dziękujemy za zapis. Poniżej masz link do pokoju webinaru. Zapisz go albo dodaj wydarzenie do kalendarza. Godzinę przed startem przypomnimy Ci o nim mailem.';
+	$lead = 'dziękujemy za zapis. Poniżej masz link do pokoju webinaru. Zapisz go albo dodaj wydarzenie do kalendarza. Godzinę przed startem przypomnimy Ci o nim mailem.';
 
 	$button = $event['join_url']
 		? '<tr><td style="padding:28px 0 8px"><a href="' . esc_url( $event['join_url'] ) . '" style="display:inline-block;padding:15px 28px;background-color:#4FD15F;color:#ffffff;font-weight:bold;text-decoration:none;font-size:16px">Dołącz do webinaru</a></td></tr>'
 		. '<tr><td style="font-size:13px;color:#999999;word-break:break-all">' . esc_html( $event['join_url'] ) . '</td></tr>'
 		: '';
 
-	$calendar = $reminder ? '' : '<tr><td style="padding-top:20px;font-size:15px"><a href="' . esc_url( $event['calendar'] ) . '" style="color:#2b2b2b">Dodaj do Kalendarza Google</a> albo otwórz załącznik .ics, żeby dodać wydarzenie do Outlooka lub Apple Calendar.</td></tr>';
+	$calendar = '<tr><td style="padding-top:20px;font-size:15px"><a href="' . esc_url( $event['calendar'] ) . '" style="color:#2b2b2b">Dodaj do Kalendarza Google</a> albo otwórz załącznik .ics, żeby dodać wydarzenie do Outlooka lub Apple Calendar.</td></tr>';
 
 	$host = $event['host_name'] ? '<br />Prowadzi: ' . esc_html( $event['host_name'] . ( $event['host_role'] ? ', ' . $event['host_role'] : '' ) ) : '';
 
@@ -454,12 +448,9 @@ function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = nul
 
 	// Załącznik .ics w osobnym katalogu tymczasowym, żeby miał czytelną nazwę.
 	$attachments = array();
-	$ics_dir     = '';
-	if ( ! $reminder ) {
-		$ics_dir = trailingslashit( get_temp_dir() ) . 'lp-ics-' . wp_generate_password( 12, false, false );
-		if ( wp_mkdir_p( $ics_dir ) && false !== file_put_contents( $ics_dir . '/webinar.ics', doginvoice_signup_ics( $event ) ) ) {
-			$attachments[] = $ics_dir . '/webinar.ics';
-		}
+	$ics_dir     = trailingslashit( get_temp_dir() ) . 'lp-ics-' . wp_generate_password( 12, false, false );
+	if ( wp_mkdir_p( $ics_dir ) && false !== file_put_contents( $ics_dir . '/webinar.ics', doginvoice_signup_ics( $event ) ) ) {
+		$attachments[] = $ics_dir . '/webinar.ics';
 	}
 
 	$sent = wp_mail( $email, $subject, $body, $headers, $attachments );

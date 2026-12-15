@@ -13,10 +13,10 @@
  *   (strona sama przechodzi do kolejnej paczki). Każdy zapis dostaje meta
  *   z datą wysyłki, więc ponowne kliknięcie dośle tylko brakujące maile.
  *
- * Przypomnienie („przypomnienie” na liście) to mail z linkiem do pokoju
- * z inc/landing-signup.php (doginvoice_signup_send_mail), z P.S. o Boxie
- * tylko dla osób ze zgodą marketingową. Wysłane zapisuje się w meta
- * _lp_signup_reminded (kolumna „Przypomnienie wysłane” w CSV).
+ * Przypomnienie („przypomnienie” na liście) to szablon
+ * mailing/przypomnienie-webinar.html: termin i link do pokoju wstawiają się
+ * z kokpitu landingu. Wysłane zapisuje się w meta _lp_signup_reminded
+ * (kolumna „Przypomnienie wysłane” w CSV).
  *
  * Szablony to pliki mailing/webinar-*.html z motywu:
  * - temat maila to zawartość <title>,
@@ -100,27 +100,41 @@ function doginvoice_followup_meta_key( $template ) {
  * @param string $email      Adres odbiorcy.
  * @param string $name       Imię z formularza (może być puste).
  * @param bool   $test       Mail testowy: [TEST] w temacie.
- * @param int    $landing_id Id landingu (dla przypomnienia).
- * @param bool   $marketing  Zgoda marketingowa (P.S. o Boxie w przypomnieniu).
+ * @param int    $landing_id Id landingu (dane wydarzenia do przypomnienia).
  * @return bool
  */
-function doginvoice_followup_send( $template, $email, $name, $test = false, $landing_id = 0, $marketing = false ) {
+function doginvoice_followup_send( $template, $email, $name, $test = false, $landing_id = 0 ) {
+	// Samo imię: w polu bywa też nazwisko, a „Cześć, Jan Kowalski!” brzmi sztucznie.
+	$first        = trim( (string) strtok( trim( (string) $name ), " \t" ) );
+	$replacements = array( '{{powitanie}}' => $first ? 'Cześć, ' . esc_html( $first ) . '!' : 'Cześć!' );
+
 	if ( DOGINVOICE_FOLLOWUP_REMINDER === $template ) {
 		$event = doginvoice_landing_event( $landing_id );
-		if ( ! $event ) {
+		if ( ! $event || ! $event['join_url'] ) {
 			return false;
 		}
-		$promo = $marketing ? doginvoice_signup_box_promo( $landing_id, 'email', 'przypomnienie' ) : null;
-		return doginvoice_signup_send_mail( $email, $name, $event, 'reminder', $promo, $test );
+		$details = array_filter(
+			array(
+				$event['duration'] . ' min' . ( $event['format'] ? ' · ' . $event['format'] : '' ),
+				$event['host_name'] ? 'Prowadzi: ' . $event['host_name'] . ( $event['host_role'] ? ', ' . $event['host_role'] : '' ) : '',
+			)
+		);
+		$replacements += array(
+			'{{godzina}}'     => esc_html( $event['time'] ),
+			'{{tytul}}'       => esc_html( $event['title'] ),
+			'{{termin}}'      => esc_html( $event['day'] . ' ' . $event['month'] . ' (' . $event['weekday'] . '), godz. ' . $event['time'] ),
+			'{{szczegoly}}'   => implode( '<br/>', array_map( 'esc_html', $details ) ),
+			'{{link_pokoju}}' => esc_url( $event['join_url'] ),
+			'{{link_lp}}'     => esc_url( get_permalink( $landing_id ) ),
+		);
+		$file = 'przypomnienie-webinar.html';
+	} else {
+		$file = $template;
 	}
 
-	$html    = (string) file_get_contents( get_template_directory() . '/mailing/' . $template ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$html    = (string) file_get_contents( get_template_directory() . '/mailing/' . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$html    = strtr( $html, $replacements );
 	$subject = doginvoice_followup_subject( $html );
-
-	// Samo imię: w polu bywa też nazwisko, a „Cześć, Jan Kowalski!” brzmi sztucznie.
-	$first    = trim( (string) strtok( trim( (string) $name ), " \t" ) );
-	$greeting = $first ? 'Cześć, ' . esc_html( $first ) . '!' : 'Cześć!';
-	$html     = str_replace( '{{powitanie}}', $greeting, $html );
 
 	$headers = array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: hello@doginvoice.com' );
 
@@ -269,7 +283,7 @@ function doginvoice_followup_handle() {
 
 	if ( 'test' === $mode ) {
 		$user = wp_get_current_user();
-		$ok   = doginvoice_followup_send( $template, $user->user_email, $user->first_name, true, $landing_id, true );
+		$ok   = doginvoice_followup_send( $template, $user->user_email, $user->first_name, true, $landing_id );
 		wp_safe_redirect( add_query_arg( 'lp_followup', $ok ? 'test' : 'test_failed', $back ) );
 		exit;
 	}
@@ -328,8 +342,7 @@ function doginvoice_followup_handle() {
 			$email,
 			(string) get_post_meta( $signup->ID, '_lp_signup_name', true ),
 			false,
-			$landing_id,
-			'tak' === get_post_meta( $signup->ID, '_lp_signup_marketing', true )
+			$landing_id
 		);
 		if ( $ok ) {
 			update_post_meta( $signup->ID, $meta_key, current_time( 'mysql' ) );
