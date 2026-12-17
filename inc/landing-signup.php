@@ -60,6 +60,7 @@ function doginvoice_signup_columns() {
 	return array(
 		'_lp_signup_name'         => 'Imię',
 		'_lp_signup_email'        => 'E-mail',
+		'_lp_signup_phone'        => 'Telefon',
 		'_lp_signup_company'      => 'Firma',
 		'_lp_signup_marketing'    => 'Zgoda marketingowa',
 		'_lp_signup_utm_source'   => 'utm_source',
@@ -76,6 +77,7 @@ add_filter(
 		return array(
 			'cb'                 => '<input type="checkbox" />',
 			'title'              => 'Zapis',
+			'_lp_signup_phone'   => 'Telefon',
 			'_lp_signup_company' => 'Firma',
 			'_lp_signup_marketing' => 'Marketing',
 			'lp_signup_landing'  => 'Landing',
@@ -88,7 +90,7 @@ add_filter(
 add_action(
 	'manage_lp_signup_posts_custom_column',
 	function ( $column, $post_id ) {
-		if ( '_lp_signup_company' === $column || '_lp_signup_marketing' === $column ) {
+		if ( in_array( $column, array( '_lp_signup_phone', '_lp_signup_company', '_lp_signup_marketing' ), true ) ) {
 			echo esc_html( get_post_meta( $post_id, $column, true ) );
 		} elseif ( 'lp_signup_landing' === $column ) {
 			$landing_id = (int) get_post_meta( $post_id, '_lp_signup_landing', true );
@@ -285,7 +287,9 @@ add_action(
 
 		$name    = sanitize_text_field( (string) ( $data['imie'] ?? '' ) );
 		$company = sanitize_text_field( (string) ( $data['firma'] ?? '' ) );
-		// Zgoda marketingowa jest osobnym, nieobowiązkowym polem formularza.
+		// Telefon jest tylko w formularzach od 2. terminu webinaru (pole „telefon”).
+		$phone = sanitize_text_field( (string) ( $data['telefon'] ?? '' ) );
+		// Zgoda marketingowa: osobne pole formularza (od 2. terminu obowiązkowe).
 		$marketing = empty( $data['zgoda-marketing'] ) ? 'nie' : 'tak';
 		$url     = esc_url_raw( (string) $submission->get_meta( 'url' ) );
 
@@ -317,6 +321,7 @@ add_action(
 			'_lp_signup_landing' => $landing_id,
 			'_lp_signup_name'    => $name,
 			'_lp_signup_email'   => $email,
+			'_lp_signup_phone'   => $phone,
 			'_lp_signup_company' => $company,
 			'_lp_signup_consent'   => current_time( 'mysql' ),
 			'_lp_signup_marketing' => $marketing,
