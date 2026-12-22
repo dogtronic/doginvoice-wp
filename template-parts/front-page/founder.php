@@ -4,13 +4,13 @@
  * Front page section: „Nie jesteśmy anonimowi” (kto stoi za Doginvoice)
  *
  * Zdjęcie + tekst w układzie .box-split, wspólnym z zapowiedzią Boxa
- * (template-parts/front-page/box.php, src/scss/_box.scss). Zdjęcie ma 500 px,
+ * (template-parts/front-page/box.php, src/scss/_box.scss). Zdjęcie jest pionowe,
  * dlatego kolumna ze zdjęciem jest tu węższa niż w Boxie (.home-founder).
  *
  * @package doginvoice
  */
 
-$founder_img      = get_template_directory_uri() . '/src/assets/images/founder/marek-golan-500.webp';
+$founder_img      = get_template_directory_uri() . '/src/assets/images/founder/marek-golan-scena.webp';
 $founder_linkedin = 'https://www.linkedin.com/in/marek-golan/';
 $founder_company  = 'https://dogtronic.io/';
 ?>
@@ -23,9 +23,9 @@ $founder_company  = 'https://dogtronic.io/';
     <div class="box-split-photo">
       <img
         src="<?php echo esc_url($founder_img); ?>"
-        alt="Marek Golan, CEO Dogtronic, przy biurku"
-        width="500"
-        height="500"
+        alt="Marek Golan, CEO Dogtronic, przemawia na scenie z mikrofonem"
+        width="922"
+        height="1152"
         loading="lazy" />
     </div>
     <div class="box-split-text">

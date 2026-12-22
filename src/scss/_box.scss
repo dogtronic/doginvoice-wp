@@ -1195,7 +1195,7 @@ body.page-box #smartsupp-widget-container {
 }
 
 // „Nie jesteśmy anonimowi” (template-parts/front-page/founder.php): sekcja stoi
-// tuż pod opiniami, a zdjęcie ma 500 px, więc jego kolumna jest wąska i kwadratowa.
+// tuż pod opiniami, a zdjęcie jest pionowe, więc jego kolumna jest wąska.
 .home-founder {
   padding-top: 0;
 
@@ -1216,7 +1216,7 @@ body.page-box #smartsupp-widget-container {
     }
 
     img {
-      object-position: 40% 30%;
+      object-position: 47% 12%;
     }
   }
 }
