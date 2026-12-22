@@ -511,7 +511,7 @@ function doginvoice_glossary_cta() {
 			Doginvoice sam pobiera faktury z KSeF, sprawdza w banku, które są opłacone, i przypomina klientom o zaległych płatnościach.
 		</p>
 		<div class="glossary-cta-buttons">
-			<a class="btn" size="bg" color="green" href="https://app.doginvoice.com/">
+			<a class="btn" size="bg" color="green" href="https://app.doginvoice.com/register">
 				<span class="btn-title">Załóż darmowe konto</span>
 			</a>
 			<a class="btn" size="bg" color="white" href="https://app.doginvoice.com/demo">

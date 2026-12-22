@@ -162,7 +162,7 @@ function doginvoice_acf_hero_fields() {
 					'name'          => 'hero_subtitle',
 					'type'          => 'textarea',
 					'instructions'  => 'Dozwolone proste tagi HTML: &lt;strong&gt;, &lt;br /&gt;. Reszta zostanie oczyszczona przy wyświetlaniu.',
-					'default_value' => '<strong>DogInvoice</strong> pobiera faktury z KSeF, maila i zdjęć, sam je czyta i kategoryzuje.<br />Ty masz koszty, płatności i bilans w jednym widoku.',
+					'default_value' => '<strong>Doginvoice</strong> pobiera faktury z KSeF, maila i zdjęć, sam je czyta i kategoryzuje.<br />Ty masz koszty, płatności i bilans w jednym widoku.',
 					'rows'          => 4,
 					'new_lines'     => '',
 					'required'      => 1,
@@ -198,10 +198,10 @@ function doginvoice_acf_hero_fields() {
 					'label'         => 'Przycisk główny',
 					'name'          => 'hero_cta_primary',
 					'type'          => 'link',
-					'instructions'  => 'Np. "Załóż konto za darmo" → https://app.doginvoice.com/register',
+					'instructions'  => 'Np. "Załóż darmowe konto" → https://app.doginvoice.com/register',
 					'return_format' => 'array',
 					'default_value' => array(
-						'title'  => 'Załóż konto za darmo',
+						'title'  => 'Załóż darmowe konto',
 						'url'    => 'https://app.doginvoice.com/register',
 						'target' => '_blank',
 					),
@@ -701,7 +701,7 @@ function doginvoice_acf_why_us_fields() {
 	doginvoice_acf_front_section(
 		array(
 			'key'         => 'group_doginvoice_why_us',
-			'title'       => 'Front Page — Dlaczego DogInvoice?',
+			'title'       => 'Front Page — Dlaczego Doginvoice?',
 			'fields'      => array(
 				array(
 					'key'   => 'field_doginvoice_why_us_content_tab',
@@ -713,7 +713,7 @@ function doginvoice_acf_why_us_fields() {
 					'label'         => 'Tekst odznaki (badge)',
 					'name'          => 'why_us_badge',
 					'type'          => 'text',
-					'default_value' => 'Dlaczego DogInvoice?',
+					'default_value' => 'Dlaczego Doginvoice?',
 				),
 				array(
 					'key'           => 'field_doginvoice_why_us_title',
@@ -780,7 +780,7 @@ function doginvoice_acf_why_us_fields() {
 			'position'    => 'normal',
 			'style'       => 'default',
 			'active'      => true,
-			'description' => 'Sekcja "Dlaczego DogInvoice?" na stronie głównej (front-page.php).',
+			'description' => 'Sekcja "Dlaczego Doginvoice?" na stronie głównej (front-page.php).',
 		)
 	);
 }
@@ -1383,7 +1383,7 @@ function doginvoice_acf_notfound_fields() {
 					'name'          => 'notfound_subtitle',
 					'type'          => 'textarea',
 					'instructions'  => 'Dozwolone proste tagi HTML: &lt;strong&gt;, &lt;br /&gt;.',
-					'default_value' => 'Link, którego szukasz, jest nieaktualny albo został przeniesiony. Wróć na stronę główną i kontynuuj z <strong>DogInvoice</strong>.',
+					'default_value' => 'Link, którego szukasz, jest nieaktualny albo został przeniesiony. Wróć na stronę główną i kontynuuj z <strong>Doginvoice</strong>.',
 					'rows'          => 3,
 					'required'      => 1,
 				),

@@ -30,7 +30,8 @@ $hero_box_img       = get_template_directory_uri() . '/src/assets/images/box';
       class="hero-content-title typography--h1"
       data-aos="fade-up"
       data-aos-delay="300"
-      data-aos-anchor=".hero">
+      data-aos-anchor=".hero"
+      data-remove-orphans>
       <?php echo esc_html($hero_title); ?>
     </h1>
     <p

@@ -184,7 +184,7 @@ function doginvoice_landing_cta() {
 	$url     = $url ? $url : 'https://app.doginvoice.com/register';
 
 	return array(
-		'label'   => $label ? $label : 'Załóż konto bez zobowiązań',
+		'label'   => $label ? $label : 'Załóż darmowe konto',
 		'url'     => $url,
 		// Linki poza stronę (aplikacja, sklep) otwierają się w nowej karcie.
 		'new_tab' => 0 !== strpos( $url, '#' ) && 0 !== strpos( $url, home_url() ),
@@ -819,7 +819,7 @@ function doginvoice_landing_layouts() {
 						'name'          => 'col_b',
 						'type'          => 'text',
 						'required'      => 1,
-						'default_value' => 'DogInvoice',
+						'default_value' => 'Doginvoice',
 						'maxlength'     => 30,
 						'wrapper'       => array( 'width' => '50' ),
 					),
@@ -1184,7 +1184,7 @@ function doginvoice_landing_acf_fields() {
 					'label'         => 'Tekst przycisku',
 					'name'          => 'lp_cta_label',
 					'type'          => 'text',
-					'default_value' => 'Załóż konto bez zobowiązań',
+					'default_value' => 'Załóż darmowe konto',
 					'required'      => 1,
 					'maxlength'     => 34,
 					'wrapper'       => array( 'width' => '40' ),
@@ -1251,7 +1251,7 @@ function doginvoice_landing_acf_fields() {
 					'label'         => 'Tytuł',
 					'name'          => 'lp_final_title',
 					'type'          => 'text',
-					'default_value' => 'W 60 sekund DogInvoice będzie gotowy do pracy',
+					'default_value' => 'W 60 sekund Doginvoice będzie gotowy do pracy',
 					'required'      => 1,
 					'maxlength'     => 90,
 				),

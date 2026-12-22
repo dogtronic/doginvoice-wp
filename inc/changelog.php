@@ -99,7 +99,7 @@ function doginvoice_ensure_changelog_page() {
 			update_post_meta( $inserted, '_wp_page_template', 'template-changelog.php' );
 			update_post_meta( $inserted, 'page_badge', 'CHANGELOG' );
 			update_post_meta( $inserted, '_page_badge', 'field_doginvoice_page_badge' );
-			update_post_meta( $inserted, 'page_lead', 'Nowe funkcje, ulepszenia i poprawki w DogInvoice. Sprawdź, co zmieniło się w aplikacji.' );
+			update_post_meta( $inserted, 'page_lead', 'Nowe funkcje, ulepszenia i poprawki w Doginvoice. Sprawdź, co zmieniło się w aplikacji.' );
 			update_post_meta( $inserted, '_page_lead', 'field_doginvoice_page_lead' );
 		}
 	}

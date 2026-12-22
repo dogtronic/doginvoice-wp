@@ -11,7 +11,7 @@
         class="demo-modal-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Demo DogInvoice">
+        aria-label="Demo Doginvoice">
         <button
           class="demo-modal-close"
           type="button"
@@ -22,7 +22,7 @@
             class="demo-modal-iframe"
             data-demo-modal-iframe
             data-src="https://www.youtube-nocookie.com/embed/pqiEXPHGjHw?autoplay=1&rel=0&modestbranding=1"
-            title="Demo DogInvoice"
+            title="Demo Doginvoice"
             allow="
                 accelerometer;
                 autoplay;

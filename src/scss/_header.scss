@@ -344,7 +344,7 @@
         &-register {
           display: block;
         }
-        &-login-mobile {
+        &-register-mobile {
           display: none;
         }
       }
@@ -395,6 +395,19 @@ body.is-menu-open {
   margin-left: 10px;
   font-size: 12px;
   vertical-align: middle;
+}
+
+// Najwęższe telefony: „Załóż konto” nie może dotykać logo.
+@media (max-width: 359px) {
+  .site-header-nav-logo {
+    width: 104px;
+    min-width: 104px;
+  }
+
+  .site-header-nav-actions-register-mobile.btn {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
 }
 
 // ===== Pasek przedsprzedaży Doginvoice Box nad nagłówkiem (header.php) =====

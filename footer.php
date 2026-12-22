@@ -17,7 +17,7 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
     'badge'       => 'ZACZNIJ JUŻ DZIŚ',
     'title'       => 'W 60 sekund Doginvoice będzie gotowy do pracy',
     'description' => 'Załóż konto, podłącz KSeF, automatyzuj zarządzanie finansami swojej firmy.',
-    'button'      => 'Załóż konto bez zobowiązań',
+    'button'      => 'Załóż darmowe konto',
     'url'         => 'https://app.doginvoice.com/register',
     'new_tab'     => true,
     'track'       => '',
@@ -539,7 +539,7 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
     </div>
 
     <div class="footer-bottom">
-      <span class="footer-bottom-copyright typography--body-md">© 2026 DogInvoice. Wszystkie prawa zastrzeżone.</span>
+      <span class="footer-bottom-copyright typography--body-md">© 2026 Doginvoice. Wszystkie prawa zastrzeżone.</span>
       <p class="footer-bottom-credit typography--body-md">
         Stworzone przez
         <span class="footer-bottom-credit-link-wrap">

@@ -38,7 +38,7 @@
       <span class="partner-audience-grid-item-tag">Doradzasz przy pieniądzach</span>
       <h3 class="partner-audience-grid-item-title typography--h4">Doradca albo kancelaria</h3>
       <p class="partner-audience-grid-item-description typography--body-md">
-        Rozmawiasz z właścicielami firm o kosztach i płynności. Z DogInvoice widzą to na bieżąco, a Ty dostajesz 25% każdej płatności.
+        Rozmawiasz z właścicielami firm o kosztach i płynności. Z Doginvoice widzą to na bieżąco, a Ty dostajesz 25% każdej płatności.
       </p>
     </li>
     <li class="partner-audience-grid-item" data-aos="fade-up" data-aos-delay="150">
@@ -46,7 +46,7 @@
       <span class="partner-audience-grid-item-tag">Wdrażasz systemy</span>
       <h3 class="partner-audience-grid-item-title typography--h4">Firma IT albo integrator</h3>
       <p class="partner-audience-grid-item-description typography--body-md">
-        Dodajesz DogInvoice do swoich wdrożeń. Ma integracje i publiczne API, więc łatwo wpiąć go w automatyzacje. Oprócz zapłaty za wdrożenie masz stały przychód co miesiąc.
+        Dodajesz Doginvoice do swoich wdrożeń. Ma integracje i publiczne API, więc łatwo wpiąć go w automatyzacje. Oprócz zapłaty za wdrożenie masz stały przychód co miesiąc.
       </p>
     </li>
   </ul>

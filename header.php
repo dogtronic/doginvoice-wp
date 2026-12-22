@@ -182,14 +182,14 @@
           target="_blank">
           <span class="btn-title">Logowanie</span>
         </a>
-        <?php // Na telefonie i tablecie zamiast „Rejestracja” jest jeden przycisk „Zaloguj”. ?>
+        <?php // Telefon i tablet: krótsza etykieta, logowanie jest w menu. ?>
         <a
-          class="site-header-nav-actions-login-mobile btn"
+          class="site-header-nav-actions-register-mobile btn"
           size="sm"
           color="green"
-          href="https://app.doginvoice.com/login"
+          href="https://app.doginvoice.com/register"
           target="_blank">
-          <span class="btn-title">Zaloguj</span>
+          <span class="btn-title">Załóż konto</span>
         </a>
         <a
           class="site-header-nav-actions-register btn"
@@ -197,7 +197,7 @@
           color="green"
           href="https://app.doginvoice.com/register"
           target="_blank">
-          <span class="btn-title">Rejestracja</span>
+          <span class="btn-title">Załóż darmowe konto</span>
         </a>
       </div>
 
@@ -248,7 +248,7 @@
           color="green"
           href="https://app.doginvoice.com/register"
           target="_blank">
-          <span class="btn-title">Rejestracja</span>
+          <span class="btn-title">Załóż konto</span>
         </a>
       </div>
     </div>

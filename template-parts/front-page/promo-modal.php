@@ -18,16 +18,16 @@ $promo_variants = array(
 		'id'        => 'invoices',
 		'badge'     => 'Czy wiesz, że…',
 		'title'     => 'Przetworzyliśmy już ponad 50 000 faktur',
-		'text'      => 'DogInvoice sam pobiera faktury z KSeF, maila i zdjęć, odczytuje je i kategoryzuje. Załóż darmowe konto i wgraj pierwszą jeszcze dziś.',
-		'cta_label' => 'Załóż konto za darmo',
+		'text'      => 'Doginvoice sam pobiera faktury z KSeF, maila i zdjęć, odczytuje je i kategoryzuje. Załóż darmowe konto i wgraj pierwszą jeszcze dziś.',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'yearly',
 		'badge'     => 'Czy wiesz, że…',
 		'title'     => 'Plan roczny jest o 50% tańszy',
-		'text'      => 'Zacznij za darmo, a gdy DogInvoice się sprawdzi, przejdź na plan roczny i płać połowę ceny miesięcznej.',
-		'cta_label' => 'Zacznij za darmo',
+		'text'      => 'Zacznij za darmo, a gdy Doginvoice się sprawdzi, przejdź na plan roczny i płać połowę ceny miesięcznej.',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
@@ -35,13 +35,13 @@ $promo_variants = array(
 		'badge'     => 'Czy wiesz, że…',
 		'title'     => 'Na jednym koncie obsłużysz kilka firm',
 		'text'      => 'Przełączaj się między firmami jednym kliknięciem – bez wylogowywania i bez osobnych kont.',
-		'cta_label' => 'Załóż konto za darmo',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'demo',
 		'badge'     => 'Bez zakładania konta',
-		'title'     => 'Sprawdź DogInvoice na żywo w wersji demo',
+		'title'     => 'Sprawdź Doginvoice na żywo w wersji demo',
 		'text'      => 'Kliknij i zobacz faktury, płatności i bilans na przykładowych danych – bez rejestracji i bez podawania e-maila.',
 		'cta_label' => 'Otwórz demo',
 		'cta_url'   => $promo_demo_url,
@@ -51,15 +51,15 @@ $promo_variants = array(
 		'badge'     => 'Bez ryzyka',
 		'title'     => 'Konto założysz bez podawania karty',
 		'text'      => 'Plan darmowy zostaje darmowy. Nic się samo nie odnowi i nic nie zejdzie z konta.',
-		'cta_label' => 'Załóż konto za darmo',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'ksef',
 		'badge'     => 'KSeF',
 		'title'     => 'Faktury z KSeF pobierają się same',
-		'text'      => 'Kosztowe i przychodowe trafiają do DogInvoice automatycznie, a XML zamienia się w czytelny PDF.',
-		'cta_label' => 'Połącz z KSeF za darmo',
+		'text'      => 'Kosztowe i przychodowe trafiają do Doginvoice automatycznie, a XML zamienia się w czytelny PDF.',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
@@ -67,7 +67,7 @@ $promo_variants = array(
 		'badge'     => 'Bez zobowiązań',
 		'title'     => 'Zrezygnujesz, kiedy chcesz',
 		'text'      => 'Bez umowy i okresu wypowiedzenia. Faktury układają się na Twoim Dysku Google, więc archiwum zawsze zostaje u Ciebie.',
-		'cta_label' => 'Wypróbuj za darmo',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
@@ -75,31 +75,31 @@ $promo_variants = array(
 		'badge'     => 'Czy wiesz, że…',
 		'title'     => 'Start zajmie Ci 3 minuty',
 		'text'      => 'Zakładasz konto, podłączasz KSeF lub skrzynkę mailową i od razu widzisz swoje faktury w jednym miejscu.',
-		'cta_label' => 'Zacznij teraz',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'payments',
 		'badge'     => 'Płatności',
-		'title'     => 'DogInvoice sam upomni się o Twoje pieniądze',
+		'title'     => 'Doginvoice sam upomni się o Twoje pieniądze',
 		'text'      => 'Sprawdza na wyciągu, kto zapłacił, a spóźnialskim wysyła przypomnienia po 3, 7, 14 i 30 dniach od terminu.',
-		'cta_label' => 'Załóż konto za darmo',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'integrations',
 		'badge'     => 'Integracje',
 		'title'     => 'Zostajesz przy swoich narzędziach',
-		'text'      => 'DogInvoice łączy się z inFakt, Fakturownią, wFirmą, BaseLinkerem, Gmailem i Dyskiem Google.',
-		'cta_label' => 'Połącz swoje narzędzia',
+		'text'      => 'Doginvoice łączy się z inFakt, Fakturownią, wFirmą, BaseLinkerem, Gmailem i Dyskiem Google.',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 	array(
 		'id'        => 'accountant',
 		'badge'     => 'Czy wiesz, że…',
 		'title'     => 'Do księgowej trafia tylko to, co zaakceptujesz',
-		'text'      => 'W KSeF fakturę na Twoją firmę wystawi każdy, kto zna jej NIP. W DogInvoice odrzucisz błędne, zanim trafią do kosztów.',
-		'cta_label' => 'Załóż konto za darmo',
+		'text'      => 'W KSeF fakturę na Twoją firmę wystawi każdy, kto zna jej NIP. W Doginvoice odrzucisz błędne, zanim trafią do kosztów.',
+		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),
 );
@@ -131,7 +131,7 @@ if ( function_exists( 'have_rows' ) && have_rows( 'testimonials_items' ) ) {
         class="promo-modal-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="DogInvoice">
+        aria-label="Doginvoice">
         <button
           class="promo-modal-close"
           type="button"
@@ -181,7 +181,7 @@ if ( function_exists( 'have_rows' ) && have_rows( 'testimonials_items' ) ) {
                 size="bg"
                 color="green"
                 data-promo-modal-cta>
-                <span class="btn-title">Wypróbuj za darmo</span>
+                <span class="btn-title">Załóż darmowe konto</span>
               </a>
               <button type="button" class="promo-modal-dismiss typography--body-md" data-promo-modal-close>
                 Nie teraz

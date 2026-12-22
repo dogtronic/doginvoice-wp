@@ -20,7 +20,7 @@
       Porządek w fakturach i płatnościach
     </h2>
     <p class="partner-product-head-description typography--body-lg" data-aos="fade-up" data-remove-orphans>
-      DogInvoice działa obok programu do faktur i księgowej. Pokazuje, kto zapłacił, co przyszło z KSeF i jaki jest bilans na koniec miesiąca.
+      Doginvoice działa obok programu do faktur i księgowej. Pokazuje, kto zapłacił, co przyszło z KSeF i jaki jest bilans na koniec miesiąca.
     </p>
   </header>
 

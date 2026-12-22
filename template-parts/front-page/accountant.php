@@ -58,7 +58,7 @@ $accountant_invoices = array(
 );
 $accountant_scale = array( 1, 8, 15, 22, 31 );
 
-$accountant_columns = array( 'Księgowa', 'DogInvoice' );
+$accountant_columns = array( 'Księgowa', 'Doginvoice' );
 $accountant_rows    = array(
 	array(
 		'label'  => 'Co robi',
@@ -97,7 +97,7 @@ $accountant_rows    = array(
         class="accountant-title typography--h3"
         data-remove-orphans
         data-aos="fade-up">
-        Co robi księgowa, a co pokazuje DogInvoice
+        Co robi księgowa, a co pokazuje Doginvoice
       </<?php echo $accountant_heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 
       <?php // phpcs:disable WordPress.Security.EscapeOutput -- ikony to stały kod SVG z tablicy wyżej. ?>
@@ -116,7 +116,7 @@ $accountant_rows    = array(
           <div class="acc-who acc-who--brand">
             <img class="acc-who-sign" src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/favicon.svg' ) ); ?>" alt="" width="40" height="40" loading="lazy" />
             <span class="acc-who-body">
-              <b class="acc-who-name">DogInvoice</b>
+              <b class="acc-who-name">Doginvoice</b>
               <small class="acc-who-meta">na bieżąco, na pulpicie</small>
             </span>
           </div>

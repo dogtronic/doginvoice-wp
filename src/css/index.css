@@ -884,7 +884,7 @@ a:not(.btn, .no-hover-effect):hover {
   .site-header-nav-actions-login, .site-header-nav-actions-register {
     display: block;
   }
-  .site-header-nav-actions-login-mobile {
+  .site-header-nav-actions-register-mobile {
     display: none;
   }
   .site-header-nav-hamburger {
@@ -927,6 +927,16 @@ body.is-menu-open {
   vertical-align: middle;
 }
 
+@media (max-width: 359px) {
+  .site-header-nav-logo {
+    width: 104px;
+    min-width: 104px;
+  }
+  .site-header-nav-actions-register-mobile.btn {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}
 body.has-box-bar {
   --box-bar-h: 44px;
   padding-top: var(--box-bar-h);

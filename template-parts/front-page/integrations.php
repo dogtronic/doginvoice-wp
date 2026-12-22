@@ -171,7 +171,7 @@
         <div class="integrations-circle">
           <img
             src="<?php echo get_template_directory_uri(); ?>/src/assets/images/logo-light.svg"
-            alt="DogInvoice"
+            alt="Doginvoice"
             width="140"
             height="24" />
 

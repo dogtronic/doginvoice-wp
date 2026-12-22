@@ -14,7 +14,7 @@
 <section id="kalkulator" class="partner-hero max-width" aria-labelledby="partner-hero-title">
   <div class="partner-hero-content">
     <div class="partner-hero-content-badge badge badge--light" data-aos="fade-up">
-      <span class="badge-text">Program partnerski DogInvoice</span>
+      <span class="badge-text">Program partnerski Doginvoice</span>
     </div>
     <h1
       id="partner-hero-title"
@@ -22,7 +22,7 @@
       data-aos="fade-up"
       data-aos-delay="100"
       data-remove-orphans>
-      Polecasz DogInvoice, zarabiasz co miesiąc
+      Polecasz Doginvoice, zarabiasz co miesiąc
     </h1>
     <p
       class="partner-hero-content-subtitle typography--body-xl"
