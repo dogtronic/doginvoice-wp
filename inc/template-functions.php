@@ -156,3 +156,28 @@ function doginvoice_image_dimensions( $image, $size = '' ) {
 
 	return sprintf( ' width="%d" height="%d"', $width, $height );
 }
+
+/**
+ * Przekierowuje doginvoice.com/register do rejestracji w aplikacji.
+ *
+ * Starsze reklamy prowadzą na ten adres. Parametry (UTM, fbclid) przechodzą
+ * dalej, żeby rejestracja była przypisana do reklamy.
+ */
+function doginvoice_redirect_register() {
+	if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+
+	$request = wp_unslash( $_SERVER['REQUEST_URI'] );
+	$path    = (string) wp_parse_url( $request, PHP_URL_PATH );
+
+	if ( '/register' !== untrailingslashit( $path ) ) {
+		return;
+	}
+
+	$query = (string) wp_parse_url( $request, PHP_URL_QUERY );
+
+	wp_redirect( 'https://app.doginvoice.com/register' . ( '' !== $query ? '?' . $query : '' ), 302, 'Doginvoice' );
+	exit;
+}
+add_action( 'template_redirect', 'doginvoice_redirect_register', 1 );
