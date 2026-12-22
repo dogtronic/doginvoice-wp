@@ -1,0 +1,256 @@
+@use "variables" as *;
+
+// Borys i komendy (template-parts/front-page/commands.php).
+// Nagłówek i biała karta jak w „Płatnościach” (_payments.scss), tło scenki
+// i karty w środku jak w kafelkach „Oferty” (_offer-scenes.scss).
+.commands {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: $spacing-md $spacing-xs $spacing-lg;
+
+  @media #{$min-md} {
+    padding: $spacing-md $spacing-md $spacing-lg;
+  }
+
+  @media #{$min-lg} {
+    padding: $spacing-md $spacing-lg $spacing-xl;
+  }
+
+  &-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+    text-align: center;
+  }
+
+  &-title {
+    max-width: 12em;
+    color: $color-dark;
+
+    @media #{$min-sm} {
+      max-width: 17em;
+    }
+  }
+
+  &-lead {
+    max-width: 22em;
+    color: $color-grey;
+
+    @media #{$min-sm} {
+      max-width: 28em;
+    }
+  }
+
+  &-card {
+    display: flex;
+    flex-direction: column;
+    background: $color-white;
+    clip-path: polygon(
+      16px 0%,
+      100% 0,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      0 100%,
+      0% 16px
+    );
+
+    @media #{$min-md} {
+      flex-direction: row;
+      clip-path: polygon(
+        20px 0%,
+        100% 0,
+        100% calc(100% - 20px),
+        calc(100% - 20px) 100%,
+        0 100%,
+        0% 20px
+      );
+    }
+  }
+
+  &-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: $color-beige-light;
+
+    @media #{$min-md} {
+      flex: 0 0 50%;
+    }
+
+    // Rozmyte plamy koloru jak w kafelkach „Oferty”.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 75%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: -30%;
+      left: -18%;
+      background: #6fe07f;
+    }
+
+    &::after {
+      right: -20%;
+      bottom: -34%;
+      background: #d6f56a;
+    }
+  }
+
+  &-scene {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1000 / 860;
+
+    &-fallback {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      width: auto;
+      height: 68%;
+      transform: translateX(-50%);
+    }
+  }
+
+  &-canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &.is-ready &-scene-fallback {
+    display: none;
+  }
+
+  // Borys siedzi na tej karcie i zza niej się wychyla: jej górna krawędź
+  // to linia podłoża w commands.js (LY).
+  &-caption {
+    position: absolute;
+    top: 78.5%;
+    right: 7%;
+    bottom: 7%;
+    left: 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border-radius: 14px;
+    background: $color-white;
+    box-shadow:
+      0 0 0 1px rgba(23, 23, 23, 0.04),
+      0 16px 36px rgba(23, 23, 23, 0.1);
+    color: $color-dark;
+    font-size: 14px;
+    font-weight: $fw-medium;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+
+    @media #{$max-xs} {
+      right: 5%;
+      bottom: 4%;
+      left: 5%;
+      font-size: 13px;
+    }
+
+    @media #{$min-lg} {
+      font-size: 17px;
+    }
+  }
+
+  &-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: $spacing-md;
+    padding: $spacing-xs $spacing-sm $spacing-md;
+
+    @media #{$min-md} {
+      padding: $spacing-md;
+    }
+
+    @media #{$min-lg} {
+      padding: $spacing-lg;
+    }
+  }
+
+  &-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 20px 0 20px 20px;
+    border: 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+    background: none;
+    color: $color-dark;
+    font-family: $ff-body;
+    text-align: left;
+    cursor: pointer;
+
+    // Zielona kreska przy wybranej komendzie.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      left: 0;
+      width: 3px;
+      background: $color-green;
+      transform: scaleY(0);
+      transition: transform $btn-transition;
+    }
+
+    &-name {
+      transition: color $btn-transition;
+    }
+
+    &-text {
+      color: $color-grey;
+      line-height: 1.55;
+    }
+
+    &:hover &-name,
+    &[aria-pressed="true"] &-name {
+      color: #1c7a36;
+    }
+
+    &[aria-pressed="true"]::before {
+      transform: scaleY(1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-green;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &-button::before,
+    &-button-name {
+      transition: none;
+    }
+  }
+}

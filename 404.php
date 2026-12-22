@@ -16,6 +16,13 @@ $notfound_subtitle     = get_field( 'notfound_subtitle', 'option' );
 $notfound_button_label = get_field( 'notfound_button_label', 'option' );
 ?>
     <main class="not-found max-width" aria-labelledby="not-found-title">
+      <img
+        class="not-found-borys"
+        src="<?php echo esc_url( get_template_directory_uri() . '/src/assets/images/borys/borys-siedzi.svg' ); ?>"
+        alt=""
+        width="1080"
+        height="1080"
+        data-aos="fade-up" />
       <p
         class="not-found-code"
         aria-hidden="true"

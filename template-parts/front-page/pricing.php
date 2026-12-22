@@ -193,6 +193,16 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
             </a>
           </article>
         <?php endwhile; ?>
+        <?php // Borys wychyla się zza karty pierwszego planu (src/scss/_borys.scss). ?>
+        <span class="borys-pricing" data-aos="borys" aria-hidden="true">
+          <img
+            class="borys-pricing-image"
+            src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/borys/borys-zaglada.svg' ) ); ?>"
+            alt=""
+            width="54"
+            height="22"
+            loading="lazy" />
+        </span>
       </div>
     </section>
 

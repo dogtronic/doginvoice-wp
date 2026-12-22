@@ -20,6 +20,7 @@ get_header();
   <main>
     <?php get_template_part( 'template-parts/front-page/hero' ); ?>
     <?php get_template_part( 'template-parts/front-page/trust' ); ?>
+    <?php get_template_part( 'template-parts/front-page/commands' ); ?>
     <?php get_template_part( 'template-parts/front-page/offer' ); ?>
     <?php get_template_part( 'template-parts/front-page/features' ); ?>
     <?php get_template_part( 'template-parts/front-page/payments' ); ?>

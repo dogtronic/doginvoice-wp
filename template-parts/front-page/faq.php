@@ -94,6 +94,18 @@ $faq_shown = 0;
           ?>
           <div class="faq-category" id="<?php echo esc_attr( $category_slug ); ?>" data-aos="fade-up">
             <h3 class="faq-category-title typography--h4"><?php echo esc_html( $category_title ); ?></h3>
+            <?php if ( $is_first_category && is_front_page() ) : ?>
+              <div class="borys-faq" aria-hidden="true">
+                <span class="borys-faq-bubble">Pytaj śmiało.</span>
+                <img
+                  class="borys-faq-image"
+                  src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/borys/borys-przod.svg' ) ); ?>"
+                  alt=""
+                  width="87"
+                  height="114"
+                  loading="lazy" />
+              </div>
+            <?php endif; ?>
             <div class="faq-category-panel" id="<?php echo esc_attr( $category_slug ); ?>-panel">
               <div class="faq-items">
                 <?php while ( have_rows( 'items' ) ) : the_row(); ?>

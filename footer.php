@@ -82,6 +82,14 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
         color="green">
         <span class="btn-title"><?php echo esc_html($footer_cta['button']); ?></span>
       </a>
+      <?php // Borys siedzi na krawędzi białego panelu stopki (src/scss/_borys.scss). ?>
+      <img
+        class="borys-footer"
+        src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/borys/borys-siedzi.svg' ) ); ?>"
+        alt=""
+        width="1080"
+        height="1080"
+        loading="lazy" />
       <span class="footer-section-watermark" aria-hidden="true">
         <svg
           width="1321"
@@ -606,6 +614,7 @@ if ( $light_scripts ) :
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/testimonials-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/faq.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/offer-scenes.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/commands.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-countdown.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-signup.js' ) ); ?>" defer></script>
 <?php endif; ?>
