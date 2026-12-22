@@ -490,3 +490,36 @@ body.has-box-bar {
     text-decoration: none;
   }
 }
+
+// Telefon i tablet: po przewinięciu pasek się chowa, żeby nie zabierał ekranu.
+// Klasę is-scrolled nadaje src/js/header.js.
+@media #{$max-lg} {
+  .box-bar {
+    transition: transform 0.25s ease;
+  }
+
+  .has-box-bar .site-header {
+    transition: top 0.25s ease;
+  }
+
+  .is-scrolled .box-bar {
+    transform: translateY(-100%);
+  }
+
+  .is-scrolled .has-box-bar .site-header {
+    top: 0;
+  }
+
+  .is-scrolled .has-box-bar .site-header-mobile {
+    padding-top: calc(90px + #{$spacing-sm});
+  }
+}
+
+// Dymek czatu (Smartsupp) na telefonie: 44 px zamiast 56 i bliżej rogu.
+@media #{$max-md} {
+  #smartsupp-widget-container [data-testid="widgetButtonFrame"] {
+    bottom: 12px !important;
+    transform: scale(0.786);
+    transform-origin: 100% 100%;
+  }
+}

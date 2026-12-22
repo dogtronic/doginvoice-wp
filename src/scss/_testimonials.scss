@@ -232,7 +232,8 @@
   }
 
   &-text {
-    max-width: 40em;
+    // Dwie linie jak w hero: „…przetwarza u nas / 50 000 faktur miesięcznie”.
+    max-width: 22em;
     margin: 0;
     color: $color-grey;
 
@@ -267,4 +268,10 @@
   .testimonials-proof-text {
     max-width: 40em;
   }
+}
+
+// Na stronie głównej opinie są zaraz po „Dlaczego Doginvoice?” na tym samym
+// tle: wystarczy dolny odstęp tamtej sekcji.
+.why-us + .testimonials {
+  padding-top: 0;
 }

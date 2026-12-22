@@ -624,3 +624,26 @@
     margin-top: $spacing-lg;
   }
 }
+
+// Strona główna: na telefonie i tablecie obrazek obok tytułu zamiast nad nim.
+.blog-card--compact {
+  @media #{$max-lg} {
+    .blog-card-link {
+      flex-direction: row;
+    }
+
+    .blog-card-media {
+      flex: 0 0 34%;
+      aspect-ratio: auto;
+    }
+
+    .blog-card-body {
+      gap: 8px;
+      padding: $spacing-xs;
+    }
+
+    .blog-card-title {
+      font-size: var(--fs-body-lg);
+    }
+  }
+}

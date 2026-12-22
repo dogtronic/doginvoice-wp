@@ -29,7 +29,7 @@ $founder_company  = 'https://dogtronic.io/';
         loading="lazy" />
     </div>
     <div class="box-split-text">
-      <div class="badge badge--green">
+      <div class="badge badge--white">
         <span class="badge-text">Poznaj nas</span>
       </div>
       <h2

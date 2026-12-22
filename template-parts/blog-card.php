@@ -7,9 +7,10 @@
 
 $heading  = ( isset( $args['heading'] ) && 'h2' === $args['heading'] ) ? 'h2' : 'h3';
 $category = doginvoice_primary_category();
-$excerpt  = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( get_the_content() ), 26, '…' );
+$compact  = ! empty( $args['compact'] ); // strona główna: bez zajawki, na telefonie obrazek obok tytułu
+$excerpt  = $compact ? '' : ( has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( get_the_content() ), 26, '…' ) );
 ?>
-<article class="blog-card">
+<article class="blog-card<?php echo $compact ? ' blog-card--compact' : ''; ?>">
 	<a class="blog-card-link no-hover-effect" href="<?php the_permalink(); ?>">
 		<div class="blog-card-media">
 			<?php if ( has_post_thumbnail() ) : ?>

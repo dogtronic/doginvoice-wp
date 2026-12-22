@@ -223,3 +223,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeader();
   consumeInitialHash();
 });
+
+// Pasek Doginvoice Box na telefonie i tablecie znika po przewinięciu, a wraca
+// na górze strony (style: _header.scss). Klasa jest na <html>, bo Barba
+// podmienia klasy <body>.
+(function initBoxBarScroll() {
+  const root = document.documentElement;
+  const update = () => {
+    if (window.scrollY > 80) root.classList.add("is-scrolled");
+    else if (window.scrollY < 20) root.classList.remove("is-scrolled");
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();

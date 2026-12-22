@@ -23,21 +23,25 @@ get_header();
     <?php get_template_part( 'template-parts/front-page/commands' ); ?>
     <?php get_template_part( 'template-parts/front-page/offer' ); ?>
     <?php get_template_part( 'template-parts/front-page/features' ); ?>
-    <?php get_template_part( 'template-parts/front-page/payments' ); ?>
+    <?php // Sekcja „Płatności i wyciągi” zdjęta: to samo mówią Borys, oferta i karuzela funkcji. Odkomentuj, żeby wróciła. ?>
+    <?php // get_template_part( 'template-parts/front-page/payments' ); ?>
     <?php // Tabela „księgowa a Doginvoice” jest częścią sekcji „Dlaczego Doginvoice?”. ?>
     <?php get_template_part( 'template-parts/front-page/why-us', null, array( 'accountant' => true ) ); ?>
     <?php // Sekcja Doginvoice Box zdjęta ze strony głównej: Box ma pasek nad nagłówkiem, pozycję w menu i własną stronę. Odkomentuj, żeby wróciła. ?>
     <?php // get_template_part( 'template-parts/front-page/box' ); ?>
+    <?php // Opinie i „Poznaj nas” przed cennikiem: najpierw zaufanie, potem cena. ?>
+    <?php get_template_part( 'template-parts/front-page/testimonials' ); ?>
+    <?php get_template_part( 'template-parts/front-page/founder' ); ?>
     <?php get_template_part( 'template-parts/front-page/pricing' ); ?>
     <?php get_template_part( 'template-parts/front-page/pricing-modal' ); ?>
     <?php get_template_part( 'template-parts/front-page/demo-modal' ); ?>
     <?php get_template_part( 'template-parts/front-page/promo-modal' ); ?>
     <?php get_template_part( 'template-parts/front-page/integrations' ); ?>
-    <?php get_template_part( 'template-parts/front-page/testimonials' ); ?>
-    <?php get_template_part( 'template-parts/front-page/founder' ); ?>
     <?php
-    // Pytania o cennik i integracje są na podstronach; tutaj zostają linki.
-    // Kategoria znika ze strony głównej tylko wtedy, gdy jej podstrona istnieje.
+    // Na stronie głównej są tylko pytania z włączonym polem „Pokaż na stronie
+    // głównej”; komplet jest na podstronie FAQ. Bez tej podstrony albo bez
+    // zaznaczonych pytań sekcja pokazuje kategorie jak wcześniej.
+    $front_faq_url   = doginvoice_subpage_url( 'template-faq.php' );
     $front_faq_moved = array_filter(
       array(
         'Cennik i płatności' => doginvoice_subpage_url( 'template-pricing.php' ),
@@ -48,8 +52,9 @@ get_header();
       'template-parts/front-page/faq',
       null,
       array(
+        'featured'   => (bool) $front_faq_url,
         'exclude'    => array_keys( $front_faq_moved ),
-        'more_links' => $front_faq_moved,
+        'more_links' => array_filter( array( 'Wszystkie pytania' => $front_faq_url ) ) + $front_faq_moved,
       )
     );
     ?>

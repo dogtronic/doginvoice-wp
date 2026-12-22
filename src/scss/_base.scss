@@ -260,20 +260,20 @@ a:not(.btn, .no-hover-effect) {
   }
 
   &.badge--white {
-    background: rgba(79, 209, 95, 0.4);
+    background: rgba(23, 23, 23, 0.1);
 
     .badge-text {
       background: $color-white;
-      color: $color-green;
+      color: $color-grey;
     }
   }
 
   &.badge--beige {
-    background: rgba(79, 209, 95, 0.4);
+    background: rgba(23, 23, 23, 0.1);
 
     .badge-text {
       background: $color-beige-light;
-      color: $color-green;
+      color: $color-grey;
     }
   }
 }

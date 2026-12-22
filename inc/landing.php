@@ -1206,7 +1206,7 @@ function doginvoice_landing_acf_fields() {
 					'label'        => 'Dopisek pod przyciskiem',
 					'name'         => 'lp_cta_note',
 					'type'         => 'text',
-					'instructions' => 'Opcjonalnie, np. „Start zajmuje 3 minuty”.',
+					'instructions' => 'Opcjonalnie, np. „Konto w 60 sekund”.',
 					'maxlength'    => 70,
 				),
 
@@ -1251,7 +1251,7 @@ function doginvoice_landing_acf_fields() {
 					'label'         => 'Tytuł',
 					'name'          => 'lp_final_title',
 					'type'          => 'text',
-					'default_value' => 'W 60 sekund Doginvoice będzie gotowy do pracy',
+					'default_value' => 'Załóż konto w 60 sekund',
 					'required'      => 1,
 					'maxlength'     => 90,
 				),

@@ -117,3 +117,10 @@
     line-height: 1.55;
   }
 }
+
+// Trzy kafelki w dwóch kolumnach (tablet): ostatni na całą szerokość.
+@media #{$min-sm} and #{$max-lg} {
+  .why-us .why-us-grid-item:last-child:nth-child(3) {
+    grid-column: span 2;
+  }
+}

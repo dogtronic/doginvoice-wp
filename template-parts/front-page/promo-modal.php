@@ -73,8 +73,8 @@ $promo_variants = array(
 	array(
 		'id'        => 'speed',
 		'badge'     => 'Czy wiesz, że…',
-		'title'     => 'Start zajmie Ci 3 minuty',
-		'text'      => 'Zakładasz konto, podłączasz KSeF lub skrzynkę mailową i od razu widzisz swoje faktury w jednym miejscu.',
+		'title'     => 'Konto założysz w 60 sekund',
+		'text'      => 'Potem podłączasz KSeF lub skrzynkę mailową i widzisz swoje faktury w jednym miejscu.',
 		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),

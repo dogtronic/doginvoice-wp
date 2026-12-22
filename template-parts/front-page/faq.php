@@ -11,6 +11,10 @@
  * $args['exclude'] to lista tytułów do pominięcia, a $args['more_links']
  * (etykieta => adres) to linki do tych podstron pod pytaniami.
  *
+ * $args['featured'] = true pokazuje jedną krótką listę pytań z włączonym polem
+ * „Pokaż na stronie głównej”, bez podziału na kategorie. Gdy żadne nie jest
+ * zaznaczone, sekcja działa jak bez tego argumentu.
+ *
  * @package doginvoice
  */
 
@@ -24,9 +28,20 @@ $faq_shows = static function ( $title ) use ( $faq_only, $faq_skip ) {
 	return ! in_array( $slug, $faq_skip, true ) && ( ! $faq_only || in_array( $slug, $faq_only, true ) );
 };
 
-$faq_visible = 0;
+$faq_featured = array();
+if ( ! empty( $args['featured'] ) ) {
+	foreach ( (array) get_field( 'faq_categories' ) as $faq_category ) {
+		foreach ( (array) ( $faq_category['items'] ?? array() ) as $faq_item ) {
+			if ( ! empty( $faq_item['on_front'] ) ) {
+				$faq_featured[] = $faq_item;
+			}
+		}
+	}
+}
+
+$faq_visible = $faq_featured ? 1 : 0;
 foreach ( (array) get_field( 'faq_categories' ) as $faq_category ) {
-	if ( $faq_shows( $faq_category['title'] ?? '' ) ) {
+	if ( ! $faq_featured && $faq_shows( $faq_category['title'] ?? '' ) ) {
 		$faq_visible++;
 	}
 }
@@ -42,7 +57,8 @@ $faq_shown = 0;
     $faq_title = get_field( 'faq_title' );
     ?>
     <!-- ===== FAQ ===== -->
-    <section id="faq" class="faq" aria-labelledby="faq-header-title">
+    <section id="faq" class="faq" aria-labelledby="<?php echo esc_attr( $args['labelledby'] ?? 'faq-header-title' ); ?>">
+      <?php if ( empty( $args['hide_header'] ) ) : ?>
       <header class="faq-header">
         <div class="faq-header-badge badge badge--white" data-aos="fade-up">
           <span class="badge-text"><?php echo esc_html( $faq_badge ); ?></span>
@@ -55,6 +71,7 @@ $faq_shown = 0;
           <?php echo esc_html( $faq_title ); ?>
         </h2>
       </header>
+      <?php endif; ?>
 
       <?php if ( $faq_visible > 1 ) : ?>
       <nav class="faq-nav" aria-label="Kategorie FAQ" data-aos="fade-up">
@@ -82,7 +99,41 @@ $faq_shown = 0;
 
       <div class="faq-content">
         <?php $faq_shown = 0; ?>
-        <?php while ( have_rows( 'faq_categories' ) ) : the_row(); ?>
+        <?php if ( $faq_featured ) : ?>
+          <div class="faq-category faq-category--featured" id="faq-najwazniejsze" data-aos="fade-up">
+            <div class="borys-faq" aria-hidden="true">
+              <span class="borys-faq-bubble">Pytaj śmiało.</span>
+              <img
+                class="borys-faq-image"
+                src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/borys/borys-przod.svg' ) ); ?>"
+                alt=""
+                width="87"
+                height="114"
+                loading="lazy" />
+            </div>
+            <div class="faq-category-panel" id="faq-najwazniejsze-panel">
+              <div class="faq-items">
+                <?php foreach ( $faq_featured as $faq_index => $faq_item ) : ?>
+                  <div class="faq-item<?php echo 0 === $faq_index ? ' is-open' : ''; ?>">
+                    <button
+                      type="button"
+                      class="faq-item-trigger"
+                      aria-expanded="<?php echo 0 === $faq_index ? 'true' : 'false'; ?>">
+                      <span class="faq-item-question"><?php echo esc_html( $faq_item['question'] ); ?></span>
+                      <span class="faq-item-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-item-answer">
+                      <?php foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $faq_item['answer'] ) ) ) as $paragraph ) : ?>
+                        <p><?php echo esc_html( $paragraph ); ?></p>
+                      <?php endforeach; ?>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            </div>
+          </div>
+        <?php endif; ?>
+        <?php while ( ! $faq_featured && have_rows( 'faq_categories' ) ) : the_row(); ?>
           <?php
           $category_title = get_sub_field( 'title' );
           if ( ! $faq_shows( $category_title ) ) {
@@ -145,8 +196,20 @@ $faq_shown = 0;
     </section>
 
     <?php
+    // Komplet pytań w danych strukturalnych ma podstrona FAQ; skrócona lista
+    // opisuje tylko to, co widać.
     $faq_schema_questions = array();
-    while ( have_rows( 'faq_categories' ) ) : the_row();
+    foreach ( $faq_featured as $faq_item ) {
+      $faq_schema_questions[] = array(
+        '@type'          => 'Question',
+        'name'           => $faq_item['question'],
+        'acceptedAnswer' => array(
+          '@type' => 'Answer',
+          'text'  => implode( ' ', array_filter( array_map( 'trim', explode( "\n", (string) $faq_item['answer'] ) ) ) ),
+        ),
+      );
+    }
+    while ( ! $faq_featured && have_rows( 'faq_categories' ) ) : the_row();
       if ( ! $faq_shows( get_sub_field( 'title' ) ) ) {
         continue;
       }

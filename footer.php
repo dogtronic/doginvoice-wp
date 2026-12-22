@@ -10,13 +10,13 @@
  * @package doginvoice
  */
 
-// Sekcja CTA nad stopką: strona główna, Cennik, Integracje i landing Doginvoice Box (inne treści).
+// Sekcja CTA nad stopką: strona główna, Cennik, Integracje, FAQ i landing Doginvoice Box (inne treści).
 $footer_cta = null;
-if (is_front_page() || is_page_template(array('template-pricing.php', 'template-integrations.php'))) {
+if (is_front_page() || is_page_template(array('template-pricing.php', 'template-integrations.php', 'template-faq.php'))) {
   $footer_cta = array(
     'badge'       => 'ZACZNIJ JUŻ DZIŚ',
-    'title'       => 'W 60 sekund Doginvoice będzie gotowy do pracy',
-    'description' => 'Załóż konto, podłącz KSeF, automatyzuj zarządzanie finansami swojej firmy.',
+    'title'       => "Załóż konto w\u{00A0}60\u{00A0}sekund",
+    'description' => 'Potem podłącz KSeF i miej faktury oraz płatności w jednym miejscu.',
     'button'      => 'Załóż darmowe konto',
     'url'         => 'https://app.doginvoice.com/register',
     'new_tab'     => true,

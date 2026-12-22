@@ -320,3 +320,21 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+// Skrócona lista na stronie głównej: bez tytułu kategorii, po lewej Borys.
+.faq-category--featured {
+  .faq-category-panel {
+    @media #{$min-lg} {
+      grid-column: 2;
+    }
+  }
+
+  .borys-faq {
+    top: 12px;
+  }
+}
+
+// Podstrona FAQ: odstęp od góry daje nagłówek strony.
+.subpage--faq .faq {
+  padding-top: $spacing-md;
+}

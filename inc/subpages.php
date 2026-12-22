@@ -1,6 +1,6 @@
 <?php
 /**
- * Podstrony Cennik i Integracje oraz profile marki w danych strukturalnych.
+ * Podstrony Cennik, Integracje i FAQ oraz profile marki w danych strukturalnych.
  *
  * Cennik (template-pricing.php) i Integracje (template-integrations.php) to
  * osobne adresy dla treści, która wcześniej była tylko sekcją strony głównej.
@@ -50,6 +50,14 @@ function doginvoice_subpages() {
 			'seo_title'   => 'Integracje Doginvoice: KSeF, banki, Fakturownia, inFakt, wFirma',
 			'description' => 'Z czym łączy się Doginvoice: KSeF, Gmail, Fakturownia, inFakt, wFirma, BaseLinker, Apilo, banki, Dysk Google i publiczne API.',
 		),
+		'template-faq.php'          => array(
+			'slug'        => 'faq',
+			'title'       => 'FAQ',
+			'heading'     => 'Pytania i odpowiedzi',
+			'lead'        => 'Jak działa Doginvoice, skąd bierze faktury i jak łączy się z KSeF i bankiem. Nie ma tu Twojego pytania? Napisz do nas na czacie.',
+			'seo_title'   => 'FAQ Doginvoice: KSeF, faktury, bank i bezpieczeństwo',
+			'description' => 'Odpowiedzi na pytania o Doginvoice: pobieranie faktur z KSeF, połączenie z bankiem, bezpieczeństwo danych, kilka firm na koncie i współpraca z księgową.',
+		),
 	);
 }
 
@@ -87,16 +95,23 @@ function doginvoice_subpage_url( $template ) {
 }
 
 /**
- * Jednorazowo zakłada strony Cennik i Integracje. Jeśli strona o danym
- * adresie już jest, dostaje tylko szablon. Usuniętej strony motyw nie
- * odtwarza (opcja doginvoice_subpages_created).
+ * Zakłada każdą podstronę z doginvoice_subpages() jeden raz. Jeśli strona
+ * o danym adresie już jest, dostaje tylko szablon. Usuniętej strony motyw nie
+ * odtwarza: opcja doginvoice_subpages_created to lista założonych szablonów
+ * (dawniej 1, czyli Cennik i Integracje).
  */
 function doginvoice_ensure_subpages() {
-	if ( get_option( 'doginvoice_subpages_created' ) ) {
+	$created = get_option( 'doginvoice_subpages_created', array() );
+	if ( ! is_array( $created ) ) {
+		$created = $created ? array( 'template-pricing.php', 'template-integrations.php' ) : array();
+	}
+
+	$missing = array_diff_key( doginvoice_subpages(), array_flip( $created ) );
+	if ( ! $missing ) {
 		return;
 	}
 
-	foreach ( doginvoice_subpages() as $template => $subpage ) {
+	foreach ( $missing as $template => $subpage ) {
 		$existing = get_page_by_path( $subpage['slug'] );
 
 		if ( $existing && 'page' === $existing->post_type ) {
@@ -129,7 +144,7 @@ function doginvoice_ensure_subpages() {
 		}
 	}
 
-	update_option( 'doginvoice_subpages_created', 1 );
+	update_option( 'doginvoice_subpages_created', array_keys( doginvoice_subpages() ) );
 }
 add_action( 'init', 'doginvoice_ensure_subpages', 20 );
 

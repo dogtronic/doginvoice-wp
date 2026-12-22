@@ -43,7 +43,7 @@
   position: absolute;
   bottom: 100%;
   left: 28px;
-  width: 128px;
+  width: 68px;
   aspect-ratio: 54 / 21.9;
   overflow: hidden;
   pointer-events: none;
@@ -53,18 +53,54 @@
     width: 100%;
     height: auto;
     transform: translateY(102%) scaleX(-1);
-    transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.6s;
+    transform-origin: 50% 100%;
   }
 
+  // W pętli, bo pojedyncze wyskoczenie kończyło się, zanim karta dojechała
+  // na środek ekranu.
   &.aos-animate &-image {
-    transform: translateY(0) scaleX(-1);
+    animation: borys-zaglada 8s ease-in-out 0.4s infinite;
+  }
+
+  @media #{$min-md} {
+    width: 80px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     &-image {
       transform: scaleX(-1);
-      transition: none;
     }
+
+    &.aos-animate &-image {
+      animation: none;
+    }
+  }
+}
+
+// Wyskakuje, rozgląda się, przyczaja za kartą, wygląda znowu i się chowa.
+@keyframes borys-zaglada {
+  0%,
+  100% {
+    transform: translateY(102%) scaleX(-1);
+  }
+
+  6%,
+  26%,
+  44%,
+  58%,
+  78%,
+  94% {
+    transform: translateY(0) scaleX(-1);
+  }
+
+  31%,
+  39% {
+    transform: translateY(10%) rotate(5deg) scaleX(-1);
+  }
+
+  63%,
+  73% {
+    transform: translateY(58%) scaleX(-1);
   }
 }
 

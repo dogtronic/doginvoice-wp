@@ -1320,6 +1320,14 @@ function doginvoice_acf_faq_fields() {
 									'rows'         => 4,
 									'required'     => 1,
 								),
+								array(
+									'key'          => 'field_doginvoice_faq_item_on_front',
+									'label'        => 'Pokaż na stronie głównej',
+									'name'         => 'on_front',
+									'type'         => 'true_false',
+									'instructions' => 'Najlepiej 6–8 pytań. Wszystkie są na podstronie FAQ.',
+									'ui'           => 1,
+								),
 							),
 						),
 					),
@@ -1628,9 +1636,16 @@ function doginvoice_acf_text_page_fields() {
 						'value'    => 'template-integrations.php',
 					),
 				),
+				array(
+					array(
+						'param'    => 'page_template',
+						'operator' => '==',
+						'value'    => 'template-faq.php',
+					),
+				),
 			),
 			'active'      => true,
-			'description' => 'Odznaka, tytuł wyświetlany i lead nad treścią (template-text.php, template-contact.php, template-changelog.php, template-pricing.php, template-integrations.php).',
+			'description' => 'Odznaka, tytuł wyświetlany i lead nad treścią (template-text.php, template-contact.php, template-changelog.php, template-pricing.php, template-integrations.php, template-faq.php).',
 		)
 	);
 }

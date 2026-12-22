@@ -5,7 +5,7 @@
  * Osobna strona z cennikiem. Plany, opinie i odpowiedzi FAQ pochodzą z pól strony
  * głównej (te same pliki co w front-page.php), a nagłówek z pól ACF
  * „Nagłówek strony” tej strony. Style nagłówka w src/scss/_subpage.scss.
- * Sekcję „W 60 sekund…” nad stopką dodaje footer.php.
+ * Sekcję „Załóż konto w 60 sekund” nad stopką dodaje footer.php.
  *
  * @package doginvoice
  */

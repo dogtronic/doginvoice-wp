@@ -60,7 +60,7 @@ $blog_posts = array_slice( $blog_posts, 0, 3 );
         <?php
         foreach ( $blog_posts as $post ) :
           setup_postdata( $post );
-          get_template_part( 'template-parts/blog-card', null, array( 'heading' => 'h3' ) );
+          get_template_part( 'template-parts/blog-card', null, array( 'heading' => 'h3', 'compact' => true ) );
         endforeach;
         wp_reset_postdata();
         ?>
