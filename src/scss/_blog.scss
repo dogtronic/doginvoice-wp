@@ -632,9 +632,21 @@
       flex-direction: row;
     }
 
+    // Cała okładka w proporcjach 16:10: na okładkach są napisy.
     .blog-card-media {
-      flex: 0 0 34%;
-      aspect-ratio: auto;
+      flex: 0 0 38%;
+      align-self: center;
+
+      @media #{$max-md} {
+        margin-left: $spacing-xs;
+      }
+    }
+
+    // Data i czas czytania są na telefonie w dwóch liniach, bez kropki.
+    .blog-card-meta [aria-hidden] {
+      @media #{$max-md} {
+        display: none;
+      }
     }
 
     .blog-card-body {

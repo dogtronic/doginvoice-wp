@@ -10266,9 +10266,21 @@ html.is-promo-modal-open body {
     flex-direction: row;
   }
   .blog-card--compact .blog-card-media {
-    flex: 0 0 34%;
-    aspect-ratio: auto;
+    flex: 0 0 38%;
+    align-self: center;
   }
+}
+@media (max-width: 1023px) and (max-width: 767px) {
+  .blog-card--compact .blog-card-media {
+    margin-left: 16px;
+  }
+}
+@media (max-width: 1023px) and (max-width: 767px) {
+  .blog-card--compact .blog-card-meta [aria-hidden] {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
   .blog-card--compact .blog-card-body {
     gap: 8px;
     padding: 16px;
