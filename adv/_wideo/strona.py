@@ -1,8 +1,9 @@
 # Buduje do-publikacji/index.html z listy A i plików <folder>/teksty.md.
 # Uruchamiaj w katalogu adv/: python3 _wideo/strona.py
-import html,re
+import html,os,re
 A=[('wigilia_2026-12','W Wigilię zwierzęta mówią ludzkim głosem','Czwartek, 24 grudnia 2026','24','grudnia','rano, około 8:00–9:00','Żart działa tylko w Wigilię, najlepiej zanim ludzie odłożą telefony. Lepiej jako zwykły post niż reklama, bo po świętach traci sens.','22 s'),
 ('postanowienia_2026-12','Postanowienia Borysa','Środa, 30 grudnia 2026','30','grudnia','przed południem','Wtedy wszyscy mówią o postanowieniach. Jeśli termin przepadnie, post jest aktualny do 2 stycznia.','21 s'),
+('pokaz_2027-01','Pokaz mody: kolekcja 2.0.6','Wtorek, 5 stycznia 2027','5','stycznia','rano, około 8:00–9:00','Nowości z wersji 2.0.6: cztery role dla współpracowników i nowe opcje na fakturze. Po Nowym Roku ludzie wracają do pracy, ale post można dać też wcześniej, w dniu wysyłki maila o aktualizacji.','23 s'),
 ('bramkarz_2027-01','Bramkarz','Czwartek, 7 stycznia 2027','7','stycznia','rano, około 8:00–9:00','Od 1 stycznia KSeF obejmuje kolejne firmy, więc temat obcych faktur jest na czasie. Dobry kandydat na reklamę, bo pokazuje konkretną funkcję.','20 s'),
 ('prognoza_2027-01','Prognoza przelewów','Czwartek, 14 stycznia 2027','14','stycznia','rano, około 8:00–9:00','W połowie stycznia wiele firm czeka na przelewy za grudzień. To też najlepszy kandydat na reklamę: pokazuje konkretny problem i funkcję, która go rozwiązuje.','22 s'),
 ('nienawidze_2027-01','Nienawidzę zajmować się finansami','Czwartek, 21 stycznia 2027','21','stycznia','rano, około 8:00–9:00','Prawdziwa opinia klienta, Miłosza Gierszewskiego, cytowana dosłownie. Mocny początek zatrzymuje przewijanie, więc nadaje się też na reklamę.','20 s'),
@@ -22,13 +23,14 @@ for f,t,d,dn,m,h,w,l in A:
     n=f.split('_')[0]
     x=open(f+'/teksty.md',encoding='utf-8').read().split('LinkedIn)',1)[1]
     x=re.split(r'\n## ',x)[0].strip(); e=html.escape
+    s=f'<a class="btn alt" href="{n}-stories.mp4" download="doginvoice-{n}-stories.mp4">Pobierz na Stories (9:16)</a>' if os.path.exists(f'do-publikacji/{n}-stories.mp4') else ''
     nav+=f'<a href="#{n}"><img src="{n}.png" alt="" width="1080" height="1350"><b>{dn} {m}</b><span>{e(t)}</span></a>'
     sec+=f'''<section id="{n}">
 <video controls playsinline preload="none" poster="{n}.png" src="{n}.mp4" width="1080" height="1350" aria-label="{e(t)}"></video>
 <div><h2>{e(t)}</h2>
 <p class="when"><mark>{d}</mark> {h}</p>
 <p>{e(w)}</p>
-<div class="row"><a class="btn" href="{n}.mp4" download="doginvoice-{n}.mp4">Pobierz wideo</a><a class="btn alt" href="{n}.png" download="doginvoice-{n}-okladka.png">Pobierz okładkę</a></div>
+<div class="row"><a class="btn" href="{n}.mp4" download="doginvoice-{n}.mp4">Pobierz wideo</a><a class="btn alt" href="{n}.png" download="doginvoice-{n}-okladka.png">Pobierz okładkę</a>{s}</div>
 <div class="txt"><header><h3>Tekst posta</h3><button type="button" data-copy="t-{n}">Kopiuj tekst</button></header><p id="t-{n}">{e(x)}</p></div>
 </div></section>
 '''
@@ -36,7 +38,7 @@ page='''<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Posty wideo Doginvoice</title>
-<meta name="claude:search" content="Harmonogram szesnastu postów wideo Doginvoice na social media. Każdy post ma podgląd filmu, sugerowany termin publikacji z uzasadnieniem, pobieranie wideo i okładki oraz tekst do skopiowania. Zielono-kremowa strona w stylu marki. Inaczej: plan publikacji, kalendarz contentu, paczka materiałów dla marketingu.">
+<meta name="claude:search" content="Harmonogram siedemnastu postów wideo Doginvoice na social media. Każdy post ma podgląd filmu, sugerowany termin publikacji z uzasadnieniem, pobieranie wideo i okładki oraz tekst do skopiowania. Zielono-kremowa strona w stylu marki. Inaczej: plan publikacji, kalendarz contentu, paczka materiałów dla marketingu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -60,7 +62,7 @@ video{width:100%;height:auto;aspect-ratio:4/5;display:block;background:#000}
 @media(max-width:760px){nav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}nav a{flex:0 0 42%;scroll-snap-align:center}section,.info .in{grid-template-columns:minmax(0,1fr)}h1{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="in"><img src="logo.svg" alt="Doginvoice" width="180" height="30"><h1>Posty wideo do publikacji</h1><p class="lead">Szesnaście gotowych filmów na Facebooka, Instagram i LinkedIn. Przy każdym jest podgląd, tekst do skopiowania i sugerowany termin.</p><nav aria-label="Harmonogram">NAV</nav></div></div>
+<div class="top"><div class="in"><img src="logo.svg" alt="Doginvoice" width="180" height="30"><h1>Posty wideo do publikacji</h1><p class="lead">Siedemnaście gotowych filmów na Facebooka, Instagram i LinkedIn. Przy każdym jest podgląd, tekst do skopiowania i sugerowany termin.</p><nav aria-label="Harmonogram">NAV</nav></div></div>
 <main class="in">
 SEC</main>
 <div class="info"><div class="in"><div><h3>Link do rejestracji</h3><p>Do pierwszego komentarza albo na koniec posta.</p><p><code id="link">https://app.doginvoice.com/register</code></p><button type="button" data-copy="link">Kopiuj link</button></div><div><h3>Format</h3><p>Każdy film to MP4 w proporcjach 4:5 (1080 × 1350), z dźwiękiem, 19–29 sekund. Okładkę ustaw przy dodawaniu wideo.</p></div><div><h3>Dźwięk</h3><p>Muzyka i efekty powstały na potrzeby tych filmów, więc nie trzeba wybierać utworu z biblioteki. Przed publikacją obejrzyj film z włączonym dźwiękiem.</p></div></div></div>

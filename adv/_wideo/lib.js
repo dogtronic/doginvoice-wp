@@ -18,7 +18,7 @@ const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 function above(y,fn){c.save();c.beginPath();c.rect(-100,-300,W+200,y+300);c.clip();fn();c.restore()}
 const pop=(t,a)=>back(P(t,a,.42),1.3),duck=(t,b)=>inn(P(t,b,.24));
 const land=(t,a)=>t>a?Math.exp(-(t-a)*8)*Math.sin((t-a)*24)*.09:0;
-function frameEdge(k){const m=k*13;c.fillStyle='#000';c.beginPath();c.rect(-60,-60,W+120,H+120);const l=25+m,r=1054-m,u=28+m,d=1326-m,q=75+m*2;c.moveTo(l+q,u);c.lineTo(l,u+q+5);c.lineTo(l,d);c.lineTo(r,d);c.lineTo(r,u);c.closePath();c.fill('evenodd')}
+function frameEdge(k,h=H){const m=k*13;c.fillStyle='#000';c.beginPath();c.rect(-60,-60,W+120,h+120);const l=25+m,r=1054-m,u=28+m,d=h-24-m,q=75+m*2;c.moveTo(l+q,u);c.lineTo(l,u+q+5);c.lineTo(l,d);c.lineTo(r,d);c.lineTo(r,u);c.closePath();c.fill('evenodd')}
 function line(k=1){c.strokeStyle='#000';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(540-410*k,LY);c.lineTo(540+410*k,LY);c.stroke()}
 /* przód: x środek, up 0..1 wysunięcie zza linii, hop px */
 function front({x,s=4.95,up=1,hop=0,head=0,ear=0,jaw=0,roll=0,sq=0,hy=0,hat=0,hs=0}){if(up<=0)return;
