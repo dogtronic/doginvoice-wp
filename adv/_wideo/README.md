@@ -20,11 +20,11 @@ Wszystkie polecenia uruchamiaj w katalogu `adv/`.
 - **Wybrane klatki:** `OUT=/tmp/klatki node _wideo/render.mjs gra_2027-04 0 5.3 12` (sekundy), powstają pliki PNG.
 - **Cały film z dźwiękiem:** `_wideo/film.sh gra_2027-04`, około 1–2 minut.
 - **Wersja 9:16 na Stories:** `PION=1 _wideo/film.sh gra_2027-04`, powstaje plik `_1080x1920.mp4`. Podgląd na żywo: `src/index.html#pion`. Działa dla wszystkich filmów. W kodzie: `PION` (czy pion), `DY` (o ile treść zjeżdża w dół). Tła rysuj od `-DY`, a ważne rzeczy trzymaj w y od -70 do 1260, bo resztę zasłania interfejs Stories.
-- **Strona dla marketingu:** skopiuj film i okładkę do `do-publikacji/<nazwa>.mp4` i `.png`, dopisz post do listy `A` w `_wideo/strona.py` i uruchom `python3 _wideo/strona.py`.
+- **Strona dla marketingu:** 1) skopiuj do `do-publikacji/` film i okładkę jako `<nazwa>.mp4`, `<nazwa>.png`, a wersje pionowe jako `<nazwa>-stories.mp4`, `<nazwa>-stories.png`; 2) wyślij je na Cloudflare: `node _wideo/r2.mjs` (raz na komputer: `npx wrangler login`); 3) dopisz post do listy `A` w `_wideo/strona.py` i uruchom `python3 _wideo/strona.py`; 4) wrzuć na git `index.html` i `pliki.json`.
 - **GIF do maila 2.0.6:** `_wideo/gif-borys-role.sh`.
 - **GIF do maila z nagraniem webinaru:** `_wideo/gif-borys-webinar.sh`.
 
-Gotowe filmy i okładki leżą w `do-publikacji/`. W folderach filmów nie ma w repozytorium plików MP4, WAV ani `okladka.png`.
+Gotowe filmy i okładki leżą na Cloudflare R2, w buckecie `doginvoice-media`, folder `posty/`, np. `https://media.doginvoice.com/posty/gra.mp4`. W repozytorium nie ma plików MP4, WAV ani okładek.
 
 `wigilia_2026-12` to pierwszy film i ma własny dźwięk (`src/sfx.mjs`) i kopię Borysa. `film.sh` działa z nim tak samo.
 
@@ -34,6 +34,8 @@ Gotowe filmy i okładki leżą w `do-publikacji/`. W folderach filmów nie ma w 
 - `borys.js`: oryginalny rysunek Borysa. Używamy tylko jego, nie rysujemy psa od nowa.
 - `dzwiek.mjs`: instrumenty i efekty dla `nuty.js`. Czasy scen są w `M`.
 - `render.mjs`: klatki i MP4.
+- `r2.mjs`: wysyłka na Cloudflare R2.
+- `strona.py`: strona z postami.
 
 ## Styl
 

@@ -5,3 +5,6 @@ vendor/
 *.log
 # Biblioteki JS/CSS serwowane lokalnie (GSAP, Swiper itd.), nie Composer.
 !src/vendor/
+# Filmy i okładki postów są na Cloudflare R2 (adv/_wideo/r2.mjs)
+adv/do-publikacji/*.mp4
+adv/do-publikacji/*.png

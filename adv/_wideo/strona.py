@@ -1,6 +1,9 @@
-# Buduje do-publikacji/index.html z listy A i plików <folder>/teksty.md.
+# Buduje do-publikacji/index.html z listy A i plików <folder>/teksty.md. Filmy i okładki: Cloudflare R2 (najpierw r2.mjs).
 # Uruchamiaj w katalogu adv/: python3 _wideo/strona.py
-import html,os,re
+import html,json,re
+R2='https://media.doginvoice.com/posty/'
+V=json.load(open('do-publikacji/pliki.json')) # sumy plików wysłanych przez r2.mjs
+u=lambda f:f'{R2}{f}?v={V[f]}'
 A=[('wigilia_2026-12','W Wigilię zwierzęta mówią ludzkim głosem','Czwartek, 24 grudnia 2026','24','grudnia','rano, około 8:00–9:00','Żart działa tylko w Wigilię, najlepiej zanim ludzie odłożą telefony. Lepiej jako zwykły post niż reklama, bo po świętach traci sens.','22 s'),
 ('postanowienia_2026-12','Postanowienia Borysa','Środa, 30 grudnia 2026','30','grudnia','przed południem','Wtedy wszyscy mówią o postanowieniach. Jeśli termin przepadnie, post jest aktualny do 2 stycznia.','21 s'),
 ('pokaz_2027-01','Pokaz mody: kolekcja 2.0.6','Wtorek, 5 stycznia 2027','5','stycznia','rano, około 8:00–9:00','Nowości z wersji 2.0.6: cztery role dla współpracowników i nowe opcje na fakturze. Po Nowym Roku ludzie wracają do pracy, ale post można dać też wcześniej, w dniu wysyłki maila o aktualizacji.','23 s'),
@@ -23,14 +26,14 @@ for f,t,d,dn,m,h,w,l in A:
     n=f.split('_')[0]
     x=open(f+'/teksty.md',encoding='utf-8').read().split('LinkedIn)',1)[1]
     x=re.split(r'\n## ',x)[0].strip(); e=html.escape
-    s=f'<a class="btn alt" href="{n}-stories.mp4" download="doginvoice-{n}-stories.mp4">Pobierz na Stories (9:16)</a><a class="btn alt" href="{n}-stories.png" download="doginvoice-{n}-stories-okladka.png">Okładka na Stories</a>' if os.path.exists(f'do-publikacji/{n}-stories.mp4') else ''
-    nav+=f'<a href="#{n}"><img src="{n}.png" alt="" width="1080" height="1350"><b>{dn} {m}</b><span>{e(t)}</span></a>'
+    s=f'''<a class="btn alt" href="{u(n+'-stories.mp4')}" download="doginvoice-{n}-stories.mp4">Pobierz na Stories (9:16)</a><a class="btn alt" href="{u(n+'-stories.png')}" download="doginvoice-{n}-stories-okladka.png">Okładka na Stories</a>''' if n+'-stories.mp4' in V else ''
+    nav+=f'''<a href="#{n}"><img src="{u(n+'.png')}" alt="" width="1080" height="1350"><b>{dn} {m}</b><span>{e(t)}</span></a>'''
     sec+=f'''<section id="{n}">
-<video controls playsinline preload="none" poster="{n}.png" src="{n}.mp4" width="1080" height="1350" aria-label="{e(t)}"></video>
+<video controls playsinline preload="none" poster="{u(n+'.png')}" src="{u(n+'.mp4')}" width="1080" height="1350" aria-label="{e(t)}"></video>
 <div><h2>{e(t)}</h2>
 <p class="when"><mark>{d}</mark> {h}</p>
 <p>{e(w)}</p>
-<div class="row"><a class="btn" href="{n}.mp4" download="doginvoice-{n}.mp4">Pobierz wideo</a><a class="btn alt" href="{n}.png" download="doginvoice-{n}-okladka.png">Pobierz okładkę</a>{s}</div>
+<div class="row"><a class="btn" href="{u(n+'.mp4')}" download="doginvoice-{n}.mp4">Pobierz wideo</a><a class="btn alt" href="{u(n+'.png')}" download="doginvoice-{n}-okladka.png">Pobierz okładkę</a>{s}</div>
 <div class="txt"><header><h3>Tekst posta</h3><button type="button" data-copy="t-{n}">Kopiuj tekst</button></header><p id="t-{n}">{e(x)}</p></div>
 </div></section>
 '''
