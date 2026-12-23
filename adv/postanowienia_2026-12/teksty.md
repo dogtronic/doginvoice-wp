@@ -1,6 +1,7 @@
 # Postanowienia Borysa: post wideo (30 grudnia 2026 – 2 stycznia 2027)
 
 - Wideo: `postanowienia_1080x1350.mp4` (21 s, 4:5, z dźwiękiem)
+- Stories i Reels: `postanowienia_1080x1920.mp4` (z dźwiękiem, 9:16), okładka `okladka-stories.png`
 - Okładka: `okladka.png`
 - Źródła: `src/`, wspólne narzędzia w `../_wideo`
 

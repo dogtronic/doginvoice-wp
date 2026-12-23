@@ -9,13 +9,13 @@ let A1=null,A2=null;
 function build(){const L=['Nienawidzę','zajmować się','finansami','firmy.'];let y=70;A1=L.map((s,j)=>{const z=fit(s,930,330);y+=z*(j==3?.86:.93);const g=lay(s,y,z);y+=z*.05;return g});
  let v=0;A2=['Myślałem że','po wejściu ksef','będzie'].map(s=>{const z=fit(s,900,190);v+=z*.98;return lay(s,v,z)});A2.h=v+40}
 const drop=(g,t,sd)=>{const u=t-FALL-rnd(sd)*.22;if(u<=0)return[0,0,0];return[(rnd(sd+7)-.5)*520*u,-260*u+2300*u*u,(rnd(sd+3)-.5)*9*u]};
-function rage(t){if(t>CALM+.3)return;if(!A1)build();c.save();c.beginPath();c.rect(0,0,W,1140);c.clip();c.fillStyle=RED;c.fillRect(0,0,W,1140);
+function rage(t){if(t>CALM+.3)return;if(!A1)build();c.save();c.beginPath();c.rect(0,-DY,W,1140+DY);c.clip();c.fillStyle=RED;c.fillRect(0,-DY,W,1140+DY);
  const j=t<S2?2+P(t,.3,2.4)*7:5+P(t,GR,1.2)*9,fr=Math.floor(t*24);const jt=(s,q=1)=>(rnd(fr*13+s)-.5)*2*j*q;
- if(t<S2){A1.forEach((l,a)=>{const k=SL[a]<0?1:P(t,SL[a],.16);if(k<=0)return;l.forEach((g,i)=>{const s=a*20+i;gl(g,jt(s),jt(s+99)+pulse(t,1.9+i*.03,.25)*-16*(a%2?1:-1),jt(s+55,.0045),1+(1-out(k))*1.6)})});const o=P(t,S2-.16,.16);if(o>0){c.fillStyle='#000';c.fillRect(0,0,W,1140*inn(o))}}
+ if(t<S2){A1.forEach((l,a)=>{const k=SL[a]<0?1:P(t,SL[a],.16);if(k<=0)return;l.forEach((g,i)=>{const s=a*20+i;gl(g,jt(s),jt(s+99)+pulse(t,1.9+i*.03,.25)*-16*(a%2?1:-1),jt(s+55,.0045),1+(1-out(k))*1.6)})});const o=P(t,S2-.16,.16);if(o>0){c.fillStyle='#000';c.fillRect(0,-DY,W,(1140+DY)*inn(o))}}
  else{const k=back(P(t,GR,.32),1.2),sq=mix(1,.42,k),q=P(t,S2,.12);A2.forEach((l,a)=>{const kk=P(t,S2+a*.33,.14);if(kk<=0)return;l.forEach((g,i)=>{const s=a*20+i+200,[dx,dy,r]=drop(g,t,s);at(0,60,0,1,1,()=>at(0,0,0,1,1,()=>gl({...g,y:0},jt(s)+dx,g.y*sq*1.18+jt(s+99)+dy,r+jt(s+5,.004),1+(1-out(kk)),sq*1.0+(1-out(kk)))))})});
   if(k>0){const y0=60+A2.h*sq*1.18;['jeszcze','gorzej.'].forEach((s,a)=>{const z=fit(s,950);lay(s,0,z).forEach((g,i)=>{const n=400+a*20+i,[dx,dy,r]=drop(g,t,n);gl(g,jt(n,1.2)+dx,y0+(a?1130-y0-66:(1130-y0)*.5-10)+jt(n+9,1.2)+(1-k)*500+dy,r,1,(1130-y0)*.5/(z*.86)*.92,'#fff')})})}
-  if(q<1){c.fillStyle='#000';c.fillRect(0,0,W,1140*(1-q))}}
- c.restore();c.fillStyle='#f8f7f1';c.fillRect(0,1140,W,300)}
+  if(q<1){c.fillStyle='#000';c.fillRect(0,-DY,W,(1140+DY)*(1-q))}}
+ c.restore();c.fillStyle='#f8f7f1';c.fillRect(0,1140,W,300+DY)}
 function calm(t){const k=P(t,6.45,.7);if(k<=0)return false;c.save();if(k<1){c.beginPath();c.arc(540,1140,1400*io(k),0,7);c.clip()}bg(t);c.restore();return true}
 function words(t){if(t<WL[0]||t>DASH)return;const o=inn(P(t,DASH-.35,.3));['Ale wszystko','zmieniło się','kiedy wdrożyliśmy','Doginvoice.'].forEach((s,i)=>{const k=out(P(t,WL[i],.7));if(k<=0)return;const y=420+i*122;c.globalAlpha=k*(1-o);if(i==3){const w=tw(s,98)+56;c.fillStyle=YEL;c.fillRect(540-w/2,y-88,w*io(P(t,WL[3],.5)),122)}T(s,540,y+(1-k)*36-o*40,i==3?98:92,'#000',{al:'center'});c.globalAlpha=1})}
 const nf=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,' ');

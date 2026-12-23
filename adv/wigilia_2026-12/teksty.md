@@ -1,6 +1,7 @@
 # Wigilia: post wideo (24 grudnia 2026)
 
 - Wideo: `wigilia_1080x1350.mp4` (22 s, 4:5, z dźwiękiem)
+- Stories i Reels: `wigilia_1080x1920.mp4` (z dźwiękiem, 9:16), okładka `okladka-stories.png`
 - Okładka: `okladka.png`
 - Muzyka: „Cicha noc” (F. X. Gruber, 1818, domena publiczna), własne wykonanie z syntezatora (`src/sfx.mjs`)
 - Źródła i render: `src/` (`node sfx.mjs times.json`, potem `node render.mjs`)

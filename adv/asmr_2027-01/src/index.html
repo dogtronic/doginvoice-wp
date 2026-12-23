@@ -5,8 +5,8 @@ CAPC='#fff';
 const STEP=1.15,A0=1.0,NA=6,CLICK=Array.from({length:NA},(_,i)=>A0+i*STEP+.62),B=8.15,DROP=Array.from({length:9},(_,i)=>B+.35+i*.2),TAP=[B+2.75,B+3.5,B+4.25],C=13.35,LOCK=C+1.55,E=16.4,DUR=21.6;
 const NM=[['Kawiarnia Ziarno','615,00 zł'],['Studio Kwant','1 845,00 zł'],['Drukarnia','1 230,00 zł'],['Agencja Fala','2 460,00 zł'],['Biuro rachunkowe','738,00 zł'],['Meble Dąb','4 920,00 zł'],['Hurtownia Elektro','3 075,00 zł'],['Prąd','861,00 zł'],['Pracownia Lis','984,00 zł']];
 const soft=x=>x<=0?0:x>=1?1:x*x*x*(x*(6*x-15)+10);
-function back2(){c.fillStyle='#07140c';c.fillRect(0,0,W,H)}
-function bgd(t){back2();const g=c.createRadialGradient(540+Math.sin(t*.35)*60,430,0,540,430,820);g.addColorStop(0,'#1c4a2a');g.addColorStop(.45,'#11301b');g.addColorStop(1,'#07140c');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function back2(){c.fillStyle='#07140c';c.fillRect(0,-DY,W,VH)}
+function bgd(t){back2();const g=c.createRadialGradient(540+Math.sin(t*.35)*60,430,0,540,430,820);g.addColorStop(0,'#1c4a2a');g.addColorStop(.45,'#11301b');g.addColorStop(1,'#07140c');c.fillStyle=g;c.fillRect(0,-DY,W,VH)}
 function list(t){const o=soft(P(t,B-.45,.55));if(o>=1)return;let s=1;for(let i=1;i<NA;i++)s+=soft(P(t,A0+i*STEP-.3,.78));
  c.save();c.globalAlpha=1-o;c.beginPath();c.rect(0,40,W,700);c.clip();for(let i=0;i<NM.length;i++){const y=425+(i+1-s)*158-o*60;if(y<-90||y>920)continue;const d=Math.abs(y-425)/158,f=cl(1-d*.36),on=i<NA?soft(P(t,CLICK[i]-.05,.22)):0,near=cl(1-d);
   at(540,y,0,.94+.08*near,undefined,()=>{c.globalAlpha=(1-o)*f*cl((y-70)/90)*cl((735-y)/130);c.beginPath();c.roundRect(-420,-64,840,128,16);c.fillStyle='#f8f7f1';c.fill();
@@ -34,5 +34,5 @@ go(DUR,{STEP,A0,NA,CLICK,B,DROP,TAP,C,LOCK,E},t=>{bgd(t);list(t);sheets(t);sleep
  cap(t,B+.1,C-.3,'Papiery',[[['równo co do milimetra.',TAP[0]]]]);
  cap(t,C+.05,E-.4,'Styczeń zamknięty.',[[['Bez szukania faktur.',LOCK+.1]]]);
  cap(t,E+.35,99,'Ciii. Borys śpi.',[[['Faktur pilnuje Doginvoice.',E+1.0]]]);
- cta(t,E+1.9,{fill:G,col:'#0b2a14'});c.drawImage(LOGOW,428,1189,212,35.3);frameEdge(0)});
+ cta(t,E+1.9,{fill:G,col:'#0b2a14'});c.drawImage(LOGOW,428,1189+PDY,212,35.3);frameEdge(0)});
 </script></body></html>

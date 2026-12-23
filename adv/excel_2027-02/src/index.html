@@ -43,7 +43,7 @@ function content(t){const C=cols(t),Y=(p,r)=>Y0+(p*8+r)*RH;
  let cur=null;for(const e of TX)if(t>=e[3]-.12)cur=e;if(cur&&!(t>DATE[0]-.15&&t<TX[5][3]-.12)&&t<ARG){const s=typed(t,cur),sz=cur[0]<2?92:84,w=s?tw(s,sz):0,y=Y(cur[0],cur[1]),W1=Math.max(CW,w+44);c.strokeStyle=SEL;c.lineWidth=7;c.strokeRect(X0+2,y,W1,RH);c.fillStyle=SEL;c.fillRect(X0+W1-9,y+RH-11,22,22);caret(t,X0+26+w,y+18,RH-36)}
 }
 const cname=t=>{for(let i=TX.length-1;i>=0;i--)if(t>=TX[i][3]-.12)return i;return 0};
-function sheet(t){const s=scr(t),C=cols(t);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.save();c.beginPath();c.rect(X0,Y0,XR-X0,YB-Y0);c.clip();c.translate(0,-s);
+function sheet(t){const s=scr(t),C=cols(t);c.fillStyle='#fff';c.fillRect(0,-DY,W,VH);c.save();c.beginPath();c.rect(X0,Y0,XR-X0,YB-Y0);c.clip();c.translate(0,-s);
  const r0=Math.floor(s/RH);c.strokeStyle=GRID;c.lineWidth=2.5;c.beginPath();for(let r=r0;r<=r0+9;r++){c.moveTo(X0,Y0+r*RH);c.lineTo(XR,Y0+r*RH)}for(const[x]of C){c.moveTo(x,Y0+s);c.lineTo(x,YB+s)}c.stroke();
  // zakreślone fragmenty zakrywają siatkę
  content(t);c.restore();
@@ -51,16 +51,16 @@ function sheet(t){const s=scr(t),C=cols(t);c.fillStyle='#fff';c.fillRect(0,0,W,H
  c.fillStyle=HDR;c.fillRect(0,170,W,45);c.fillRect(0,170,X0,YB-170);C.forEach(([x,w],i)=>{if(x<XR)T('ABCDEFG'[i],x+w/2,203,28,'#5d6a60',{al:'center',w:600})});c.save();c.beginPath();c.rect(0,Y0,X0,YB-Y0);c.clip();for(let r=r0;r<=r0+9;r++)T(String(r+1),58,Y0+r*RH-s+65,28,'#5d6a60',{al:'center'});c.restore();
  c.strokeStyle='#b9c2b6';c.lineWidth=2.5;c.beginPath();c.moveTo(0,Y0);c.lineTo(W,Y0);c.moveTo(X0,170);c.lineTo(X0,YB);c.moveTo(0,YB);c.lineTo(W,YB);C.forEach(([x])=>{c.moveTo(x,170);c.lineTo(x,Y0)});c.stroke();
  // pasek pliku i formuły
- c.fillStyle='#0f3d1e';c.fillRect(0,0,W,106);T('faktury_FINAL_v7 (2).xlsx',540,79,36,'#fff',{al:'center',w:500});c.lineWidth=5;c.lineCap='round';c.strokeStyle='#fff';c.beginPath();c.moveTo(1002,56);c.lineTo(1024,78);c.moveTo(1024,56);c.lineTo(1002,78);c.stroke();
+ c.fillStyle='#0f3d1e';c.fillRect(0,-DY,W,106+DY);if(PION){c.fillStyle='#17532a';c.fillRect(0,22,W,84);['Plik','Narzędzia','Wstaw','Formuły','Dane'].forEach((s,i)=>T(s,[62,182,392,540,714][i],77,34,i==1?YEL:'#e6ffe9',{w:500}));c.save();c.translate(0,-95)}T('faktury_FINAL_v7 (2).xlsx',540,79,36,'#fff',{al:'center',w:500});c.lineWidth=5;c.lineCap='round';c.strokeStyle='#fff';c.beginPath();c.moveTo(1002,56);c.lineTo(1024,78);c.moveTo(1024,56);c.lineTo(1002,78);c.stroke();if(PION)c.restore();
  c.fillStyle='#fff';c.fillRect(0,106,W,64);const e=TX[cname(t)];let f=typed(t,e);if(t>=ARG)f='=ODPOWIEDZ("Powiedz coś.")';else if(t>=FLIP&&t<TX[5][3])f='2027-12-03';else if(t>=DATE[0]&&t<FLIP)f=DATE[2].slice(0,Math.floor((t-DATE[0])/DATE[1])+1);T('fx',58,149,32,'#8b958c',{al:'center',w:500});T(f,X0+20,149,33,'#000',{w:500});c.strokeStyle='#b9c2b6';c.lineWidth=2.5;c.beginPath();c.moveTo(X0,106);c.lineTo(X0,170);c.moveTo(0,170);c.lineTo(W,170);c.stroke();
  // zakładki
- c.fillStyle='#f8f7f1';c.fillRect(0,YB+1,W,300);let x=X0;['Styczeń','Luty','Luty (2)','Nie ruszać!'].forEach((n,i)=>{const w=tw(n,30)+48;c.fillStyle=i==1?'#fff':HDR;c.fillRect(x,YB+1,w,52);if(i==1){c.fillStyle=SEL;c.fillRect(x,YB+48,w,6)}T(n,x+24,YB+38,30,i==1?'#000':'#5d6a60');x+=w+6});
+ c.fillStyle='#f8f7f1';c.fillRect(0,YB+1,W,300+DY);let x=X0;['Styczeń','Luty','Luty (2)','Nie ruszać!'].forEach((n,i)=>{const w=tw(n,30)+48;c.fillStyle=i==1?'#fff':HDR;c.fillRect(x,YB+1,w,52);if(i==1){c.fillStyle=SEL;c.fillRect(x,YB+48,w,6)}T(n,x+24,YB+38,30,i==1?'#000':'#5d6a60');x+=w+6});
  files(t)}
 function win(x,y,w,h,name,k,r){if(k<=0)return;at(x,y,r,k,k,()=>{c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=26;c.shadowOffsetY=8;c.beginPath();c.roundRect(-w/2,-h/2,w,h,14);c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.shadowBlur=c.shadowOffsetY=0;c.save();c.clip();c.fillStyle='#0f3d1e';c.fillRect(-w/2,-h/2,w,74);T(name,-w/2+26,-h/2+50,37,'#fff',{w:500});c.strokeStyle=GRID;c.lineWidth=2.5;c.beginPath();for(let i=1;i<6;i++){c.moveTo(-w/2+i*w/6,-h/2+74);c.lineTo(-w/2+i*w/6,h/2)}for(let i=1;i<6;i++){c.moveTo(-w/2,-h/2+74+i*46);c.lineTo(w/2,-h/2+74+i*46)}c.stroke();c.restore();c.strokeStyle='#000';c.lineWidth=5;c.beginPath();c.roundRect(-w/2,-h/2,w,h,14);c.stroke()})}
 function files(t){if(t<FT[0]||t>PG[5]+.4)return;const o=inn(P(t,PG[5]-.15,.35));FILES.forEach((n,i)=>win(480+(i%2?70:0)+i*14+Math.sin(i*2.1)*20,505+i*88+o*1100,690,270,n,back(P(t,FT[i],.24),1.5),(rnd(i+2)-.5)*.07))}
 // okno „Zapisać zmiany?” i kursor
 const B1=[352,742],B2=[712,742];
-function dialog(t){if(t<DLG)return;const k=back(P(t,DLG,.3),1.4);c.globalAlpha=.42*P(t,DLG,.25);c.fillStyle='#07140c';c.fillRect(0,0,W,H);c.globalAlpha=1;const h1=pulse(t,19.05,.75)>0,h2=t>20.15,pr=pulse(t,CLK-.06,.16);
+function dialog(t){if(t<DLG)return;const k=back(P(t,DLG,.3),1.4);c.globalAlpha=.42*P(t,DLG,.25);c.fillStyle='#07140c';c.fillRect(0,-DY,W,VH);c.globalAlpha=1;const h1=pulse(t,19.05,.75)>0,h2=t>20.15,pr=pulse(t,CLK-.06,.16);
  at(540,640,0,k,k,()=>{c.translate(-540,-640);cut(130,440,820,400,34);c.fillStyle='#fff';c.fill();c.strokeStyle='#000';c.lineWidth=7;c.stroke();T('Zapisać zmiany',540,548,66,'#000',{al:'center'});T('w tym związku?',540,622,66,'#000',{al:'center'});
   const bt=([x,y],s,hv,w,p=0)=>at(x,y,0,1-.05*p,1-.05*p,()=>{cut(-w/2,-46,w,92,18);c.fillStyle=hv?YEL:'#fff';c.fill();c.strokeStyle='#000';c.lineWidth=6;c.stroke();T(s,0,15,42,'#000',{al:'center'})});bt(B1,'Zapisz',h1,270);bt(B2,'Nie zapisuj',h2,340,pr)});
  const a=io(P(t,DLG+.15,.5)),b=io(P(t,19.75,.5));let x=mix(mix(980,B1[0]+40,a),B2[0]+40,b)+Math.sin(t*22)*4*(t>19&&t<19.75?1:0),y=mix(mix(1180,B1[1]+14,a),B2[1]+14,b)-Math.sin(b*PI)*40;at(x,y,0,1.5*(1-.12*pr),undefined,()=>{const p=new Path2D('M0,0 L0,46 L11,36 L19,54 L28,50 L20,33 L35,33Z');c.fillStyle='#000';c.strokeStyle='#fff';c.lineWidth=5;c.lineJoin='round';c.stroke(p);c.fill(p)})}
@@ -73,7 +73,7 @@ function heart2(t){if(t<FIN)return;const b=1+.07*pulse((t-FIN-1)%1.05,0,.2)+.05*
 const KEYS=TX.filter(e=>e[3]>=0).map(e=>[e[3],e[2].length,e[4]]).concat([[DATE[0],4,DATE[1]]]);
 go(DUR,{PG,KEYS,BKS,BKD,BKN:TX[2][2].length,FLIP,SHR,FT,ARG,CRK,DLG,CLK,OFF,NEW,RT,FIN},t=>{
  const sk=pulse(t,FLIP,.2)*.5+pulse(t,ARG,.25)+pulse(t,CRK,.25);c.save();c.translate(sk*Math.sin(t*95)*6,sk*Math.cos(t*80)*4);
- if(t<OFF+.5){const a=inn(P(t,OFF,.24)),b=inn(P(t,OFF+.22,.2));if(a>0)bg(t);if(b<1)at(540,560,0,1-b,Math.max(.008,1-a),()=>{c.translate(-540,-560);sheet(t);dialog(t);if(a>0){c.globalAlpha=a;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1}})}else bg(t);
+ if(t<OFF+.5){const a=inn(P(t,OFF,.24)),b=inn(P(t,OFF+.22,.2));if(a>0)bg(t);if(b<1)at(540,560,0,1-b,Math.max(.008,1-a),()=>{c.translate(-540,-560);sheet(t);dialog(t);if(a>0){c.globalAlpha=a;c.fillStyle='#fff';c.fillRect(0,-DY,W,VH);c.globalAlpha=1}})}else bg(t);
  if(t>=NEW-.1){app(t);heart2(t);cap(t,NEW+.1,FIN-.2,'Mam kogoś.',[[['Faktury wpisuje za mnie.',NEW+.65]]]);cap(t,FIN+.5,99,'Doginvoice.',[[['Związek bez formuł.',FIN+1]]]);cta(t,FIN+1.4)}
  if(t<OFF||t>OFF+.24)logo();c.restore();frameEdge(sk*.6)});
 </script></body></html>

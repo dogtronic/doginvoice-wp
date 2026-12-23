@@ -1,6 +1,7 @@
 # Gra „Koniec miesiąca”: post wideo (czwartek, 22 kwietnia 2027)
 
 - Wideo: `gra_1080x1350.mp4` (z dźwiękiem, 4:5)
+- Stories i Reels: `gra_1080x1920.mp4` (z dźwiękiem, 9:16), okładka `okladka-stories.png`
 - Okładka: `okladka.png`
 - Źródła: `src/`, wspólne narzędzia w `../_wideo`
 

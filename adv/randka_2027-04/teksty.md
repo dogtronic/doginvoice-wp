@@ -1,6 +1,7 @@
 # Faktura szuka przelewu: post wideo (wtorek, 13 kwietnia 2027)
 
 - Wideo: `randka_1080x1350.mp4` (z dźwiękiem, 4:5)
+- Stories i Reels: `randka_1080x1920.mp4` (z dźwiękiem, 9:16), okładka `okladka-stories.png`
 - Okładka: `okladka.png`
 - Źródła: `src/`, wspólne narzędzia w `../_wideo`
 

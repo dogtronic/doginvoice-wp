@@ -2,8 +2,7 @@
 <canvas id="c" width="1080" height="1350"></canvas><script src="../../_wideo/borys.js"></script><script src="../../_wideo/lib.js"></script><script>
 // Pokaz mody „Kolekcja 2.0.6”: Borys na wybiegu w czterech rolach, wieszak z nowościami, ukłon
 const LK=[3,6,9,12],RACK=15.5,FIN=18.5,DUR=23.5,RED='#e8382f',OK='#2fae4b';let rola=0;
-// #pion: wersja 9:16 na Stories; treść mieści się w y 380–1570, resztę zasłania interfejs
-const PION=location.hash=='#pion',VH=PION?1920:1350,DY=PION?320:0,TR=175;if(PION)c.canvas.height=VH;
+const TR=175; // wysokość rampy ze światłami w wersji pionowej
 const ROLE=[['Administrator','Dokumenty',1,'Ustawienia',1],['Pracownik','Dokumenty',1,'Ustawienia',0],['Opiekun projektu','Swoje projekty',1,'Inne projekty',0],['Obserwator','Podgląd',1,'Zmiany',0]];
 const st=(p,f,w=1.3)=>{c.fillStyle=f;c.fill(p);c.lineWidth=w;c.stroke(p)};
 HAT=()=>{c.strokeStyle='#000';c.lineJoin=c.lineCap='round';
@@ -40,7 +39,7 @@ function finale(t){const u=t-FIN;if(u<0)return;const bow=pulse(u,1.45,.7);
  c.save();c.beginPath();c.rect(0,-DY,W,LY-4+DY);c.clip();for(let i=0;i<70;i++){const q=u-1.4-rnd(i)*1.5;if(q<0)continue;const y=-30-DY+q*(190+rnd(i+90)*170)*(PION?1.35:1);if(y>LY+20)continue;at(rnd(i+200)*W+Math.sin(q*3+i)*26,y,q*(2+rnd(i)*4),1,Math.cos(q*6+i),()=>{c.fillStyle=[YEL,'#fff','#2fae4b','#ffb951'][i%4];c.fillRect(-9,-14,18,28)})}c.restore();
  [195,425,655,885].forEach((x,i)=>{rola=i;front({x,s:2.75,hat:1,up:back(P(u,.25+i*.13,.42),1.1),hy:bow*9,head:Math.sin(t*2.2+i*.8)*.05*(1-bow),ear:.03*Math.sin(t*4+i)+bow*.12,hop:pulse(u,2.5+i*.16,.34)*36+pulse(u,4+i*.1,.3)*22,jaw:pulse(u,2.5+i*.16,.34)})});
  ROLE.forEach((r,i)=>chip([195,425,655,885][i],318,r[0],{sz:22,k:back(P(u,.75+i*.13,.3),1.6),fill:i%2?'#000':'#fff',col:i%2?'#fff':'#000',st:'#000'}));}
-go(DUR,{LK,RACK,FIN,FL:FL.map(f=>f[0])},t=>{const n=1-io(P(t,FIN-.1,.6));c.save();c.scale(1,VH/1350);bg(t,n);c.restore();c.save();c.translate(0,DY);beams(t,n);c.translate(0,-DY);rampa(t,n);c.translate(0,DY);
+go(DUR,{LK,RACK,FIN,FL:FL.map(f=>f[0])},t=>{const n=1-io(P(t,FIN-.1,.6));bg(t,n);beams(t,n);c.translate(0,-DY);rampa(t,n);c.translate(0,DY);
  const op=Math.max(io(P(t,2.55,.4))*(1-io(P(t,RACK-.1,.3))),0),so=1-inn(P(t,RACK-.3,.3));
  if(so>0){c.save();c.translate(0,-(1-so)*0);c.globalAlpha=so;stage(t,op);c.restore()}
  if(t<FIN+.2){c.save();c.globalAlpha=1-P(t,FIN-.2,.3);sign(t,'KOLEKCJA 2.0.6');c.restore()}
@@ -48,9 +47,8 @@ go(DUR,{LK,RACK,FIN,FL:FL.map(f=>f[0])},t=>{const n=1-io(P(t,FIN-.1,.6));c.save(
  LK.forEach((_,i)=>look(t,i));
  const po=1-inn(P(t,RACK-.35,.35));if(po>0){foto(132-(1-po)*320,-1,t,{name:'Prasa',amt:'foto',mus:1});foto(948+(1-po)*320,1,t,{name:'Moda',amt:'foto'})}
  rack(t);finale(t);line(1.06);
- c.translate(0,PION?22:0);
- cap(t,-1,2.6,'Kto w firmie co widzi?',[[['Zapraszamy na pokaz ról.',-1]]]);
+  cap(t,-1,2.6,'Kto w firmie co widzi?',[[['Zapraszamy na pokaz ról.',-1]]]);
  [['Administrator.','Widzi wszystko. Nosi koronę.'],['Pracownik.','Dokumenty tak, ustawienia nie.'],['Opiekun projektu.','Pilnuje tylko swoich projektów.'],['Obserwator.','Patrzy. Nie dotyka.']].forEach(([a,b],i)=>cap(t,LK[i]+.25,LK[i]+len(i)-.3,a,[[[b,LK[i]+1.05]]]));
  cap(t,RACK+.1,FIN-.3,'A do tego dodatki.',[[['Nowe opcje na Twojej fakturze.',RACK+.8]]]);
- cap(t,FIN+.2,99,'Każdemu jego rola.',[[['Nowe Doginvoice 2.0.6.',FIN+.9]]]);cta(t,FIN+1.8);logo();c.restore();frameEdge(0,VH)});
+ cap(t,FIN+.2,99,'Każdemu jego rola.',[[['Nowe Doginvoice 2.0.6.',FIN+.9]]]);cta(t,FIN+1.8);logo();frameEdge(0)});
 </script></body></html>

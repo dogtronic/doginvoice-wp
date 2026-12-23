@@ -23,7 +23,7 @@ for f,t,d,dn,m,h,w,l in A:
     n=f.split('_')[0]
     x=open(f+'/teksty.md',encoding='utf-8').read().split('LinkedIn)',1)[1]
     x=re.split(r'\n## ',x)[0].strip(); e=html.escape
-    s=f'<a class="btn alt" href="{n}-stories.mp4" download="doginvoice-{n}-stories.mp4">Pobierz na Stories (9:16)</a>' if os.path.exists(f'do-publikacji/{n}-stories.mp4') else ''
+    s=f'<a class="btn alt" href="{n}-stories.mp4" download="doginvoice-{n}-stories.mp4">Pobierz na Stories (9:16)</a><a class="btn alt" href="{n}-stories.png" download="doginvoice-{n}-stories-okladka.png">Okładka na Stories</a>' if os.path.exists(f'do-publikacji/{n}-stories.mp4') else ''
     nav+=f'<a href="#{n}"><img src="{n}.png" alt="" width="1080" height="1350"><b>{dn} {m}</b><span>{e(t)}</span></a>'
     sec+=f'''<section id="{n}">
 <video controls playsinline preload="none" poster="{n}.png" src="{n}.mp4" width="1080" height="1350" aria-label="{e(t)}"></video>

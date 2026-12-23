@@ -1,6 +1,7 @@
 # Rysunek kredkami: post wideo z opinią (18 lutego 2027)
 
 - Wideo: `kredki_1080x1350.mp4` (ok. 20 s, 4:5, z dźwiękiem)
+- Stories i Reels: `kredki_1080x1920.mp4` (z dźwiękiem, 9:16), okładka `okladka-stories.png`
 - Okładka: `okladka.png`
 - Źródła: `src/`, wspólne narzędzia w `../_wideo`
 
