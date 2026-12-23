@@ -1,0 +1,38 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>ASMR dla przedsiębiorców</title><link rel="stylesheet" href="../../_wideo/styl.css"></head><body>
+<canvas id="c" width="1080" height="1350"></canvas><script>window.LOGOW=new Image();LOGOW.src='../../../src/assets/images/logo-light.svg'</script><script src="../../_wideo/borys.js"></script><script src="../../_wideo/lib.js"></script><script>
+CAPC='#fff';
+// kroki: A lista ze statusami, B papiery do równa, C teczka, D sen
+const STEP=1.15,A0=1.0,NA=6,CLICK=Array.from({length:NA},(_,i)=>A0+i*STEP+.62),B=8.15,DROP=Array.from({length:9},(_,i)=>B+.35+i*.2),TAP=[B+2.75,B+3.5,B+4.25],C=13.35,LOCK=C+1.55,E=16.4,DUR=21.6;
+const NM=[['Kawiarnia Ziarno','615,00 zł'],['Studio Kwant','1 845,00 zł'],['Drukarnia','1 230,00 zł'],['Agencja Fala','2 460,00 zł'],['Biuro rachunkowe','738,00 zł'],['Meble Dąb','4 920,00 zł'],['Hurtownia Elektro','3 075,00 zł'],['Prąd','861,00 zł'],['Pracownia Lis','984,00 zł']];
+const soft=x=>x<=0?0:x>=1?1:x*x*x*(x*(6*x-15)+10);
+function back2(){c.fillStyle='#07140c';c.fillRect(0,0,W,H)}
+function bgd(t){back2();const g=c.createRadialGradient(540+Math.sin(t*.35)*60,430,0,540,430,820);g.addColorStop(0,'#1c4a2a');g.addColorStop(.45,'#11301b');g.addColorStop(1,'#07140c');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function list(t){const o=soft(P(t,B-.45,.55));if(o>=1)return;let s=1;for(let i=1;i<NA;i++)s+=soft(P(t,A0+i*STEP-.3,.78));
+ c.save();c.globalAlpha=1-o;c.beginPath();c.rect(0,40,W,700);c.clip();for(let i=0;i<NM.length;i++){const y=425+(i+1-s)*158-o*60;if(y<-90||y>920)continue;const d=Math.abs(y-425)/158,f=cl(1-d*.36),on=i<NA?soft(P(t,CLICK[i]-.05,.22)):0,near=cl(1-d);
+  at(540,y,0,.94+.08*near,undefined,()=>{c.globalAlpha=(1-o)*f*cl((y-70)/90)*cl((735-y)/130);c.beginPath();c.roundRect(-420,-64,840,128,16);c.fillStyle='#f8f7f1';c.fill();
+   T(NM[i][0],-380,-5,42,'#101a13');T(NM[i][1],-380,41,32,'#5d6a60',{w:500});
+   const r=i<NA?pulse(t,CLICK[i],.5):0,x=316;c.beginPath();c.roundRect(x-66,-36,132,72,36);const m=(a,b)=>Math.round(mix(a,b,on));c.fillStyle=`rgb(${m(205,79)},${m(210,209)},${m(204,95)})`;c.fill();
+   c.beginPath();c.arc(mix(x-30,x+30,on),0,28-2*r,0,7);c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=10;c.shadowOffsetY=3;c.fill();c.shadowColor='transparent';c.shadowBlur=c.shadowOffsetY=0;
+   if(on>0){c.globalAlpha*=on;T('Opłacona',x-90+14*(1-on),11,31,'#1f7a35',{al:'right'})}})}c.restore()}
+// kartki: nieporządek znika po trzech stuknięciach
+const messy=t=>1-.5*soft(P(t,TAP[0]-.03,.12))-.32*soft(P(t,TAP[1]-.03,.12))-.18*soft(P(t,TAP[2]-.03,.12));
+function sheets(t){if(t<DROP[0]-.4||t>E)return;const m=messy(t),o=soft(P(t,E-.55,.5)),lift=TAP.reduce((v,a)=>v+Math.sin(cl((t-a+.42)/.42)*PI)*(t<a?1:0)*22,0),j=TAP.reduce((v,a)=>v+(t>a?Math.exp(-(t-a)*16)*Math.sin((t-a)*70)*5:0),0);
+ const sh=soft(P(t,C-.35,.5));c.save();
+ DROP.forEach((a,i)=>{const k=soft(P(t,a-.34,.42));if(k<=0)return;const r=(rnd(i+21)-.5)*.62*m,dx=(rnd(i+5)-.5)*150*m,dy=(rnd(i+61)-.5)*86*m,x=540+dx+(1-k)*(i%2?-520:520),y=418+dy-i*2.4-lift+j-(1-k)*90;c.globalAlpha=cl(k*2);
+  at(x,y,r+(1-k)*(i%2?-.5:.5),1+(1-k)*.12,undefined,()=>{c.shadowColor='rgba(0,0,0,.32)';c.shadowBlur=18;c.shadowOffsetY=7;c.beginPath();c.roundRect(-205,-268,410,536,8);c.fillStyle=i%2?'#f1f0e8':'#fbfaf5';c.fill();c.shadowColor='transparent';c.shadowBlur=c.shadowOffsetY=0;
+   T('Faktura',-165,-196,40,'#101a13');c.fillStyle='#d5d8d0';for(const[yy,w]of[[-150,190],[-122,130],[-60,330],[-26,330],[8,330],[42,250]]){c.beginPath();c.roundRect(-165,yy,w,12,6);c.fill()}chip(100,205,'Opłacona',{fill:G,col:'#0b2a14',sz:28})})});c.globalAlpha=1;
+ // teczka: tylna okładka już pod spodem, przednia zamyka się od lewej
+ const cv=soft(P(t,C+.35,1.15));if(sh>0&&cv>0){c.save();c.translate(540-222,418);const sx=-Math.cos(cv*PI);if(sx>0||cv<.5){c.scale(sx||.001,1);const w=444;cut(0,-290,w,580,16);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=30;c.fillStyle=sx<0?'#2f9a41':G;c.fill();c.shadowColor='transparent';if(sx>0){c.globalAlpha=cl(sx*1.6-.4);T('Styczeń',44,-150,68,'#0b2a14');T('2027',44,-88,46,'#0b2a14',{w:500});const l=P(t,LOCK,.3);c.beginPath();c.roundRect(w-128,-34,84,68,12);c.fillStyle='#0b2a14';c.fill();c.strokeStyle='#0b2a14';c.lineWidth=11;const u=(1-soft(l))*18;c.beginPath();c.arc(w-86,-44-u,24,PI,0);c.lineTo(w-62,-30-u*.4);c.moveTo(w-110,-44-u);c.lineTo(w-110,-30);c.stroke();if(l>0){c.globalAlpha=pulse(t,LOCK,.6);c.strokeStyle='#f8f7f1';c.lineWidth=4;c.beginPath();c.arc(w-86,-10,60+l*40,0,7);c.stroke()}}}c.restore()}
+ c.restore();if(o>0){c.globalAlpha=o;bgd(t);c.globalAlpha=1}}
+function sleep(t){const k=soft(P(t,E,.9));if(k<=0)return;c.save();moon(t,1);c.globalAlpha=1;const br=Math.sin((t-E)*1.55);c.strokeStyle='#e9efe6';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(130,LY);c.lineTo(950,LY);c.stroke();
+ front({x:540,s:4.4,up:1,hop:0,head:.1+br*.012,hy:7+br*.7,ear:-.05,jaw:0,sq:.035-br*.009});c.strokeStyle='#e9efe6';
+ for(let i=0;i<3;i++){const u=((t-E)*.33+i/3)%1;c.globalAlpha=Math.sin(u*PI)*cl((t-E-.5)*1.5);at(690+u*120+Math.sin(u*7)*12,330-u*190,.1+u*.2,1,1,()=>T('z',0,0,38+u*44,'#fff',{w:700}))}c.restore();if(k<1){c.globalAlpha=1-k;bgd(t);c.globalAlpha=1}}
+function phones(x,y,k){if(k<=0)return;c.save();c.globalAlpha=k*.8;const s='Najlepiej w słuchawkach',w=tw(s,31,500);T(s,x-w/2+26,y+11,31,'#fff',{w:500});const X=x-w/2-14;c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';c.beginPath();c.arc(X,y+2,15,PI,0);c.stroke();c.fillStyle='#fff';for(const d of[-15,15]){c.beginPath();c.roundRect(X+d-5,y+1,10,17,4);c.fill()}c.restore()}
+go(DUR,{STEP,A0,NA,CLICK,B,DROP,TAP,C,LOCK,E},t=>{bgd(t);list(t);sheets(t);sleep(t);
+ cap(t,-1,A0+NA*STEP*.5-.1,'ASMR',[[['dla przedsiębiorców.',-1]]]);phones(540,1062,1-soft(P(t,A0+NA*STEP*.5-.3,.4)));
+ cap(t,A0+NA*STEP*.5+.2,B-.35,'Klik.',[[['Kolejna opłacona.',A0+NA*STEP*.5+.6]]]);
+ cap(t,B+.1,C-.3,'Papiery',[[['równo co do milimetra.',TAP[0]]]]);
+ cap(t,C+.05,E-.4,'Styczeń zamknięty.',[[['Bez szukania faktur.',LOCK+.1]]]);
+ cap(t,E+.35,99,'Ciii. Borys śpi.',[[['Faktur pilnuje Doginvoice.',E+1.0]]]);
+ cta(t,E+1.9,{fill:G,col:'#0b2a14'});c.drawImage(LOGOW,428,1189,212,35.3);frameEdge(0)});
+</script></body></html>

@@ -1,0 +1,38 @@
+# Filmy Doginvoice: jak je budować
+
+Każdy film to jeden plik `adv/<folder>/src/index.html` (animacja na canvasie, 1080×1350, 60 kl./s) i `src/nuty.js` (dźwięk syntezowany w kodzie, bez licencji). Tekst posta jest w `teksty.md`.
+
+## Przygotowanie komputera (raz)
+
+Potrzebne: Google Chrome, Node 20.11 lub nowszy, ffmpeg, Python 3.
+
+```bash
+cd adv/_wideo && npm install
+```
+
+Chrome w nietypowym miejscu: ustaw zmienną `CHROME` ze ścieżką do programu.
+
+## Praca nad filmem
+
+Wszystkie polecenia uruchamiaj w katalogu `adv/`.
+
+- **Podgląd na żywo:** otwórz `<folder>/src/index.html` w Chrome. Animacja leci w pętli, bez dźwięku.
+- **Wybrane klatki:** `OUT=/tmp/klatki node _wideo/render.mjs gra_2027-04 0 5.3 12` (sekundy), powstają pliki PNG.
+- **Cały film z dźwiękiem:** `_wideo/film.sh gra_2027-04`, około 1–2 minut.
+- **Strona dla marketingu:** skopiuj film i okładkę do `do-publikacji/<nazwa>.mp4` i `.png`, dopisz post do listy `A` w `_wideo/strona.py` i uruchom `python3 _wideo/strona.py`.
+- **GIF do maila 2.0.6:** `_wideo/gif-borys-role.sh`.
+
+Gotowe filmy i okładki leżą w `do-publikacji/`. W folderach filmów nie ma w repozytorium plików MP4, WAV ani `okladka.png`.
+
+`wigilia_2026-12` to pierwszy film i ma własny dźwięk (`src/sfx.mjs`) i kopię Borysa. `film.sh` działa z nim tak samo.
+
+## Pliki
+
+- `lib.js`: wspólne rysowanie: tło `bg`, podpisy `cap`, przycisk `cta`, Borys `front` (nakrycie głowy w `HAT`), faktura-postać `pap`, dymek `say`, etykieta `chip`, start `go(DUR, znaczniki, rysuj)`.
+- `borys.js`: oryginalny rysunek Borysa. Używamy tylko jego, nie rysujemy psa od nowa.
+- `dzwiek.mjs`: instrumenty i efekty dla `nuty.js`. Czasy scen są w `M`.
+- `render.mjs`: klatki i MP4.
+
+## Styl
+
+Czarna ramka ze ściętym rogiem, zielono-kremowy gradient, Inter SemiBold, czarny nagłówek i druga linia na żółtym tle (#ffed00), małe logo na dole, na końcu „Załóż darmowe konto”. Każdy film pokazuje jedną prawdziwą funkcję.

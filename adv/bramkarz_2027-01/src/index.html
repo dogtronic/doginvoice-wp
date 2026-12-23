@@ -1,0 +1,39 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Doginvoice wideo</title><link rel="stylesheet" href="../../_wideo/styl.css"></head><body>
+<canvas id="c" width="1080" height="1350"></canvas><script src="../../_wideo/borys.js"></script><script src="../../_wideo/lib.js"></script><script>
+// Bramkarz: Borys na bramce klubu „Koszty”, faktury w kolejce
+const E0=4.25,E1=6.55,ASK=7.35,K1=10.1,BACK=11.35,K2=14.35,END=15.7,DUR=20.4,BARKS=[K1-.12,K2-.12],RED='#e8382f';
+const DX=880,Q=[345,180,15];
+HAT=k=>{c.fillStyle='#000';for(const x of [27,46]){c.beginPath();c.roundRect(x,14.5,15.5,11.5,[2,2,6,6]);c.fill()}c.fillRect(40,15.5,8,2.6);c.strokeStyle='#fff';c.lineWidth=1.3;c.lineCap='round';for(const x of [30.5,49.5]){c.beginPath();c.moveTo(x,22);c.lineTo(x+4,17.5);c.stroke()}};
+BODY=()=>{at(43.5,62,0,1,1,()=>{c.fillStyle='#000';c.beginPath();c.moveTo(0,0);c.lineTo(-10,-5.5);c.lineTo(-10,5.5);c.closePath();c.moveTo(0,0);c.lineTo(10,-5.5);c.lineTo(10,5.5);c.closePath();c.fill();c.beginPath();c.arc(0,0,2.6,0,7);c.fill()})};
+function pap(x,y,o={}){const{name,amt,ph=0,r=0,mus,sh,s=1,al=1,look=1,stamp}=o;c.save();c.globalAlpha=al;at(x,y,r,s,s,()=>{c.lineCap=c.lineJoin='round';c.strokeStyle='#000';c.lineWidth=9;for(const q of[-1,1]){const a=Math.sin(ph+(q>0?PI:0));c.beginPath();c.moveTo(q*30,-38);c.lineTo(q*30+a*20,-4-Math.max(0,Math.cos(ph+(q>0?PI:0)))*10);c.lineTo(q*30+a*20+13,-4-Math.max(0,Math.cos(ph+(q>0?PI:0)))*10);c.stroke()}
+ c.translate(0,-Math.abs(Math.sin(ph))*7);const p=new Path2D('M-78,-246 L44,-246 L78,-212 L78,-36 L-78,-36Z');c.fillStyle='#fff';c.fill(p);c.lineWidth=7;c.stroke(p);c.beginPath();c.moveTo(44,-246);c.lineTo(44,-212);c.lineTo(78,-212);c.stroke();
+ if(sh){c.fillStyle='#ffb951';c.beginPath();c.roundRect(-58,-206,50,32,8);c.roundRect(4,-206,50,32,8);c.fill();c.lineWidth=5;c.stroke();c.beginPath();c.moveTo(-8,-196);c.lineTo(4,-196);c.stroke()}else for(const q of[-26,26]){c.fillStyle='#fff';c.beginPath();c.arc(q,-186,15,0,7);c.fill();c.lineWidth=5;c.stroke();c.fillStyle='#000';c.beginPath();c.arc(q+5*look,-184,6.5,0,7);c.fill()}
+ c.lineWidth=5;c.beginPath();if(sh||mus){c.moveTo(-12,-148);c.lineTo(14,-150)}else c.arc(0,-160,14,.3,PI-.3);c.stroke();
+ if(mus){c.fillStyle='#000';c.beginPath();c.moveTo(0,-166);c.bezierCurveTo(14,-182,34,-172,48,-156);c.bezierCurveTo(30,-150,12,-150,0,-158);c.bezierCurveTo(-12,-150,-30,-150,-48,-156);c.bezierCurveTo(-34,-172,-14,-182,0,-166);c.fill()}
+ const z=Math.min(29,130/tw(name,100)*100);T(name,0,-102,z,'#000',{al:'center',w:700});T(amt,0,-66,24,'#5d6a60',{al:'center'});
+ if(stamp>0)at(0,-130,-.25,stamp,stamp,()=>{c.strokeStyle=RED;c.lineWidth=6;c.beginPath();c.roundRect(-92,-27,184,54,6);c.fillStyle='rgba(255,255,255,.9)';c.fill();c.stroke();T('ODRZUCONA',0,11,29,RED,{al:'center',w:700})})});c.restore()}
+function door(t){const op=Math.max(...[E0,E1].map(a=>io(P(t,a-.1,.35))-io(P(t,a+1.15,.35))),t>END?io(P(t,END+.2,.4)):0);c.fillStyle='#000';c.beginPath();c.roundRect(DX-118,286,236,454,8);c.fill();const g=c.createLinearGradient(0,300,0,740);g.addColorStop(0,'#fff6b0');g.addColorStop(1,'#ffb951');c.fillStyle=g;c.fillRect(DX-102,302,204,438);
+ for(const q of[-1,1]){const w=102*(1-op*.82);c.fillStyle='#20552f';c.fillRect(q<0?DX-102:DX+102-w,302,w,438);c.strokeStyle='#000';c.lineWidth=6;c.strokeRect(q<0?DX-102:DX+102-w,302,w,438);if(op<.4){c.fillStyle=YEL;c.beginPath();c.arc(DX+q*18,530,8,0,7);c.fill()}}
+ const f=rnd(Math.floor(t*14))>.93?.45:1,b=.75+.25*Math.sin(t*6);c.save();c.globalAlpha=f;c.shadowColor='#ff5fa8';c.shadowBlur=34*b;c.strokeStyle='#ff8cc3';c.lineWidth=6;c.beginPath();c.roundRect(DX-128,176,256,88,16);c.stroke();T('KOSZTY',DX,238,56,'#ffd3e7',{al:'center',w:700});c.restore()}
+function list(t){const k=1-inn(P(t,END-.2,.3));if(k<=0)return;at(222-(1-k)*500,230,-.035,1,1,()=>{box(-142,-150,284,290,10,'#fff','#000',6);c.fillStyle=YEL;c.fillRect(-112,-114,224,24);T('Lista gości',0,-92,42,'#000',{al:'center',w:700});[['Prąd',E0-.45],['Drukarnia',E1-.45],['Czynsz',99]].forEach(([n,a],i)=>{const y=-26+i*58;T(n,-108,y,38,'#000');const q=P(t,a,.25);if(q>0){c.strokeStyle='#2fae4b';c.lineWidth=9;c.lineCap=c.lineJoin='round';const u=cl(q*2.5),v=cl((q-.4)/.6);c.beginPath();c.moveTo(78,y-14);c.lineTo(78+12*u,y-14+13*u);if(v>0)c.lineTo(90+26*v,y-1-32*v);c.stroke()}})})}
+const go1=(t,a)=>{const k=P(t,a,1.15);return{k,x:mix(Q[0],DX,io(k)*.5+k*.5)}};
+function kick(t,a,o){const u=t-a;if(u<=0)return pap(o.x,LY,o);const x=o.x-u*760,y=LY-u*980+u*u*620;if(u<1.5)pap(x,y-0,{...o,r:-u*7,stamp:1})}
+function inv(t,front){const s1=io(P(t,E0+.1,.6)),s2=io(P(t,E1+.1,.6));
+ const list=[()=>{const g=go1(t,E0);if((g.k>.12)!==front&&g.k<1)pap(g.x,LY,{name:'Prąd',amt:'861,00 zł',ph:g.k>0?g.x*.06:Math.sin(t*3)*.08,al:1-inn(P(g.k,.86,.14)),s:1-.12*g.k})},
+ ()=>{const g=go1(t,E1),x=g.k>0?g.x:mix(Q[1],Q[0],s1);if((g.k>.12)!==front&&g.k<1)pap(x,LY,{name:'Drukarnia',amt:'1 230,00 zł',ph:(g.k>0||(s1>0&&s1<1))?x*.06:0,al:1-inn(P(g.k,.86,.14)),s:1-.12*g.k})},
+ ()=>{if(!front)return;const x=mix(mix(Q[2],Q[1],s1),Q[0],s2),m=(s1>0&&s1<1)||(s2>0&&s2<1);if(t<K1+1.5)kick(t,K1,{x,name:'Malediwy',amt:'18 900,00 zł',sh:1,ph:m?x*.06:0,stamp:back(P(t,K1-.35,.2))*(t>K1-.35?1:0)});else 0;
+  if(t>BACK){const y=mix(-120,Q[0],io(P(t,BACK,1.1)));kick(t,K2,{x:y,name:'Szkolenie',amt:'18 900,00 zł',mus:1,ph:t<BACK+1.1?y*.06:0,look:1,stamp:t>K2-.35?back(P(t,K2-.35,.2)):0})}}];
+ [2,1,0].forEach(i=>list[i]())}
+function beams(t){const o=1-P(t,END,.5)*.3;c.save();c.beginPath();c.rect(0,0,W,LY);c.clip();[['#ff8cc3',.7,0],['#4FD15F',.55,2],['#ffed00',.62,4]].forEach(([col,v,p])=>{const q=Math.sin(t*v+p)*.55;c.save();c.translate(540+Math.sin(p)*250,-40);c.rotate(q);const g=c.createLinearGradient(0,0,0,820);g.addColorStop(0,col);g.addColorStop(1,'transparent');c.globalAlpha=.2*o;c.fillStyle=g;c.beginPath();c.moveTo(-10,0);c.lineTo(10,0);c.lineTo(130,820);c.lineTo(-130,820);c.closePath();c.fill();c.restore()});c.restore()}
+go(DUR,{E0,E1,ASK,K1,BACK,K2,END,BARKS},t=>{bg(t,1);const b=Math.max(...BARKS.map(a=>pulse(t,a,.3)));c.save();c.translate(b*Math.sin(t*95)*7,b*Math.cos(t*80)*5);beams(t);door(t);c.fillStyle='#b51f18';c.fillRect(130,LY-5,820,20);inv(t,false);
+ const nod=Math.max(pulse(t,E0-.45,.4),pulse(t,E1-.45,.4)),lk=(t>ASK&&t<K1-.3?1:0)*Math.min(1,(t-ASK)*4)+(t>BACK+1.1&&t<K2-.3?Math.min(1,(t-BACK-1.1)*4):0),beat=Math.abs(Math.sin(t*PI*2))**3*3;
+ front({x:610,s:3.6,hop:b*34+(t>END+.6?pulse(t,END+1.2,.34)*40:0),head:lk*-.09-b*.1+Math.sin(t*2)*.015,hy:nod*7+beat*.35-b,ear:b*.2,jaw:b,sq:beat*.004,hat:1});
+ inv(t,true);list(t);line();
+ for(const a of BARKS)say(t,a,a+1.1,560,215,[a==BARKS[0]?'Nie ma na liście!':'Wąs też nie!'],{sz:39,w:700,tip:[600,300],r:-.02});
+ cap(t,-1,3.35,'W KSeF fakturę',[[['wystawi Ci każdy, kto zna Twój NIP.',-1]]]);
+ cap(t,3.6,E0+1.3,'Prąd?',[[['Wchodzi.',E0-.3]]]);
+ cap(t,E0+1.6,ASK-.3,'Drukarnia?',[[['Zapraszam.',E1-.25]]]);
+ cap(t,ASK,BACK-.15,'Szkolenie na Malediwach?',[[['Nikt tego nie zamawiał.',ASK+.75]]]);
+ cap(t,BACK+.3,END-.2,'A to kto?',[[['Ta sama faktura. Z wąsem.',BACK+1.3]]]);
+ cap(t,END+.1,99,'Błędną fakturę odrzucisz,',[[['zanim trafi do kosztów.',END+.7]]]);cta(t,END+1.3);logo();c.restore();frameEdge(b)});
+</script></body></html>

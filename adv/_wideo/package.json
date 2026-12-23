@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Narzędzia do filmów Doginvoice",
+  "dependencies": { "puppeteer-core": "25.19.0" }
+}
