@@ -21,6 +21,7 @@ Wszystkie polecenia uruchamiaj w katalogu `adv/`.
 - **Cały film z dźwiękiem:** `_wideo/film.sh gra_2027-04`, około 1–2 minut.
 - **Strona dla marketingu:** skopiuj film i okładkę do `do-publikacji/<nazwa>.mp4` i `.png`, dopisz post do listy `A` w `_wideo/strona.py` i uruchom `python3 _wideo/strona.py`.
 - **GIF do maila 2.0.6:** `_wideo/gif-borys-role.sh`.
+- **GIF do maila z nagraniem webinaru:** `_wideo/gif-borys-webinar.sh`.
 
 Gotowe filmy i okładki leżą w `do-publikacji/`. W folderach filmów nie ma w repozytorium plików MP4, WAV ani `okladka.png`.
 
