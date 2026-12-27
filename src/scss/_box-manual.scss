@@ -1,0 +1,686 @@
+@use "variables" as *;
+
+// Instrukcja Doginvoice Box (page-doginvoice-box-instrukcja.php,
+// template-parts/box-manual/*). Stopka i tło strony pochodzą
+// z body.page-text (_text-page.scss).
+
+$manual-line: #e4e2d8;
+$manual-text: 70ch;
+
+@mixin manual-cut($size: 20px) {
+  clip-path: polygon(
+    $size 0%,
+    100% 0,
+    100% calc(100% - #{$size}),
+    calc(100% - #{$size}) 100%,
+    0 100%,
+    0% $size
+  );
+}
+
+// Pasek przedsprzedaży: instrukcja jest bez cen, jak pozostałe strony Boxa.
+body.has-box-bar.page-template-page-doginvoice-box-instrukcja {
+  --box-bar-h: 0px;
+
+  .box-bar {
+    display: none;
+  }
+}
+
+.box-manual {
+  width: 100%;
+  padding: 0 $spacing-xs $spacing-lg;
+  margin-top: 150px;
+
+  @media #{$min-md} {
+    padding: 0 $spacing-md $spacing-xl;
+  }
+
+  @media #{$min-lg} {
+    margin-top: 170px;
+    padding: 0 $spacing-lg $spacing-xl;
+  }
+
+  @media #{$min-xl} {
+    margin-top: 200px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// ===== Hero =====
+.box-manual-hero {
+  display: grid;
+  gap: $spacing-md;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto $spacing-lg;
+
+  @media #{$min-lg} {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: $spacing-lg;
+  }
+
+  &-title {
+    margin: $spacing-sm 0;
+    text-wrap: balance;
+
+    @media #{$min-lg} and #{$max-xxl} {
+      font-size: 56px;
+    }
+  }
+
+  &-lead {
+    max-width: 32em;
+    color: $color-grey;
+  }
+
+  &-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: $spacing-md;
+  }
+}
+
+// ===== Układ: spis treści + treść =====
+.box-manual-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+
+  @media #{$min-lg} {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: $spacing-lg;
+    align-items: start;
+  }
+}
+
+.box-manual-toc {
+  @media #{$max-lg} {
+    // Otwarta lista leży nad treścią: jej zwinięcie po wyborze sekcji nie
+    // przesuwa strony w trakcie przewijania.
+    position: relative;
+    z-index: 5;
+  }
+
+  &-label {
+    color: $color-dark;
+    font-weight: $fw-medium;
+    font-size: var(--fs-body-lg);
+    line-height: 1.2;
+  }
+
+  &-list {
+    display: flex;
+    flex-direction: column;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: manual-toc;
+
+    li {
+      counter-increment: manual-toc;
+    }
+  }
+
+  // .blog-toc a (_blog.scss) ma mniejszy tekst; ten sam selektor + klasa.
+  &.blog-toc a {
+    display: flex;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+
+    &::before {
+      content: counter(manual-toc) ".";
+      flex: 0 0 2em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media #{$min-lg} {
+      padding: 6px 0;
+      font-size: 15px;
+    }
+
+    &.is-active {
+      color: $color-dark;
+      font-weight: $fw-medium;
+
+      &::before {
+        color: $color-dark-green;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-dark;
+      outline-offset: 2px;
+    }
+  }
+
+  &-mobile {
+    @media #{$min-lg} {
+      display: none;
+    }
+
+    &.blog-toc-panel {
+      padding: 0;
+      clip-path: none;
+      border: 1px solid $manual-line;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: $spacing-xs 20px;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "";
+        width: 9px;
+        height: 9px;
+        margin: -4px 4px 0 0;
+        border: solid $color-dark;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &[open] summary::after {
+      margin-top: 4px;
+      transform: rotate(-135deg);
+    }
+
+    .box-manual-toc-list {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      margin: 0;
+      padding: 0 20px 12px;
+      background: $color-white;
+      border: 1px solid $manual-line;
+      border-top: 0;
+      box-shadow: 0 16px 32px rgba(23, 23, 23, 0.12);
+    }
+  }
+
+  &-desktop {
+    display: none;
+
+    @media #{$min-lg} {
+      display: block;
+    }
+  }
+}
+
+// ===== Treść =====
+.box-manual-content {
+  min-width: 0;
+  color: $color-grey;
+  font-size: 16px;
+  line-height: 1.65;
+
+  strong {
+    color: $color-dark;
+    font-weight: $fw-semibold;
+  }
+
+  p,
+  ul:not([class*="gestures"]),
+  ol {
+    max-width: $manual-text;
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
+
+  h3 {
+    color: $color-dark;
+    font-weight: $fw-medium;
+    font-size: var(--fs-h4);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  h3 + * {
+    margin-top: $spacing-xs;
+  }
+
+  a:not(.btn) {
+    display: inline;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  // Lista „Przygotuj”: znaczniki jak w reszcie strony, tekst jak w instrukcji.
+  .standard-list li {
+    font-size: inherit;
+  }
+}
+
+.box-manual-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $manual-line;
+  scroll-margin-top: 110px;
+
+  @media #{$min-xl} {
+    scroll-margin-top: 150px;
+  }
+
+  @media #{$min-lg} {
+    margin-bottom: $spacing-xl;
+    padding-bottom: $spacing-xl;
+  }
+
+  // odstęp między elementami daje gap, nie marginesy
+  > * + * {
+    margin-top: 0 !important;
+  }
+
+  > h3:not(:nth-child(2)),
+  > .box-manual-row:not(:nth-child(2)) {
+    padding-top: $spacing-sm;
+  }
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+
+  &-title {
+    color: $color-dark;
+    text-wrap: balance;
+
+    @media #{$min-lg} {
+      font-size: 44px;
+    }
+  }
+}
+
+.box-manual-card {
+  padding: $spacing-sm 20px;
+  background: $color-white;
+  @include manual-cut;
+
+  @media #{$min-md} {
+    padding: $spacing-md;
+  }
+}
+
+.box-manual-note {
+  padding: $spacing-xs 20px;
+  background: $color-mint;
+  color: $color-dark;
+  @include manual-cut(12px);
+
+  p + &,
+  ol + & {
+    margin-top: $spacing-xs !important;
+  }
+}
+
+// ===== Listy =====
+.box-manual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 1.4em;
+
+  li::marker {
+    color: $color-dark;
+    font-weight: $fw-medium;
+  }
+
+  &--dots {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  p + & {
+    margin-top: 12px;
+  }
+}
+
+// Lista z numerami jak na rysunkach obok.
+.box-manual-legend {
+  display: grid;
+  gap: $spacing-xs;
+  align-content: start;
+  padding: 0;
+  list-style: none;
+  counter-reset: manual-legend;
+
+  li {
+    position: relative;
+    padding-left: 40px;
+    counter-increment: manual-legend;
+
+    &::before {
+      content: counter(manual-legend);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: $color-dark;
+      color: $color-white;
+      font-weight: $fw-semibold;
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+  }
+
+  &--columns {
+    margin-top: $spacing-md;
+
+    // na rysunkach budowy numery są zielone
+    li::before {
+      background: $color-green;
+      color: $color-dark;
+    }
+
+    @media #{$min-md} {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-xs $spacing-md;
+    }
+  }
+
+  .box-manual-content &--columns {
+    max-width: none;
+  }
+}
+
+// ===== Grafiki =====
+.box-manual-screen {
+  width: 100%;
+  max-width: 560px;
+
+  img {
+    border: 1px solid $manual-line;
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+.box-manual-phone {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+// Dwie grafiki: obok siebie, na telefonie jedna pod drugą.
+.box-manual-pair {
+  display: grid;
+  gap: $spacing-sm;
+  align-items: start;
+
+  @media #{$min-md} {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &--phone {
+    @media #{$min-md} {
+      grid-template-columns: minmax(0, 1fr) 240px;
+    }
+  }
+
+  .box-manual-step > & {
+    margin-top: $spacing-sm;
+  }
+}
+
+// Tekst i jedna grafika obok niego.
+.box-manual-row {
+  display: grid;
+  gap: $spacing-sm;
+  align-items: start;
+
+  @media #{$min-xl} {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: $spacing-md 40px;
+  }
+
+  &--media-first {
+    @media #{$min-xl} {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+
+// ===== Kroki pierwszego uruchomienia =====
+.box-manual-steps {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.box-manual-step {
+  &-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &-number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: $color-green;
+    color: $color-dark;
+    font-family: $ff-special;
+    font-weight: $fw-medium;
+    font-size: 30px;
+    line-height: 1;
+    @include manual-cut(10px);
+
+    @media #{$min-md} {
+      width: 72px;
+      height: 72px;
+      font-size: 40px;
+    }
+  }
+
+  .box-manual-content &-title + * {
+    margin-top: $spacing-sm;
+  }
+
+  .box-manual-list + p {
+    margin-top: $spacing-xs;
+  }
+}
+
+// ===== Gesty =====
+.box-manual-gestures {
+  display: grid;
+  gap: $spacing-xs;
+  list-style: none;
+
+  @media #{$min-xl} {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-sm;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: $spacing-xs;
+    align-items: center;
+
+    @media #{$min-xl} {
+      grid-template-columns: 1fr;
+      align-content: start;
+      padding: $spacing-sm;
+    }
+  }
+
+  img {
+    width: 140px;
+  }
+}
+
+// ===== Kolory =====
+.box-manual-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 50%;
+  vertical-align: -1px;
+
+  &--green {
+    background: $color-green;
+  }
+
+  &--orange {
+    background: #f59e0b;
+  }
+
+  &--red {
+    background: #dc2626;
+  }
+
+  &--blue {
+    background: #2563eb;
+  }
+
+  &--grey {
+    background: #8a8f8a;
+  }
+
+  &--off {
+    border: 2px solid #8a8f8a;
+  }
+}
+
+.box-manual-table {
+  width: 100%;
+  margin-top: $spacing-sm;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 14px 0;
+    border-bottom: 1px solid $manual-line;
+    vertical-align: top;
+  }
+
+  th {
+    padding-right: $spacing-xs;
+    color: $color-dark;
+    font-weight: $fw-semibold;
+  }
+
+  th:first-child {
+    width: 46%;
+
+    @media #{$min-md} {
+      width: 36%;
+    }
+  }
+
+  tbody th {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .box-manual-dot {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    margin: 0;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+// ===== Pytania =====
+.box-manual-qa {
+  &-item {
+    border-bottom: 1px solid $manual-line;
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing-xs;
+      padding: 18px 0;
+      color: $color-dark;
+      font-weight: $fw-medium;
+      font-size: var(--fs-body-lg);
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "";
+        flex: none;
+        width: 34px;
+        height: 34px;
+        background: $color-white
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M6 1.5V10.5M1.5 6H10.5' stroke='%23171717' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E")
+          center / 16px no-repeat;
+        @include manual-cut(6px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-dark;
+        outline-offset: 2px;
+      }
+    }
+
+    &[open] summary::after {
+      background-color: $color-green;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M1.5 6H10.5' stroke='%23171717' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+    }
+
+    p {
+      padding: 0 $spacing-md 20px 0;
+    }
+  }
+}
+
+// ===== Kontakt =====
+.box-manual-contact {
+  h2 {
+    color: $color-dark;
+  }
+
+  p {
+    margin: 12px 0 $spacing-sm;
+  }
+}
+
+.box-manual-content .box-manual-small {
+  margin-top: $spacing-sm;
+  font-size: 14px;
+}

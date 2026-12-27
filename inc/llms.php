@@ -71,6 +71,7 @@ function doginvoice_llms_txt() {
 	$home    = home_url( '/' );
 	$pricing = doginvoice_subpage_url( 'template-pricing.php' );
 	$integr  = doginvoice_subpage_url( 'template-integrations.php' );
+	$manual  = doginvoice_subpage_url( 'page-doginvoice-box-instrukcja.php' );
 
 	$lines = array(
 		'# Doginvoice',
@@ -141,6 +142,7 @@ function doginvoice_llms_txt() {
 			'- [Blog](' . doginvoice_blog_url() . '): poradniki o KSeF, fakturach i płatnościach',
 			'- [Słowniczek KSeF](' . doginvoice_glossary_url() . '): definicje pojęć: numer KSeF, token, UPO, FA(3), tryb offline24 i inne',
 			'- [Doginvoice Box](' . home_url( '/box/' ) . '): mały ekran na biurko pokazujący finanse firmy na żywo',
+			$manual ? '- [Instrukcja Doginvoice Box](' . $manual . '): podłączenie, obsługa, kolory diody i rozwiązywanie problemów' : null,
 			'- [Program partnerski](' . home_url( '/zostan-partnerem/' ) . '): prowizja za polecenie Doginvoice',
 			'- [Ostatnie zmiany](' . home_url( '/changelog/' ) . '): nowe funkcje w aplikacji',
 			'- [Kontakt](' . home_url( '/kontakt/' ) . ')',
@@ -170,6 +172,14 @@ function doginvoice_llms_txt() {
 			$lines[] = '- [' . wp_strip_all_tags( get_the_title( $post ) ) . '](' . get_permalink( $post ) . ')';
 		}
 	}
+
+	// null to pominięta linia (podstrona, której jeszcze nie ma).
+	$lines = array_filter(
+		$lines,
+		static function ( $line ) {
+			return null !== $line;
+		}
+	);
 
 	return implode( "\n", $lines ) . "\n";
 }

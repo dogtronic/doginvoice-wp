@@ -183,6 +183,7 @@ require get_template_directory() . '/inc/changelog.php';
  * Doginvoice Box: Open Graph landing page'a urządzenia.
  */
 require get_template_directory() . '/inc/box.php';
+require get_template_directory() . '/inc/box-manual.php';
 
 /**
  * Landingi kampanii reklamowych: typ treści „Landingi” i pola ACF.
@@ -780,7 +781,7 @@ function doginvoice_hide_default_page_editor() {
 
 	$template = get_page_template_slug( $post_id );
 
-	if ( '' === $template || 'default' === $template || 'template-blog.php' === $template || 'template-contact.php' === $template || 'template-changelog.php' === $template || 'template-pricing.php' === $template || 'template-integrations.php' === $template || 'template-faq.php' === $template ) {
+	if ( '' === $template || 'default' === $template || 'template-blog.php' === $template || 'template-contact.php' === $template || 'template-changelog.php' === $template || 'template-pricing.php' === $template || 'template-integrations.php' === $template || 'template-faq.php' === $template || 'page-doginvoice-box-instrukcja.php' === $template ) {
 		remove_post_type_support( 'page', 'editor' );
 	}
 }

@@ -30,6 +30,9 @@ add_filter( 'wpseo_schema_organization_social_profiles', 'doginvoice_social_prof
 /**
  * Podstrony tworzone przez motyw: szablon => dane strony.
  *
+ * „parent” (opcjonalnie) to szablon strony nadrzędnej. „heading” i „lead”
+ * (opcjonalnie) trafiają do pól „Nagłówek strony”.
+ *
  * @return array[]
  */
 function doginvoice_subpages() {
@@ -57,6 +60,13 @@ function doginvoice_subpages() {
 			'lead'        => 'Jak działa Doginvoice, skąd bierze faktury i jak łączy się z KSeF i bankiem. Nie ma tu Twojego pytania? Napisz do nas na czacie.',
 			'seo_title'   => 'FAQ Doginvoice: KSeF, faktury, bank i bezpieczeństwo',
 			'description' => 'Odpowiedzi na pytania o Doginvoice: pobieranie faktur z KSeF, połączenie z bankiem, bezpieczeństwo danych, kilka firm na koncie i współpraca z księgową.',
+		),
+		'page-doginvoice-box-instrukcja.php' => array(
+			'parent'      => 'page-doginvoice-box.php', // szablon strony nadrzędnej: /box/manual/
+			'slug'        => 'manual',
+			'title'       => 'Instrukcja',
+			'seo_title'   => 'Instrukcja Doginvoice Box: uruchomienie i obsługa',
+			'description' => 'Jak podłączyć Doginvoice Box do Wi-Fi i konta, co pokazują ekrany i kolory diody, jak zapłacić kodem QR i co zrobić, gdy coś nie działa.',
 		),
 	);
 }
@@ -98,7 +108,8 @@ function doginvoice_subpage_url( $template ) {
  * Zakłada każdą podstronę z doginvoice_subpages() jeden raz. Jeśli strona
  * o danym adresie już jest, dostaje tylko szablon. Usuniętej strony motyw nie
  * odtwarza: opcja doginvoice_subpages_created to lista założonych szablonów
- * (dawniej 1, czyli Cennik i Integracje).
+ * (dawniej 1, czyli Cennik i Integracje). Podstrona, której strony nadrzędnej
+ * jeszcze nie ma, czeka na nią i nie trafia na listę.
  */
 function doginvoice_ensure_subpages() {
 	$created = get_option( 'doginvoice_subpages_created', array() );
@@ -112,7 +123,30 @@ function doginvoice_ensure_subpages() {
 	}
 
 	foreach ( $missing as $template => $subpage ) {
-		$existing = get_page_by_path( $subpage['slug'] );
+		$parent_id = 0;
+		$path      = $subpage['slug'];
+
+		if ( ! empty( $subpage['parent'] ) ) {
+			$parents = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_status'    => 'publish',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => '_wp_page_template',
+					'meta_value'     => $subpage['parent'],
+				)
+			);
+			if ( ! $parents ) {
+				continue;
+			}
+
+			$parent_id = (int) $parents[0];
+			$path      = get_page_uri( $parent_id ) . '/' . $path;
+		}
+
+		$created[] = $template;
+		$existing  = get_page_by_path( $path );
 
 		if ( $existing && 'page' === $existing->post_type ) {
 			update_post_meta( $existing->ID, '_wp_page_template', $template );
@@ -125,6 +159,7 @@ function doginvoice_ensure_subpages() {
 				'post_title'  => $subpage['title'],
 				'post_name'   => $subpage['slug'],
 				'post_status' => 'publish',
+				'post_parent' => $parent_id,
 			)
 		);
 
@@ -138,13 +173,13 @@ function doginvoice_ensure_subpages() {
 		update_post_meta( $page_id, '_yoast_wpseo_title', $subpage['seo_title'] );
 		update_post_meta( $page_id, '_yoast_wpseo_metadesc', $subpage['description'] );
 
-		if ( function_exists( 'update_field' ) ) {
+		if ( function_exists( 'update_field' ) && isset( $subpage['heading'], $subpage['lead'] ) ) {
 			update_field( 'field_doginvoice_page_display_title', $subpage['heading'], $page_id );
 			update_field( 'field_doginvoice_page_lead', $subpage['lead'], $page_id );
 		}
 	}
 
-	update_option( 'doginvoice_subpages_created', array_keys( doginvoice_subpages() ) );
+	update_option( 'doginvoice_subpages_created', array_values( array_unique( $created ) ) );
 }
 add_action( 'init', 'doginvoice_ensure_subpages', 20 );
 
