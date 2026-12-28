@@ -38,6 +38,24 @@ function doginvoice_box_outline( $file, $class ) {
 	return str_replace( '<path ', '<path pathLength="1" ', $svg );
 }
 
+/**
+ * Adres obrazu Boxa do udostępniania (1200×630), z wersją z daty pliku.
+ *
+ * @return string
+ */
+function doginvoice_box_og_image() {
+	return doginvoice_asset_url( '/src/assets/images/box/og-doginvoice-box.jpg' );
+}
+
+// Yoast: obraz z motywu zamiast ustawionego w polach strony, żeby cena na nim
+// zmieniała się razem z motywem. Tytuł i opis zostają z pól Yoast.
+add_filter(
+	'wpseo_opengraph_image',
+	function ( $url ) {
+		return is_page_template( 'page-doginvoice-box.php' ) ? doginvoice_box_og_image() : $url;
+	}
+);
+
 add_filter(
 	'opengraph_metadata',
 	function ( $metadata ) {
@@ -45,16 +63,9 @@ add_filter(
 			return $metadata;
 		}
 
-		$image_path = '/src/assets/images/box/og-doginvoice-box.jpg';
-		$image_url  = add_query_arg(
-			'v',
-			(string) @filemtime( get_template_directory() . $image_path ),
-			get_template_directory_uri() . $image_path
-		);
-
 		$metadata['og:title']       = 'Doginvoice Box – klient zapłacił? Usłyszysz „ka-ching”';
 		$metadata['og:description'] = 'Mały ekran na biurko, który pokazuje wpłaty, faktury z KSeF, terminy i wynik miesiąca.';
-		$metadata['og:image']       = array( $image_url );
+		$metadata['og:image']       = array( doginvoice_box_og_image() );
 		$metadata['og:type']        = 'product';
 		$metadata['twitter:card']   = 'summary_large_image';
 
