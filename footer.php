@@ -24,9 +24,9 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
   );
 } elseif (is_page_template('page-doginvoice-box.php')) {
   $footer_cta = array(
-    'badge'       => 'PRZEDSPRZEDAŻ',
+    'badge'       => 'DOGINVOICE BOX',
     'title'       => 'Postaw Box na biurku i słuchaj jak zarabiasz',
-    'description' => 'Zamów Doginvoice Box w przedsprzedaży.',
+    'description' => 'Wpłaty, faktury z KSeF i terminy na żywo, bez otwierania laptopa.',
     'button'      => 'Zamów Doginvoice Box',
     // Adres sklepu ustawia page-doginvoice-box.php; bez niego przewijamy do sekcji #kup.
     'url'         => get_query_var('box_buy_url', '#kup'),

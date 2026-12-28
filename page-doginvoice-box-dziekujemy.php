@@ -11,8 +11,7 @@
  *
  * Zdarzenie Purchase (Meta Pixel) idzie tylko wtedy, gdy w adresie jest
  * session_id ze Stripe, i tylko raz na sesję (odświeżenie strony nie liczy
- * zakupu drugi raz). Wartość to cena Boxa obowiązująca w dniu zakupu
- * (inc/box.php); strona nie zna liczby sztuk z koszyka Stripe.
+ * zakupu drugi raz). Wartość to cena Boxa z inc/box.php; strona nie zna liczby sztuk z koszyka Stripe.
  *
  * Treść jest wpisana wprost w szablon (bez ACF), jak na landingu Boxa.
  *
@@ -21,7 +20,7 @@
 
 $box_offer    = doginvoice_box_offer();
 $box_purchase = array(
-  'value'    => doginvoice_box_current_price(),
+  'value'    => $box_offer['price'],
   'currency' => 'PLN',
 );
 
@@ -38,7 +37,7 @@ get_header();
         class="box-hero-content-title typography--h1"
         data-aos="fade-up"
         data-remove-orphans>
-        Dziękujemy! Twój Box jest zarezerwowany
+        Dziękujemy! Twój Box czeka na wysyłkę
       </h1>
       <p
         class="box-hero-content-subtitle typography--body-xl"
@@ -71,13 +70,13 @@ get_header();
     <ol class="box-steps-grid" data-box-inview>
       <li class="box-card box-card--text box-step" data-aos="fade-up" data-aos-delay="50">
         <span class="box-step-number" aria-hidden="true">1</span>
-        <h3 class="box-card-title typography--h4">Wysyłka od <?php echo esc_html($box_offer['shipping']); ?></h3>
-        <p class="box-card-description typography--body-lg" data-remove-orphans>Kupujesz w przedsprzedaży, więc na paczkę trzeba chwilę poczekać. Gdy Twój Box wyruszy w drogę, damy Ci znać mailem.</p>
+        <h3 class="box-card-title typography--h4">Dostawa w <?php echo esc_html(implode('–', $box_offer['delivery_days'])); ?> dni robocze</h3>
+        <p class="box-card-description typography--body-lg" data-remove-orphans>Pakujemy Twoje zamówienie. Gdy Twój Box wyruszy w drogę, damy Ci znać mailem.</p>
       </li>
       <li class="box-card box-card--text box-step" data-aos="fade-up" data-aos-delay="100">
         <span class="box-step-number" aria-hidden="true">2</span>
         <h3 class="box-card-title typography--h4">Miesiąc Professional gratis</h3>
-        <p class="box-card-description typography--body-lg" data-remove-orphans>Box pokazuje dane z konta Doginvoice w planie Professional. Razem z Boxem dostajesz 1 miesiąc tego planu za darmo.</p>
+        <p class="box-card-description typography--body-lg" data-remove-orphans>Box działa wyłącznie z kontem Doginvoice w planie Professional lub Business. Po zakupie dostajesz od nas maila z kodem na 1 miesiąc planu Professional za darmo.</p>
       </li>
       <li class="box-card box-card--text box-step" data-aos="fade-up" data-aos-delay="150">
         <span class="box-step-number" aria-hidden="true">3</span>

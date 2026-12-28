@@ -3,7 +3,7 @@
 /**
  * Doginvoice Box: Kup — zdjęcie + specyfikacja
  *
- * Cena i termin wysyłki: template-parts/box/offer.php.
+ * Cena i dostawa: template-parts/box/offer.php.
  *
  * @package doginvoice
  */
@@ -27,7 +27,7 @@ $img     = $args['assets'] . '/images/box';
     <div class="box-buy-content" data-aos="fade-up" data-aos-delay="100">
       <h2 id="box-buy-title" class="box-buy-content-title typography--h2" data-remove-orphans>Postaw firmę na biurku</h2>
       <p class="box-buy-content-lead typography--body-lg" data-remove-orphans>
-        Pierwsze w Polsce urządzenie, które pokazuje jak działą Twoja firma.
+        Pierwsze w Polsce urządzenie, które pokazuje jak działa Twoja firma.
       </p>
       <dl class="box-buy-specs">
         <div class="box-buy-specs-row">
@@ -44,11 +44,11 @@ $img     = $args['assets'] . '/images/box';
         </div>
         <div class="box-buy-specs-row">
           <dt>Wymaga</dt>
-          <dd>konta Doginvoice Professional</dd>
+          <dd>konta Professional lub Business</dd>
         </div>
       </dl>
       <p class="box-buy-note typography--body-md" data-remove-orphans>
-        Przy zakupie Doginvoice Box dostajesz 1 miesiąc konta Professional w Doginvoice za darmo. Potem <?php echo esc_html($args['offer']['plan_price']); ?> miesięcznie (w planie rocznym).
+        Box działa wyłącznie z kontem Doginvoice w planie Professional lub Business. Po zakupie dostajesz od nas maila z kodem na 1 miesiąc planu Professional za darmo. Potem <?php echo esc_html($args['offer']['plan_price']); ?> miesięcznie (w planie rocznym).
       </p>
       <div class="box-buy-content-offer">
         <?php get_template_part('template-parts/box/offer', null, $args); ?>

@@ -33,7 +33,7 @@ $box_img = get_template_directory_uri() . '/src/assets/images/box';
         </a>
         <div class="box-split-text">
           <div class="badge badge--green">
-            <span class="badge-text">Zamów w przedsprzedaży</span>
+            <span class="badge-text">Nowość</span>
           </div>
           <h2
             id="home-box-title"

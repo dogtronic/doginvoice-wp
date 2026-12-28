@@ -27,7 +27,7 @@ get_header();
     <?php // get_template_part( 'template-parts/front-page/payments' ); ?>
     <?php // Tabela „Co robi księgowa, a co pokazuje Doginvoice” jest ukryta. Żeby wróciła, zmień accountant na true. ?>
     <?php get_template_part( 'template-parts/front-page/why-us', null, array( 'accountant' => false ) ); ?>
-    <?php // Sekcja Doginvoice Box zdjęta ze strony głównej: Box ma pasek nad nagłówkiem, pozycję w menu i własną stronę. Odkomentuj, żeby wróciła. ?>
+    <?php // Sekcja Doginvoice Box zdjęta ze strony głównej: Box ma pozycję w menu i własną stronę. Odkomentuj, żeby wróciła. ?>
     <?php // get_template_part( 'template-parts/front-page/box' ); ?>
     <?php // Opinie i „Poznaj nas” przed cennikiem: najpierw zaufanie, potem cena. ?>
     <?php get_template_part( 'template-parts/front-page/testimonials' ); ?>

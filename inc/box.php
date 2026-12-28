@@ -7,8 +7,8 @@
  *
  * Wtyczka „Open Graph” bierze domyślnie tytuł strony i obrazek wyróżniający.
  * Landing Boxa dostaje własny tytuł, opis i grafikę 1200×630
- * (src/assets/images/box/og-doginvoice-box.jpg — jest na niej cena
- * przedsprzedażowa, więc po zmianie ceny trzeba ją wygenerować na nowo).
+ * (src/assets/images/box/og-doginvoice-box.jpg — jest na niej cena,
+ * więc po zmianie ceny trzeba ją wygenerować na nowo).
  *
  * @package doginvoice
  */
@@ -109,65 +109,26 @@ function doginvoice_box_page_url() {
 }
 
 /**
- * Oferta Doginvoice Box: jedyne miejsce, w którym zmienia się ceny i daty.
+ * Oferta Doginvoice Box: jedyne miejsce, w którym zmienia się cenę i dostawę.
  * Korzystają z niej landing (page-doginvoice-box.php) i strona podziękowania
  * (page-doginvoice-box-dziekujemy.php).
  *
- * Wysyłka podana przez Marka 14.11.2026, ceny Boxa zmienione 16.11.2026;
- * koniec przedsprzedaży i 30 dni na zwrot zatwierdzone 15.11.2026.
+ * Przedsprzedaż (249 zł) skończyła się 27.12.2026, od 28.12.2026 cena
+ * regularna. 30 dni na zwrot zatwierdzone 15.11.2026.
  * Cena planu Professional wg template-parts/partner-program/product.php.
  *
  * @return array
  */
 function doginvoice_box_offer() {
 	return array(
-		'price'        => 249,           // cena w przedsprzedaży, zł
-		'price_normal' => 349,           // cena po przedsprzedaży, zł
-		'presale_start' => '15.11.2026', // pierwszy dzień ceny przedsprzedażowej
-		'presale_end'  => '27.12.2026',  // ostatni dzień ceny przedsprzedażowej
-		'shipping'     => '28.12.2026',
-		'plan_price'   => '75 zł netto', // Professional, miesięcznie, po darmowym miesiącu
-		'return_days'  => 30,
-		// Dla danych produktu (page-doginvoice-box.php): wysyłka i zwrot
-		// bezpłatne, dostawa 1–2 dni robocze, zwrot paczką.
+		'price'         => 349,           // zł
+		'plan_price'    => '75 zł netto', // Professional, miesięcznie, po darmowym miesiącu
+		'return_days'   => 30,
+		// Plakietka oferty i dane produktu (page-doginvoice-box.php): wysyłka
+		// i zwrot bezpłatne, dostawa 1–2 dni robocze, zwrot paczką.
 		'shipping_cost' => 0,
 		'delivery_days' => array( 1, 2 ),
 	);
-}
-
-/**
- * Cena Boxa obowiązująca dziś: przedsprzedażowa do końca dnia presale_end,
- * potem zwykła. Trafia jako wartość do zdarzenia Purchase.
- *
- * @return int
- */
-function doginvoice_box_current_price() {
-	$offer = doginvoice_box_offer();
-
-	return doginvoice_box_presale_active() ? $offer['price'] : $offer['price_normal'];
-}
-
-/**
- * Czy trwa przedsprzedaż Boxa (do końca dnia presale_end).
- * Steruje ceną w zdarzeniu Purchase i paskiem nad nagłówkiem (header.php).
- *
- * @return bool
- */
-function doginvoice_box_presale_active() {
-	$offer = doginvoice_box_offer();
-	$end   = DateTime::createFromFormat( 'd.m.Y', $offer['presale_end'], wp_timezone() );
-
-	return ! $end || current_datetime() <= $end->setTime( 23, 59, 59 );
-}
-
-/**
- * Czy pokazać pasek przedsprzedaży nad nagłówkiem: trwa przedsprzedaż,
- * a strona nie jest landingiem kampanii z ukrytym paskiem (inc/landing.php).
- *
- * @return bool
- */
-function doginvoice_box_bar_visible() {
-	return doginvoice_box_presale_active() && ! doginvoice_landing_setting( 'lp_hide_box_bar', true );
 }
 
 // Strona podziękowania po zakupie nie powinna trafić do wyszukiwarek.

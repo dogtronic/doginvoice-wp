@@ -304,8 +304,7 @@ a:not(.btn, .no-hover-effect) {
 
 .breadcrumbs {
   position: absolute;
-  // --box-bar-h: wysokość paska Boxa nad nagłówkiem (0, gdy go nie ma).
-  top: calc(100px + var(--box-bar-h, 0px));
+  top: 100px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
@@ -318,7 +317,7 @@ a:not(.btn, .no-hover-effect) {
   padding: 0 $spacing-xs;
 
   @media #{$min-xl} {
-    top: calc(#{$header-height} + var(--box-bar-h, 0px));
+    top: $header-height;
   }
 
   ol {

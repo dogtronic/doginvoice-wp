@@ -354,61 +354,23 @@ add_action(
 			return;
 		}
 
-		$promo = 'tak' === $marketing ? doginvoice_signup_box_promo( $landing_id, 'email', 'potwierdzenie' ) : null;
-		doginvoice_signup_send_mail( $email, $name, $event, 'confirmation', $promo );
+		doginvoice_signup_send_mail( $email, $name, $event, 'confirmation' );
 	},
 	10,
 	3
 );
 
 /**
- * Zapowiedź Doginvoice Box dla zapisanych na webinar: karta w podziękowaniu
- * na landingu (template-parts/landing/signup.php) i P.S. w mailach. Tylko
- * w czasie przedsprzedaży (inc/box.php), potem znika sama.
- *
- * @param int    $landing_id Id landingu (nazwa kampanii w UTM).
- * @param string $medium     web | email.
- * @param string $content    Miejsce, np. podziekowanie, potwierdzenie.
- * @return array|null url, price, price_normal, until („27.12”).
- */
-function doginvoice_signup_box_promo( $landing_id, $medium, $content ) {
-	if ( ! function_exists( 'doginvoice_box_presale_active' ) || ! doginvoice_box_presale_active() ) {
-		return null;
-	}
-
-	$offer = doginvoice_box_offer();
-
-	return array(
-		'url'          => add_query_arg(
-			array(
-				'utm_source'   => 'webinar',
-				'utm_medium'   => $medium,
-				'utm_campaign' => get_post_field( 'post_name', $landing_id ),
-				'utm_content'  => $content,
-			),
-			doginvoice_box_page_url()
-		),
-		'price'        => $offer['price'],
-		'price_normal' => $offer['price_normal'],
-		'until'        => substr( $offer['presale_end'], 0, 5 ),
-	);
-}
-
-/**
  * Wysyła mail z potwierdzeniem zapisu (przypomnienie przed startem jest
  * szablonem mailing/przypomnienie-webinar.html, inc/landing-followup.php).
- *
- * P.S. o Boxie to informacja handlowa, więc trafia tylko do osób
- * z zaznaczoną zgodą marketingową (wywołujący podaje $promo albo null).
  *
  * @param string     $email Adres uczestnika.
  * @param string     $name  Imię uczestnika.
  * @param array      $event Dane z doginvoice_landing_event().
  * @param string     $type  confirmation (inne typy nie są już obsługiwane).
- * @param array|null $promo Dane z doginvoice_signup_box_promo().
  * @return bool
  */
-function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = null ) {
+function doginvoice_signup_send_mail( $email, $name, $event, $type ) {
 	$when     = $event['day'] . ' ' . $event['month'] . ' (' . $event['weekday'] . '), godz. ' . $event['time'];
 
 	// Krótki temat: pełny tytuł webinaru jest w treści.
@@ -425,14 +387,6 @@ function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = nul
 
 	$host = $event['host_name'] ? '<br />Prowadzi: ' . esc_html( $event['host_name'] . ( $event['host_role'] ? ', ' . $event['host_role'] : '' ) ) : '';
 
-	$ps = $promo
-		? '<tr><td style="padding-top:16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:20px 28px;background-color:#ffffff;border-top:4px solid #4FD15F;font-size:15px">'
-			. '<strong>P.S. Doginvoice Box w przedsprzedaży</strong><br />'
-			. esc_html( 'Mały ekran na biurko, który na żywo pokazuje wpłaty, faktury z KSeF, terminy i wynik miesiąca z konta Doginvoice. Do ' . $promo['until'] . ' kosztuje ' . $promo['price'] . ' zł zamiast ' . $promo['price_normal'] . ' zł.' )
-			. '<br /><a href="' . esc_url( $promo['url'] ) . '" style="color:#2b2b2b;font-weight:bold">Zobacz Doginvoice Box</a>'
-			. '</td></tr></table></td></tr>'
-		: '';
-
 	$body = '<!doctype html><html lang="pl"><body style="margin:0;padding:0;background-color:#fffff5">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fffff5"><tr><td align="center" style="padding:32px 16px">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Arial,\'Helvetica Neue\',Helvetica,sans-serif;color:#2b2b2b;font-size:16px;line-height:1.55">'
@@ -445,7 +399,6 @@ function doginvoice_signup_send_mail( $email, $name, $event, $type, $promo = nul
 		. $button
 		. $calendar
 		. '</table></td></tr>'
-		. $ps
 		. '<tr><td style="padding-top:20px;font-size:13px;color:#999999">Dostajesz tę wiadomość, bo ten adres zapisano na webinar na doginvoice.com. Pytania? Odpisz na tego maila.</td></tr>'
 		. '</table></td></tr></table></body></html>';
 

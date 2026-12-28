@@ -18,15 +18,6 @@ $manual-text: 70ch;
   );
 }
 
-// Pasek przedsprzedaży: instrukcja jest bez cen, jak pozostałe strony Boxa.
-body.has-box-bar.page-template-page-doginvoice-box-instrukcja {
-  --box-bar-h: 0px;
-
-  .box-bar {
-    display: none;
-  }
-}
-
 .box-manual {
   width: 100%;
   padding: 0 $spacing-xs $spacing-lg;

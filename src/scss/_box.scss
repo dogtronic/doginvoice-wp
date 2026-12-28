@@ -71,7 +71,7 @@ $box-line: #e4e2d8;
   }
 }
 
-// ===== Plakietka oferty (cena + wysyłka) =====
+// ===== Plakietka oferty (cena + dostawa) =====
 .box-offer {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
@@ -83,30 +83,8 @@ $box-line: #e4e2d8;
   @include box-cut(16px);
 
   @media #{$min-sm} {
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto auto;
     align-items: stretch;
-  }
-
-  &-tag {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px $spacing-sm;
-    background: $color-green;
-    color: $color-white;
-    font-family: $ff-funnel;
-    font-weight: $fw-light;
-    font-size: var(--fs-body-sm);
-    letter-spacing: 2.1px;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-
-    @media #{$min-sm} {
-      grid-column: auto;
-      padding: 0 $spacing-sm;
-    }
   }
 
   &-cell {
@@ -135,13 +113,6 @@ $box-line: #e4e2d8;
       letter-spacing: 0.12em;
       line-height: 1;
       text-transform: uppercase;
-    }
-
-    &-prices {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
     }
 
     &-after {
@@ -184,74 +155,6 @@ $box-line: #e4e2d8;
         }
       }
     }
-  }
-}
-
-// Zamiana ceny przy pierwszym pojawieniu się plakietki: stara cena
-// zostaje przekreślona, znika, a na jej miejsce wskakuje nowa.
-.box-offer-price-new {
-  display: inline-block;
-}
-
-.box-offer-price-old {
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: rgba(255, 255, 255, 0.8);
-  opacity: 0;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -4%;
-    left: -4%;
-    height: 0.08em;
-    background: #ef4444;
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-}
-
-.box-offer.is-armed {
-  .box-offer-price-new {
-    opacity: 0;
-  }
-
-  .box-offer-price-old {
-    opacity: 1;
-  }
-
-  &.is-inview {
-    .box-offer-price-old {
-      animation: boxPriceOut 0.3s 1.15s ease-in forwards;
-
-      &::after {
-        animation: boxStepLine 0.35s 0.55s ease-out forwards;
-      }
-    }
-
-    .box-offer-price-new {
-      animation: boxPriceIn 0.45s 1.4s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
-    }
-  }
-}
-
-@keyframes boxPriceOut {
-  to {
-    opacity: 0;
-    transform: translateY(-45%);
-  }
-}
-
-@keyframes boxPriceIn {
-  from {
-    opacity: 0;
-    transform: translateY(45%) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -1509,10 +1412,6 @@ body.page-box #smartsupp-widget-container {
       word-spacing: -0.3em;
     }
 
-    s,
-    span {
-      color: rgba(255, 255, 255, 0.6);
-    }
   }
 
   &-button {

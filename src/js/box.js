@@ -333,7 +333,7 @@ function initBoxMetaEvents() {
   });
 }
 
-// Animacje „na wejście w ekran” (rysowanie konturów, kroki, zamiana ceny).
+// Animacje „na wejście w ekran” (rysowanie konturów, kroki).
 // Element z data-box-inview dostaje .is-armed (stan początkowy animacji),
 // a po pojawieniu się na ekranie .is-inview. Bez JS albo przy ograniczonym
 // ruchu klasy nie ma, więc wszystko jest od razu w stanie końcowym.

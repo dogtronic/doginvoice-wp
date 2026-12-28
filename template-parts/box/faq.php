@@ -22,8 +22,8 @@
     </div>
 
     <div class="box-card box-card--text" data-aos="fade-up" data-aos-delay="150">
-      <h3 class="box-card-title typography--h4">A jak się nie spoboda?</h3>
-      <p class="box-card-description typography--body-md" data-remove-orphans>Zwrócisz bezpłatnie po 30 dniach.</p>
+      <h3 class="box-card-title typography--h4">A jak się nie spodoba?</h3>
+      <p class="box-card-description typography--body-md" data-remove-orphans>Zwrócisz go bezpłatnie w ciągu 30 dni.</p>
     </div>
   </div>
 </section>

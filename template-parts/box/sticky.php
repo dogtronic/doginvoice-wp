@@ -16,8 +16,6 @@ $offer = $args['offer'];
     <span class="box-sticky-name">Doginvoice Box</span>
     <span class="box-sticky-price">
       <strong><?php echo esc_html( $offer['price'] ); ?> zł</strong>
-      <s><?php echo esc_html( $offer['price_normal'] ); ?> zł</s>
-      <span>do <?php echo esc_html( substr( $offer['presale_end'], 0, 5 ) ); ?></span>
     </span>
   </div>
   <a href="<?php echo esc_url( $args['buy_url'] ); ?>" class="box-sticky-button btn" size="bg" color="green" tabindex="-1" data-box-order="pasek">

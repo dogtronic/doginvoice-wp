@@ -1283,15 +1283,6 @@ function doginvoice_landing_acf_fields() {
 					'ui'            => 1,
 				),
 				array(
-					'key'           => 'field_dilp_hide_box_bar',
-					'label'         => 'Pasek promocyjny nad nagłówkiem',
-					'name'          => 'lp_hide_box_bar',
-					'type'          => 'true_false',
-					'message'       => 'Ukryj pasek (np. przedsprzedaż Doginvoice Box)',
-					'default_value' => 1,
-					'ui'            => 1,
-				),
-				array(
 					'key'           => 'field_dilp_hide_chat',
 					'label'         => 'Czat',
 					'name'          => 'lp_hide_chat',

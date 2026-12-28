@@ -16,7 +16,7 @@
 
 $box_shop_url = 'https://buy.stripe.com/3cIeV7diL1Fy1vx4X0asg00';
 
-// Ceny i daty: doginvoice_box_offer() w inc/box.php.
+// Cena i dostawa: doginvoice_box_offer() w inc/box.php.
 $box_offer = doginvoice_box_offer();
 
 $box_args = array(
@@ -45,10 +45,6 @@ get_header();
 </main>
 <?php
 // Dane produktu dla wyszukiwarek (cena i dostępność z $box_offer).
-$box_date    = static function ( $pl_date ) {
-  $date = DateTime::createFromFormat( 'd.m.Y', $pl_date );
-  return $date ? $date->format( 'Y-m-d' ) : '';
-};
 $box_product = array(
   '@context'    => 'https://schema.org',
   '@type'       => 'Product',
@@ -64,10 +60,7 @@ $box_product = array(
     'url'                     => get_permalink(),
     'price'                   => (string) $box_offer['price'],
     'priceCurrency'           => 'PLN',
-    'validFrom'               => $box_date( $box_offer['presale_start'] ),
-    'priceValidUntil'         => $box_date( $box_offer['presale_end'] ),
-    'availability'            => 'https://schema.org/PreOrder',
-    'availabilityStarts'      => $box_date( $box_offer['shipping'] ),
+    'availability'            => 'https://schema.org/InStock',
     'shippingDetails'         => array(
       '@type'               => 'OfferShippingDetails',
       'shippingRate'        => array(
