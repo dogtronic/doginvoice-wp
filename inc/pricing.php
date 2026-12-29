@@ -52,3 +52,27 @@ add_filter(
 	},
 	20
 );
+
+/**
+ * Raz, przy pierwszym wejściu po północy 1 stycznia 2027, czyści WP Super Cache.
+ * Bez tego zapisane kopie stron pokazywałyby stare ceny aż do wygaśnięcia.
+ * Podglądu nie zapisujemy w cache, żeby nie trafił do zwykłych odwiedzających.
+ */
+function doginvoice_pricing_refresh_cache() {
+	if ( doginvoice_pricing_is_preview() ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		return;
+	}
+
+	if ( ! doginvoice_pricing_2027() || get_option( 'doginvoice_pricing_2027_live' ) ) {
+		return;
+	}
+
+	update_option( 'doginvoice_pricing_2027_live', 1 );
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
+}
+add_action( 'init', 'doginvoice_pricing_refresh_cache', 40 );
