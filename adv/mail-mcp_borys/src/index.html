@@ -32,7 +32,7 @@ function kabel(t){const k=io(P(t,2.6,PLUG-2.6))*(1-io(P(t,OFF,.4)));if(k<=0)retu
  chip(DX+20,LY-250,'MCP',{sz:46,k:back(P(t,2.6,.3),1.8)*(1-inn(P(t,PLUG+.35,.2))),fill:YEL,col:'#000',st:'#000'})}
 go(DUR,{},s=>{const t=(s+5)%DUR;c.fillStyle='#fffff5';c.fillRect(0,0,W,H);skrz(t);robot(t);kabel(t);
  const j=talk(t,TB);front({x:BX,s:3.45,hat:1,head:Math.sin(t/DUR*PI*6)*.025+io(P(t,1.6,.3))*(1-P(t,2.6,.3))*.13,ear:j*.1+.02*Math.sin(t/DUR*PI*20),hy:-j,jaw:j,hop:j*5+pulse(t,PLUG+.45,.35)*22});line(1.06);
- say(t,.1,1.55,540,388,['Kto nam','nie zapłacił?'],{sz:44,tip:[322,450]});
+ say(t,.1,1.55,540,388,['Wystaw','fakturę!'],{sz:44,tip:[322,450]});
  say(t,1.65,2.55,560,390,['Yyy…'],{sz:54,tip:[705,455]});
- say(t,PLUG+.4,OFF-.05,518,392,['3 faktury.','Razem 8 400 zł'],{sz:38,tip:[706,455]})});
+ say(t,PLUG+.4,OFF-.05,518,392,['Szkic gotowy.','Wysłać do KSeF?'],{sz:36,tip:[706,455]})});
 </script></body></html>
