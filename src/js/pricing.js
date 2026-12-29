@@ -65,10 +65,13 @@ function initPricingSwitcher() {
   yearlyOption.addEventListener("click", () => setPeriod(true));
 }
 
-// Elementy widoczne tylko przy rozliczeniu rocznym (Doginvoice Box gratis).
+// Elementy widoczne tylko przy jednym rozliczeniu (suma za rok, oszczędność, Box gratis).
 function toggleYearlyOnly(root, isYearly) {
   root.querySelectorAll("[data-yearly-only]").forEach((el) => {
     el.hidden = !isYearly;
+  });
+  root.querySelectorAll("[data-monthly-only]").forEach((el) => {
+    el.hidden = isYearly;
   });
 }
 
@@ -243,10 +246,16 @@ function extractPlanData(planEl) {
     ...planEl.querySelectorAll(".pricing-main-plan-features > li"),
   ].map(extractFeatureData);
 
+  const textOf = (selector) =>
+    planEl.querySelector(selector)?.textContent.trim() || "";
+
   return {
     title,
     popular,
     note,
+    totalMonthly: textOf(".pricing-main-plan-header-total[data-monthly-only]"),
+    totalYearly: textOf(".pricing-main-plan-header-total[data-yearly-only]"),
+    saving: textOf(".pricing-main-plan-header-saving"),
     gift:
       planEl
         .querySelector(".pricing-main-plan-gift-text")
@@ -319,6 +328,15 @@ function renderPlanSlide(plan) {
     ? `<span class="pricing-modal-plan-note">${escapeHtml(plan.note)}</span>`
     : "";
 
+  const periodLine = (text, period, modifier = "") =>
+    text
+      ? `<span class="pricing-modal-plan-note${modifier} typography--body-sm" data-${period}-only>${escapeHtml(text)}</span>`
+      : "";
+  const total =
+    periodLine(plan.totalMonthly, "monthly") +
+    periodLine(plan.totalYearly, "yearly") +
+    periodLine(plan.saving, "yearly", " pricing-modal-plan-saving");
+
   const gift = plan.gift
     ? `<span class="pricing-modal-plan-note" data-yearly-only>+ ${escapeHtml(plan.gift)}</span>`
     : "";
@@ -346,6 +364,7 @@ function renderPlanSlide(plan) {
           <span class="pricing-modal-plan-price-value ff-special" ${priceValueAttrs}>${escapeHtml(plan.priceText)}</span>
           ${priceUnit}
         </div>
+        ${total}
         ${note}
         ${gift}
       </header>

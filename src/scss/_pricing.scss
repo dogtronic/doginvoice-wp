@@ -329,9 +329,21 @@
       }
     }
 
-    &-note {
+    &-note,
+    &-total {
       margin-top: -8px;
       color: $color-grey;
+    }
+
+    &-saving {
+      margin-top: -10px;
+      font-weight: $fw-medium;
+      color: #238636;
+    }
+
+    &-total[hidden],
+    &-saving[hidden] {
+      display: none;
     }
   }
 
@@ -430,8 +442,13 @@
   }
 
   .pricing-main-plan-header-price-unit,
+  .pricing-main-plan-header-total,
   .pricing-main-plan-header-price-note {
     color: rgba(255, 255, 255, 0.55);
+  }
+
+  .pricing-main-plan-header-saving {
+    color: $color-green;
   }
 
   .pricing-main-plan-features {
@@ -492,4 +509,10 @@
   .tippy-arrow {
     color: #2a2a2a;
   }
+}
+
+// Oszczędność w planie rocznym (okno „Zobacz więcej”).
+.pricing-modal-plan-note.pricing-modal-plan-saving {
+  font-weight: $fw-medium;
+  color: #238636;
 }

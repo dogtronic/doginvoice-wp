@@ -117,6 +117,28 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
                     class="pricing-main-plan-header-price-value ff-special typography--h3"><?php echo esc_html( $plan_price_text ); ?></span>
                 <?php endif; ?>
               </div>
+              <?php if ( $plan_has_price && (float) $plan_price_monthly > 0 ) : ?>
+                <?php
+                // Suma za rok przy obu rozliczeniach; przełącza ją src/js/pricing.js.
+                $plan_total_monthly = 12 * (float) $plan_price_monthly;
+                $plan_total_yearly  = 12 * (float) $plan_price_default;
+                $plan_saving        = $plan_total_monthly - $plan_total_yearly;
+                $plan_format        = static function ( $amount ) {
+                  return number_format( $amount, 0, ',', "\u{00A0}" ) . "\u{00A0}PLN";
+                };
+                ?>
+                <span class="pricing-main-plan-header-total typography--body-sm" data-monthly-only hidden>
+                  <?php echo esc_html( $plan_format( $plan_total_monthly ) ); ?> rocznie (netto)
+                </span>
+                <span class="pricing-main-plan-header-total typography--body-sm" data-yearly-only>
+                  <?php echo esc_html( $plan_format( $plan_total_yearly ) ); ?> rocznie (netto)
+                </span>
+                <?php if ( $plan_saving > 0 ) : ?>
+                  <span class="pricing-main-plan-header-saving typography--body-sm" data-yearly-only>
+                    Oszczędzasz <?php echo esc_html( $plan_format( $plan_saving ) ); ?>
+                  </span>
+                <?php endif; ?>
+              <?php endif; ?>
               <?php if ( $plan_note ) : ?>
                 <span class="pricing-main-plan-header-note typography--body-md">
                   <?php echo esc_html( $plan_note ); ?>
