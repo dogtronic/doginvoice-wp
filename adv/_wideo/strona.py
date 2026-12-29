@@ -10,6 +10,7 @@ A=[('wigilia_2026-12','W Wigilię zwierzęta mówią ludzkim głosem','Czwartek,
 ('bramkarz_2027-01','Bramkarz','Czwartek, 7 stycznia 2027','7','stycznia','rano, około 8:00–9:00','Od 1 stycznia KSeF obejmuje kolejne firmy, więc temat obcych faktur jest na czasie. Dobry kandydat na reklamę, bo pokazuje konkretną funkcję.','20 s'),
 ('prognoza_2027-01','Prognoza przelewów','Czwartek, 14 stycznia 2027','14','stycznia','rano, około 8:00–9:00','W połowie stycznia wiele firm czeka na przelewy za grudzień. To też najlepszy kandydat na reklamę: pokazuje konkretny problem i funkcję, która go rozwiązuje.','22 s'),
 ('nienawidze_2027-01','Nienawidzę zajmować się finansami','Czwartek, 21 stycznia 2027','21','stycznia','rano, około 8:00–9:00','Prawdziwa opinia klienta, Miłosza Gierszewskiego, cytowana dosłownie. Mocny początek zatrzymuje przewijanie, więc nadaje się też na reklamę.','20 s'),
+('rozmowa_2027-01','Rozmowa kwalifikacyjna: asystent AI','Wtorek, 26 stycznia 2027','26','stycznia','rano, około 8:00–9:00','Nowość: serwer MCP, czyli Doginvoice w rozmowie z Claude i ChatGPT (plany Professional i Business). Lepiej jako zwykły post: „Claude” i „ChatGPT” to cudze znaki towarowe, do reklamy potrzebna byłaby wersja bez tych nazw.','26 s'),
 ('asmr_2027-01','ASMR dla przedsiębiorców','Wtorek, 2 lutego 2027','2','lutego','wieczorem, około 20:00','W filmie zamyka się styczeń, więc początek lutego pasuje najlepiej. Wieczorem łatwiej o słuchawki i spokój, a tu najważniejszy jest dźwięk.','22 s'),
 ('piekarnia_2027-02','Piekarnia o czwartej rano','Czwartek, 4 lutego 2027','4','lutego','rano, około 7:00–8:00','To tłusty czwartek, a post kończy się pytaniem o pączki. Opinia Piekarni Dąbrowscy, cytowana dosłownie.','20 s'),
 ('excel_2027-02','Drogi Excelu, musimy porozmawiać','Piątek, 12 lutego 2027','12','lutego','rano, około 8:00–9:00','Walentynki wypadają w niedzielę, więc piątek to ostatni dzień, kiedy ludzie siedzą przy arkuszach. Tylko jako zwykły post: „Excel” to cudzy znak towarowy, do reklamy potrzebna byłaby wersja „Drogi Arkuszu”.','29 s'),
@@ -41,7 +42,7 @@ page='''<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Posty wideo Doginvoice</title>
-<meta name="claude:search" content="Harmonogram siedemnastu postów wideo Doginvoice na social media. Każdy post ma podgląd filmu, sugerowany termin publikacji z uzasadnieniem, pobieranie wideo i okładki oraz tekst do skopiowania. Zielono-kremowa strona w stylu marki. Inaczej: plan publikacji, kalendarz contentu, paczka materiałów dla marketingu.">
+<meta name="claude:search" content="Harmonogram osiemnastu postów wideo Doginvoice na social media. Każdy post ma podgląd filmu, sugerowany termin publikacji z uzasadnieniem, pobieranie wideo i okładki oraz tekst do skopiowania. Zielono-kremowa strona w stylu marki. Inaczej: plan publikacji, kalendarz contentu, paczka materiałów dla marketingu.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -65,7 +66,7 @@ video{width:100%;height:auto;aspect-ratio:4/5;display:block;background:#000}
 @media(max-width:760px){nav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}nav a{flex:0 0 42%;scroll-snap-align:center}section,.info .in{grid-template-columns:minmax(0,1fr)}h1{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="in"><img src="logo.svg" alt="Doginvoice" width="180" height="30"><h1>Posty wideo do publikacji</h1><p class="lead">Siedemnaście gotowych filmów na Facebooka, Instagram i LinkedIn. Przy każdym jest podgląd, tekst do skopiowania i sugerowany termin.</p><nav aria-label="Harmonogram">NAV</nav></div></div>
+<div class="top"><div class="in"><img src="logo.svg" alt="Doginvoice" width="180" height="30"><h1>Posty wideo do publikacji</h1><p class="lead">Osiemnaście gotowych filmów na Facebooka, Instagram i LinkedIn. Przy każdym jest podgląd, tekst do skopiowania i sugerowany termin.</p><nav aria-label="Harmonogram">NAV</nav></div></div>
 <main class="in">
 SEC</main>
 <div class="info"><div class="in"><div><h3>Link do rejestracji</h3><p>Do pierwszego komentarza albo na koniec posta.</p><p><code id="link">https://app.doginvoice.com/register</code></p><button type="button" data-copy="link">Kopiuj link</button></div><div><h3>Format</h3><p>Każdy film to MP4 w proporcjach 4:5 (1080 × 1350), z dźwiękiem, 19–29 sekund. Okładkę ustaw przy dodawaniu wideo.</p></div><div><h3>Dźwięk</h3><p>Muzyka i efekty powstały na potrzeby tych filmów, więc nie trzeba wybierać utworu z biblioteki. Przed publikacją obejrzyj film z włączonym dźwiękiem.</p></div></div></div>

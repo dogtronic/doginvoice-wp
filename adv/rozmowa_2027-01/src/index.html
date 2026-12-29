@@ -1,0 +1,65 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Doginvoice wideo</title><link rel="stylesheet" href="../../_wideo/styl.css"></head><body>
+<canvas id="c" width="1080" height="1350"></canvas><script src="../../_wideo/borys.js"></script><script src="../../_wideo/lib.js"></script><script>
+// Rozmowa kwalifikacyjna: Borys rekrutuje asystenta AI, podłącza go do faktur przez MCP i zatrudnia
+const A=3.2,B=6.5,C=9.9,PLUG=11.3,D=13.0,E=17.0,OKK=18.9,END=20.7,DUR=25.6,RED='#e8382f';
+const BX=225,DX=520,RX=835; // Borys, skrzynka Doginvoice, robot
+const TB=[[.5,1.1],[B+.15,1.3],[OKK,.5],[END+.2,.6]],TR=[[A+.25,1.0],[A+1.7,1.1],[B+1.75,.9],[D+.2,2.2],[E+.2,1.3],[END+1.0,.7]];
+const talk=(t,L)=>{let j=0;for(const[a,d]of L)if(t>a&&t<a+d)j=Math.max(j,Math.abs(Math.sin((t-a)*17))*.8);return j};
+// Borys rekruter: krawat i okulary
+BODY=()=>{c.lineJoin='round';c.strokeStyle='#000';c.lineWidth=1.3;c.fillStyle=YEL;c.beginPath();c.moveTo(41,60);c.lineTo(46.4,60);c.lineTo(48,76);c.lineTo(43.7,82);c.lineTo(39.4,76);c.closePath();c.fill();c.stroke()};
+HAT=()=>{c.strokeStyle='#000';c.lineWidth=2;for(const x of[34.3,51.3]){c.beginPath();c.arc(x,21,7.8,0,7);c.fillStyle='rgba(255,255,255,.28)';c.fill();c.stroke()}c.beginPath();c.moveTo(42,20);c.lineTo(43.6,20);c.stroke()};
+function robot(t){const up=back(P(t,.55,.5),1.1);if(up<=0)return;const j=talk(t,TR),on=t>PLUG,sad=io(P(t,B+1.4,.3))*(1-P(t,PLUG,.1)),z=pulse(t,PLUG,.5),ear=back(P(t,END+.35,.4),2),hop=pulse(t,PLUG+.1,.4)*40+pulse(t,END+.35,.4)*46+pulse(t,END+2.6,.34)*36;
+ above(LY,()=>at(RX+(t>PLUG&&t<PLUG+.5?Math.sin(t*90)*7*(1-(t-PLUG)*2):0),LY+(1-up)*460-hop,0,1,1,()=>{c.lineJoin=c.lineCap='round';
+  box(-84,-150,168,190,26,'#fff','#000',8);box(-24,-172,48,30,4,'#cfd6cf','#000',7);
+  // gniazdo z lewej strony korpusu
+  box(-62,-104,58,58,10,'#222','#000',5);c.fillStyle=on?G:'#8b938c';for(const y of[-88,-68]){c.beginPath();c.roundRect(-50,y,34,8,4);c.fill()}
+  c.beginPath();c.arc(44,-76,15,0,7);c.fillStyle=on?G:RED;c.fill();c.strokeStyle='#000';c.lineWidth=5;c.stroke();
+  piv(0,-170,Math.sin(t*1.9)*.025+j*.03*Math.sin(t*11)+sad*.09,()=>{
+   c.strokeStyle='#000';c.lineWidth=8;if(ear<.05){c.beginPath();c.moveTo(0,-350);c.lineTo(0,-384);c.stroke();c.beginPath();c.arc(0,-394,14,0,7);c.fillStyle=on?G:YEL;c.fill();c.lineWidth=6;c.stroke()}
+   for(const q of[-1,1])box(q*122-14,-288,28,56,8,'#cfd6cf','#000',7);
+   box(-118,-352,236,182,38,'#fff','#000',8);box(-92,-326,184,130,24,'#14211a','#000',0);
+   const col=on?'#5df072':'#bfe9ff',bl=(t%2.7)<.12?.12:1;c.fillStyle=col;c.strokeStyle=col;c.lineWidth=9;
+   for(const q of[-1,1]){const x=q*42+Math.sin(t*1.3)*4*(1-sad),y=-274-sad*4;if(t>END+.3||t>PLUG+.3&&t<D){c.beginPath();c.arc(x,y+8,17,PI*1.1,PI*1.9);c.stroke()}else{c.beginPath();c.ellipse(x,y,14*(1-sad*.25),20*bl*(1-sad*.25),0,0,7);c.fill()}}
+   c.lineWidth=8;c.beginPath();if(j>.05){c.ellipse(0,-224,20,3+j*15,0,0,7);c.fill()}else if(sad>.5){c.moveTo(-22,-222);c.quadraticCurveTo(-11,-234,0,-222);c.quadraticCurveTo(11,-210,22,-222);c.stroke()}else{c.arc(0,-240,20,.35,PI-.35);c.stroke()}
+   // krople potu
+   if(sad>0)for(let i=0;i<2;i++){const u=(t*.9+i*.5)%1;c.globalAlpha=sad*Math.sin(u*PI);at(i?146:-146,-330+u*70,0,1,1,()=>{const p=new Path2D('M0,-20 C14,0 13,14 0,14 C-13,14 -14,0 0,-20Z');c.fillStyle='#7cc7ff';c.fill(p);c.strokeStyle='#000';c.lineWidth=5;c.stroke(p)});c.globalAlpha=1}
+   // psie uszy w nagrodę
+   if(ear>0)for(const q of[-1,1])at(q*98,-338,q*(-.06+.07*Math.sin(t*4)),q*ear,ear,()=>{const p=new Path2D('M-34,-8 C-6,-34 26,-18 40,30 C58,92 62,150 30,172 C2,184 -14,140 -12,92 C-10,50 -14,16 -34,-8Z');c.fillStyle='#ffecd0';c.fill(p);c.strokeStyle='#000';c.lineWidth=8;c.stroke(p)})})}));
+ if(z>0)for(let i=0;i<3;i++)rays(RX-100,LY-75,PI+i*2.1,P(t,PLUG,.45),3,34,.4)}
+// skrzynka z fakturami i kabel MCP
+function skrz(t){const k=back(P(t,C+.1,.4),1.3);if(k<=0)return;above(LY,()=>at(DX,LY+(1-k)*200,0,1,1+.04*pulse(t,PLUG,.3),()=>{for(let i=0;i<4;i++)at(-66+i*44,-120,(i-1.5)*.05,1,1,()=>box(-30,-34,60,80,5,i%2?'#e7f5e0':'#fff','#000',5));box(-118,-118,236,130,12,'#fff','#000',8);c.drawImage(LOGO,-90,-73,180,30)}));}
+function kabel(t){const k=io(P(t,C+.55,PLUG-C-.55));if(k<=0)return;const hop=pulse(t,PLUG+.1,.4)*40+pulse(t,END+.35,.4)*46+pulse(t,END+2.6,.34)*36,x0=DX+118,y0=LY-46,x1=mix(x0+30,RX-62,k),y1=mix(y0-20,LY-75,k)-Math.sin(k*PI)*90-hop,cx=(x0+x1)/2,cy=Math.max(y0,y1)+44*k+10;
+ c.lineCap='round';const p=new Path2D();p.moveTo(x0,y0);p.quadraticCurveTo(cx,Math.min(cy,LY-14),x1-34,y1);c.strokeStyle='#000';c.lineWidth=20;c.stroke(p);c.strokeStyle=t>PLUG?G:YEL;c.lineWidth=9;c.stroke(p);
+ if(t>PLUG)for(let i=0;i<2;i++){const u=(t*1.5+i*.5)%1,q=1-u,ky=Math.min(cy,LY-14);c.beginPath();c.arc(q*q*x0+2*q*u*cx+u*u*(x1-34),q*q*y0+2*q*u*ky+u*u*y1,8,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle='#000';c.lineWidth=4;c.stroke()}
+ at(x1,y1,0,1,1,()=>{c.fillStyle='#cfd6cf';if(k<1)for(const y of[-13,7]){c.beginPath();c.rect(12,y,24,7);c.fill();c.strokeStyle='#000';c.lineWidth=4;c.stroke()}box(-38,-24,52,48,9,YEL,'#000',6)});
+ chip(DX+20,LY-250,'MCP',{sz:46,k:back(P(t,C+.6,.3),1.8)*(1-inn(P(t,D-.25,.2))),fill:YEL,col:'#000',st:'#000'})}
+// odpowiedź: lista faktur po terminie
+const ROWS=[['Meble Dąb','1 230 zł'],['Agencja Fala','4 500 zł'],['Studio Kwant','2 670 zł']];
+function lista(t){const k=back(P(t,D+.05,.3),1.4)*(1-inn(P(t,E-.25,.2)));if(k<=0)return;at(600,206,0,k,k,()=>{const p=new Path2D(),q=new Path2D();p.roundRect(-385,-146,770,284,12);q.moveTo(170,130);q.lineTo(222,176);q.lineTo(240,130);c.lineJoin='round';c.strokeStyle='#000';c.lineWidth=12;c.stroke(p);c.stroke(q);c.fillStyle='#fff';c.fill(p);c.fill(q);
+  T('Po terminie: 3 faktury',-350,-94,38,'#000',{w:700});ROWS.forEach(([n,a],i)=>{const o=out(P(t,D+.5+i*.3,.3)),y=-40+i*48;if(o<=0)return;c.globalAlpha=o;T(n,-350+(1-o)*-30,y,36,'#000');T(a,350,y,36,'#000',{al:'right'});c.globalAlpha=1});
+  const s=io(P(t,D+1.55,.35));if(s>0){c.fillStyle=YEL;c.fillRect(-362,72,724*s,54);c.save();c.beginPath();c.rect(-362,72,724*s,54);c.clip();T('Razem',-350,112,38,'#000',{w:700});T('8 400 zł',350,112,38,'#000',{al:'right',w:700});c.restore()}})}
+// szkic faktury czeka na zgodę, potem leci do KSeF
+function szkic(t){const k=back(P(t,E+.15,.35),1.4);if(k<=0||t>END)return;const f=inn(P(t,OKK+.75,.6)),s=P(t,OKK+.4,.18);above(LY-112,()=>at(DX+f*70,LY-116-f*900+(1-k)*280,f*.25,1,1,()=>{pap(0,0,{name:t<OKK+.4?'Szkic':'Faktura',amt:'1 500 zł netto',s:.98,look:t<OKK?1:-1,ph:Math.sin(t*5)*.12});
+  if(s>0)at(0,-62,-.16,2-back(s,1),undefined,()=>{c.globalAlpha=cl(s*2);box(-74,-28,148,56,8,'rgba(255,255,255,.95)','#23993a',7);T('KSeF',0,14,38,'#23993a',{al:'center',w:700});c.globalAlpha=1})}))}
+function konf(t){const u=t-END-.35;if(u<0)return;c.save();c.beginPath();c.rect(0,-DY,W,LY-4+DY);c.clip();for(let i=0;i<60;i++){const q=u-rnd(i)*1.6;if(q<0)continue;at(rnd(i+200)*W+Math.sin(q*3+i)*26,-30-DY+q*(200+rnd(i+90)*170)*(PION?1.35:1),q*(2+rnd(i)*4),1,Math.cos(q*6+i),()=>{c.fillStyle=[YEL,'#fff','#2fae4b','#ffb951'][i%4];c.fillRect(-9,-14,18,28)})}c.restore()}
+function borys(t){const j=talk(t,TB),n=pulse(t,A+1.1,.5)+pulse(t,A+2.2,.5);front({x:BX,s:3.45,hat:1,hop:pulse(t,OKK,.32)*34+pulse(t,END+.1,.4)*50+pulse(t,END+2.75,.34)*36+j*5,head:Math.sin(t*1.8)*.025+io(P(t,B+1.6,.3))*(1-P(t,C,.3))*.13,hy:n*5-j,ear:j*.1+.02*Math.sin(t*5)+pulse(t,OKK,.32)*.2,jaw:j,sq:land(t,END+.5)})}
+go(DUR,{A,B,C,PLUG,D,E,OKK,END,TB,TR},t=>{bg(t);const s=pulse(t,PLUG,.3);c.save();c.translate(s*Math.sin(t*95)*7,s*Math.cos(t*80)*5);
+ konf(t);szkic(t);skrz(t);robot(t);kabel(t);borys(t);line(1.06);
+ if(t<A){const k=back(P(t,.9,.35),1.5)*(1-inn(P(t,A-.25,.2)));chip(RX,255,'Kandydat: AI',{sz:38,k,fill:YEL,col:'#000',st:'#000'})}
+ say(t,.4,A-.25,300,215,['Proszę usiąść.'],{sz:44,tip:[250,340]});
+ say(t,A+.2,A+1.4,690,190,['Przeczytałem cały internet.'],{sz:44,tip:[830,335]});
+ say(t,A+1.65,B-.2,675,190,['Znam przepis na bigos po łacinie.'],{sz:42,tip:[830,335]});
+ say(t,B+.1,C-.2,370,165,['Kto nam nie zapłacił?'],{sz:46,tip:[255,335]});
+ say(t,B+1.7,C-.15,810,225,['Yyy…'],{sz:52,tip:[835,325]});
+ lista(t);
+ say(t,E+.15,OKK+.55,600,135,['Szkic gotowy.','Wysłać do KSeF?'],{sz:46,tip:[800,325]});
+ say(t,OKK,END-.15,235,265,['Wysyłaj!'],{sz:50,w:700,tip:[235,345]});
+ chip(365,150,'Claude',{sz:50,k:back(P(t,END+.9,.3),1.8),fill:'#000',r:-.03});chip(690,150,'ChatGPT',{sz:50,k:back(P(t,END+1.1,.3),1.8),fill:'#fff',col:'#000',st:'#000',r:.03});
+ cap(t,-1,A-.2,'Rozmowa kwalifikacyjna.',[[['Stanowisko: asystent do faktur.',-1]]]);
+ cap(t,A+.05,B-.2,'Zna się na wszystkim.',[[['CV na 4 miliardy stron.',A+.9]]]);
+ cap(t,B+.05,C-.2,'No, prawie.',[[['Twoich faktur nie widział.',B+1.6]]]);
+ cap(t,C+.05,D-.2,'Trzeba go podłączyć.',[[['Doginvoice ma już serwer MCP.',C+.8]]]);
+ cap(t,D+.05,E-.2,'I nagle wie.',[[['Pytasz o faktury zwykłym zdaniem.',D+.9]]]);
+ cap(t,E+.05,END-.2,'Bez zgody nie wyśle.',[[['Do KSeF dopiero po Twoim „tak”.',E+.8]]]);
+ cap(t,END+.1,99,'Zatrudniony!',[[['Doginvoice działa z Claude i ChatGPT.',END+.8]]]);cta(t,END+1.7,{y:1060+PDY});c.globalAlpha=P(t,END+2.1,.3);T('MCP działa w planach Professional i Business',540,1148+PDY,25,'#3c463e',{al:'center',w:500});c.globalAlpha=1;logo();c.restore();frameEdge(s*.6)});
+</script></body></html>

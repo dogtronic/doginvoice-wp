@@ -1,7 +1,7 @@
 // node render.mjs <folder> [sekundy…] → podgląd klatek i times.json w $OUT; bez sekund: pełny render <folder>/<nazwa>_1080x1350.mp4
 // PION=1: wersja 9:16 (1080×1920), jeśli film ją obsługuje (adres z #pion)
 // OD/DO + OUT z klatkami: render tylko wybranych klatek
-import {createRequire} from 'module';import {spawn} from 'child_process';import fs from 'fs';import path from 'path';import os from 'os';
+import {createRequire} from 'module';import {spawn} from 'child_process';import fs from 'fs';import path from 'path';import os from 'os';import {pathToFileURL} from 'url';
 const dir=path.resolve(process.argv[2]),here=path.join(dir,'src'),nazwa=path.basename(dir).split('_')[0],lib=import.meta.dirname,npx=path.join(os.homedir(),'.npm/_npx');
 // puppeteer-core: z adv/_wideo/node_modules (npm install), a awaryjnie z cache npx
 const pc=[path.join(lib,'node_modules/puppeteer-core'),...(fs.existsSync(npx)?fs.readdirSync(npx).map(d=>path.join(npx,d,'node_modules/puppeteer-core')):[])].find(p=>fs.existsSync(p));
@@ -12,7 +12,7 @@ const pp=createRequire(import.meta.url)(pc),puppeteer=pp.default??pp;
 const b=await puppeteer.launch({executablePath:chrome,headless:true,args:['--allow-file-access-from-files','--hide-scrollbars','--force-color-profile=srgb']});
 const pion=!!process.env.PION,VH=pion?1920:1350;
 const open=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.error('PAGE',e.message));await p.setViewport({width:1080,height:VH});
- await p.goto('file://'+encodeURI(path.join(here,'index.html'))+(pion?'#pion':'#r'));await p.evaluate(()=>window.ready);return p};
+ await p.goto(pathToFileURL(path.join(here,'index.html')).href+(pion?'#pion':'#r'));await p.evaluate(()=>window.ready);return p};
 const out=process.env.OUT||fs.mkdtempSync(path.join(os.tmpdir(),'wigilia-'));fs.mkdirSync(out,{recursive:true});
 const ts=process.argv.slice(3).map(Number);
 if(ts.length){const p=await open();for(const t of ts){await p.evaluate(t=>frame(t),t);await p.screenshot({path:path.join(out,`t${t.toFixed(2).padStart(5,'0')}.png`)})}
