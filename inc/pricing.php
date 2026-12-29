@@ -12,14 +12,15 @@
  */
 
 /**
- * Czy to podgląd nowego cennika przed terminem.
+ * Czy to podgląd nowego cennika przed terminem. Lokalną stronę poznajemy po
+ * domenie, bo produkcja też zwraca wp_get_environment_type() = 'local'.
  *
  * @return bool
  */
 function doginvoice_pricing_is_preview() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- tylko podgląd, nic nie zapisuje.
 	return isset( $_GET['cennik'] ) && '2027' === $_GET['cennik']
-		&& ( 'local' === wp_get_environment_type() || current_user_can( 'edit_posts' ) );
+		&& ( '.local' === substr( (string) wp_parse_url( home_url(), PHP_URL_HOST ), -6 ) || current_user_can( 'edit_posts' ) );
 }
 
 /**
