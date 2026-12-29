@@ -25,8 +25,10 @@ $promo_variants = array(
 	array(
 		'id'        => 'yearly',
 		'badge'     => 'Czy wiesz, że…',
-		'title'     => 'Plan roczny jest o 50% tańszy',
-		'text'      => 'Zacznij za darmo, a gdy Doginvoice się sprawdzi, przejdź na plan roczny i płać połowę ceny miesięcznej.',
+		'title'     => doginvoice_pricing_2027() ? 'W planie rocznym 4 miesiące masz gratis' : 'Plan roczny jest o 50% tańszy',
+		'text'      => doginvoice_pricing_2027()
+			? 'Zacznij za darmo, a gdy Doginvoice się sprawdzi, przejdź na płatny plan roczny. Doginvoice Box dorzucimy gratis.'
+			: 'Zacznij za darmo, a gdy Doginvoice się sprawdzi, przejdź na plan roczny i płać połowę ceny miesięcznej.',
 		'cta_label' => 'Załóż darmowe konto',
 		'cta_url'   => $promo_register_url,
 	),

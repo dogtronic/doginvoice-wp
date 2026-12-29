@@ -182,6 +182,7 @@ require get_template_directory() . '/inc/changelog.php';
 /**
  * Doginvoice Box: Open Graph landing page'a urządzenia.
  */
+require get_template_directory() . '/inc/pricing.php';
 require get_template_directory() . '/inc/box.php';
 require get_template_directory() . '/inc/box-manual.php';
 

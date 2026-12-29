@@ -210,10 +210,16 @@ add_action( 'deleted_post', 'doginvoice_llms_sync', 20 );
 
 /**
  * Po wdrożeniu nowej wersji motywu (zmieniony ten plik albo inc/subpages.php)
+ * i po wejściu cennika 2027 (inc/pricing.php)
  * odświeża llms.txt przy pierwszym wejściu na stronę.
  */
 function doginvoice_llms_sync_on_deploy() {
-	$version = filemtime( __FILE__ ) . '-' . filemtime( __DIR__ . '/subpages.php' );
+	// Podgląd cennika 2027 nie może zapisać nowych cen do pliku przed terminem.
+	if ( doginvoice_pricing_is_preview() ) {
+		return;
+	}
+
+	$version = filemtime( __FILE__ ) . '-' . filemtime( __DIR__ . '/subpages.php' ) . ( doginvoice_pricing_2027() ? '-2027' : '' );
 
 	if ( get_option( 'doginvoice_llms_version' ) === $version ) {
 		return;

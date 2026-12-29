@@ -68,8 +68,8 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
           data-period="yearly"
           aria-pressed="true">
           Rocznie
-          <span class="pricing-switcher-option-badge typography--body-sm">
-            -50%
+          <span class="pricing-switcher-option-badge<?php echo doginvoice_pricing_2027() ? ' pricing-switcher-option-badge--long' : ''; ?> typography--body-sm">
+            <?php echo doginvoice_pricing_2027() ? '4 miesiące gratis' : '-50%'; ?>
           </span>
         </button>
       </div>
@@ -89,6 +89,8 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
           $plan_has_price      = $plan_price_monthly !== '' && $plan_price_monthly !== null;
           // Cena widoczna po załadowaniu: roczna, a gdy plan jej nie ma, miesięczna.
           $plan_price_default  = ( $plan_price_yearly !== '' && $plan_price_yearly !== null ) ? $plan_price_yearly : $plan_price_monthly;
+          // Od 2027 do płatnych planów rocznych dodajemy Boxa (inc/pricing.php).
+          $plan_box_gift       = doginvoice_pricing_2027() && $plan_has_price && (float) $plan_price_default < (float) $plan_price_monthly;
           ?>
           <article
             class="pricing-main-plan<?php echo $plan_featured ? ' pricing-main-plan--featured' : ''; ?>"
@@ -119,6 +121,21 @@ $pricing_reviews     = ! isset( $args['reviews'] ) || $args['reviews'];
                 <span class="pricing-main-plan-header-note typography--body-md">
                   <?php echo esc_html( $plan_note ); ?>
                 </span>
+              <?php endif; ?>
+              <?php if ( $plan_box_gift ) : ?>
+                <?php // Widoczne tylko przy rozliczeniu rocznym (src/js/pricing.js). ?>
+                <a
+                  class="pricing-main-plan-gift no-hover-effect"
+                  href="<?php echo esc_url( doginvoice_box_page_url() ); ?>"
+                  data-yearly-only>
+                  <img
+                    src="<?php echo esc_url( doginvoice_asset_url( '/src/assets/images/box/box-wyciety-360.webp' ) ); ?>"
+                    alt=""
+                    width="360"
+                    height="264"
+                    loading="lazy" />
+                  <span class="pricing-main-plan-gift-text typography--body-md">Doginvoice Box <strong>gratis</strong></span>
+                </a>
               <?php endif; ?>
             </div>
 

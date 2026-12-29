@@ -7986,6 +7986,17 @@ body.page-landing--no-chat #smartsupp-widget-container {
   background-color: rgb(79, 209, 95);
   clip-path: polygon(7px 0%, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0% 7px);
 }
+.pricing-switcher-option-badge--long {
+  white-space: nowrap;
+}
+@media (max-width: 479px) {
+  .pricing-switcher-option-badge--long {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    transform: translateY(-60%);
+  }
+}
 
 .pricing-main {
   position: relative;
@@ -8084,6 +8095,28 @@ body.page-landing--no-chat #smartsupp-widget-container {
 .pricing-main-plan-header-note {
   margin-top: -8px;
   color: rgba(78, 86, 78, 0.85);
+}
+.pricing-main-plan-gift {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: rgb(23, 23, 23);
+  text-decoration: none;
+  background: rgb(222, 250, 225);
+  clip-path: polygon(8px 0%, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0% 8px);
+}
+.pricing-main-plan-gift[hidden] {
+  display: none;
+}
+.pricing-main-plan-gift img {
+  flex-shrink: 0;
+  width: 60px;
+  height: auto;
+}
+.pricing-main-plan-gift-text {
+  color: rgb(23, 23, 23);
+  line-height: 1.3;
 }
 .pricing-main-plan-features {
   position: relative;

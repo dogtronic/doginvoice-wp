@@ -48,6 +48,7 @@ function initPricingSwitcher() {
         : priceEl.dataset.priceMonthly;
       if (value != null) priceEl.textContent = value;
     });
+    toggleYearlyOnly(document, isYearly);
 
     document.dispatchEvent(
       new CustomEvent("pricing:period-change", { detail: { isYearly } }),
@@ -62,6 +63,13 @@ function initPricingSwitcher() {
 
   monthlyOption.addEventListener("click", () => setPeriod(false));
   yearlyOption.addEventListener("click", () => setPeriod(true));
+}
+
+// Elementy widoczne tylko przy rozliczeniu rocznym (Doginvoice Box gratis).
+function toggleYearlyOnly(root, isYearly) {
+  root.querySelectorAll("[data-yearly-only]").forEach((el) => {
+    el.hidden = !isYearly;
+  });
 }
 
 function initPricingModal() {
@@ -128,6 +136,7 @@ function initPricingModal() {
         : priceEl.dataset.priceMonthly;
       if (value != null) priceEl.textContent = value;
     });
+    toggleYearlyOnly(wrapper, yearly);
   };
 
   const updateFooter = (index) => {
@@ -238,6 +247,10 @@ function extractPlanData(planEl) {
     title,
     popular,
     note,
+    gift:
+      planEl
+        .querySelector(".pricing-main-plan-gift-text")
+        ?.textContent.trim() || "",
     priceMonthly: priceEl?.dataset.priceMonthly ?? null,
     priceYearly: priceEl?.dataset.priceYearly ?? null,
     priceText: priceEl?.textContent.trim() || "",
@@ -306,6 +319,10 @@ function renderPlanSlide(plan) {
     ? `<span class="pricing-modal-plan-note">${escapeHtml(plan.note)}</span>`
     : "";
 
+  const gift = plan.gift
+    ? `<span class="pricing-modal-plan-note" data-yearly-only>+ ${escapeHtml(plan.gift)}</span>`
+    : "";
+
   const features = plan.features
     .map((feature) => {
       const desc = feature.description
@@ -330,6 +347,7 @@ function renderPlanSlide(plan) {
           ${priceUnit}
         </div>
         ${note}
+        ${gift}
       </header>
       <ul class="pricing-modal-plan-features">
         ${features}

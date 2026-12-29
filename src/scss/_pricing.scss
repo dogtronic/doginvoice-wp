@@ -175,6 +175,19 @@
         0 100%,
         0% 7px
       );
+
+      // „4 miesiące gratis” nie mieści się w wierszu na telefonie,
+      // więc siada na górnej krawędzi przełącznika.
+      &--long {
+        white-space: nowrap;
+
+        @media (max-width: 479px) {
+          position: absolute;
+          top: 0;
+          right: 16px;
+          transform: translateY(-60%);
+        }
+      }
     }
   }
 }
@@ -319,6 +332,40 @@
     &-note {
       margin-top: -8px;
       color: $color-grey;
+    }
+  }
+
+  // Doginvoice Box gratis w planie rocznym (od 2027, inc/pricing.php).
+  &-gift {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    color: $color-dark;
+    text-decoration: none;
+    background: $color-mint;
+    clip-path: polygon(
+      8px 0%,
+      100% 0,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      0 100%,
+      0% 8px
+    );
+
+    &[hidden] {
+      display: none;
+    }
+
+    img {
+      flex-shrink: 0;
+      width: 60px;
+      height: auto;
+    }
+
+    &-text {
+      color: $color-dark;
+      line-height: 1.3;
     }
   }
 

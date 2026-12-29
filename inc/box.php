@@ -133,7 +133,7 @@ function doginvoice_box_page_url() {
 function doginvoice_box_offer() {
 	return array(
 		'price'         => 349,           // zł
-		'plan_price'    => '75 zł netto', // Professional, miesięcznie, po darmowym miesiącu
+		'plan_price'    => doginvoice_pricing_2027() ? '99 zł netto' : '75 zł netto', // Professional w planie rocznym, miesięcznie (inc/pricing.php)
 		'return_days'   => 30,
 		// Plakietka oferty i dane produktu (page-doginvoice-box.php): wysyłka
 		// i zwrot bezpłatne, dostawa 1–2 dni robocze, zwrot paczką.
