@@ -23,6 +23,7 @@ Wszystkie polecenia uruchamiaj w katalogu `adv/`.
 - **Strona dla marketingu:** 1) skopiuj do `do-publikacji/` film i okładkę jako `<nazwa>.mp4`, `<nazwa>.png`, a wersje pionowe jako `<nazwa>-stories.mp4`, `<nazwa>-stories.png`; 2) wyślij je na Cloudflare: `node _wideo/r2.mjs` (raz na komputer: `npx wrangler login`); 3) dopisz post do listy `A` w `_wideo/strona.py` i uruchom `python3 _wideo/strona.py`; 4) wrzuć na git `index.html` i `pliki.json`.
 - **GIF do maila 2.0.6:** `_wideo/gif-borys-role.sh`.
 - **GIF do maila z nagraniem webinaru:** `_wideo/gif-borys-webinar.sh`.
+- **GIF do maila o MCP:** `_wideo/gif-borys-mcp.sh`, plik leży na R2: `mailing/mcp/borys-mcp.gif`.
 
 Gotowe filmy i okładki leżą na Cloudflare R2, w buckecie `doginvoice-media`, folder `posty/`, np. `https://media.doginvoice.com/posty/gra.mp4`. W repozytorium nie ma plików MP4, WAV ani okładek.
 
